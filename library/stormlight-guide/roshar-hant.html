@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>羅沙互動地圖繁中切換｜星際書房</title>
+  <link rel="stylesheet" href="assets/roshar/roshar-hant.css">
+  <script defer src="assets/roshar/roshar-bookmark-install.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+</head>
+<body>
+  <main>
+    <nav aria-label="返回">
+      <a href="./#guide-resources">← 回《颶光典籍》</a>
+      <a href="../../">返回天空之外</a>
+    </nav>
+    <header>
+      <h1>羅沙互動地圖</h1>
+      <p>在 17th Shard 原站切換台灣繁中。選單、人物與地點介紹、時間軸事件會隨閱讀轉換。</p>
+      <div class="actions">
+        <a class="button primary" href="https://roshar.17thshard.com/#/zh" target="_blank" rel="noopener noreferrer">開啟原站中文地圖 ↗</a>
+        <button id="copy" type="button" disabled>複製繁中書籤網址</button>
+      </div>
+      <p id="copy-status" role="status"></p>
+    </header>
+    <section aria-labelledby="install-title">
+      <h2 id="install-title">安裝一次，下次直接切換</h2>
+      <div class="instructions">
+        <div>
+          <h3>iPhone Safari</h3>
+          <ol>
+            <li>複製上方的繁中書籤網址，再將本頁加入書籤。</li>
+            <li>在 Safari 編輯這個書籤，名稱改為「羅沙繁中」，把網址換成剛複製的內容。</li>
+            <li>開啟原站中文地圖，從 Safari 書籤點「羅沙繁中」。</li>
+          </ol>
+        </div>
+        <div>
+          <h3>電腦瀏覽器</h3>
+          <p>顯示書籤列，將下方的「羅沙繁中」拖曳到書籤列。開啟原站中文地圖後點一下該書籤。</p>
+          <a id="bookmark" class="button" draggable="true" aria-disabled="true">羅沙繁中</a>
+        </div>
+      </div>
+      <p class="note">每次重新載入原站，點一次書籤即可。底圖上的地名和原站標誌是圖片，仍會顯示原樣。搜尋如果找不到，請試原站的簡中譯名。</p>
+      <div id="manual-copy" hidden>
+        <label for="bookmark-code">手動複製書籤網址</label>
+        <textarea id="bookmark-code" readonly rows="3" spellcheck="false"></textarea>
+      </div>
+    </section>
+    <footer>
+      <p>互動地圖與時間軸由 17th Shard 製作。繁中切換在你開啟的原站頁面中執行。</p>
+      <a href="https://github.com/17thshard/roshar-map" target="_blank" rel="noopener noreferrer">17th Shard 原始專案 ↗</a>
+      <p><a href="assets/roshar/opencc-license.txt">OpenCC 轉換詞庫授權</a></p>
+    </footer>
+  </main>
+</body>
+</html>

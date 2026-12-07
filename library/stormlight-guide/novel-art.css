@@ -1,0 +1,120 @@
+body[data-art="moren-sci"] {
+  --reader-art: url("assets/bookshelf/moren-orbit.webp");
+  --reader-art-shade: #101a16;
+  --reader-art-panel: #142019;
+  --reader-art-line: #657252;
+  --reader-art-title: #e7efd0;
+}
+
+body[data-art="moren-sci"]:is(.theme-midnight, [data-theme="cosmic"]) {
+  --bg-main: #101a16;
+  --bg-surface: #17231b;
+  --bg-elevated: #223226;
+}
+
+body[data-art="moren-sci"] {
+  --accent: #d9e6a8;
+  --accent-rgb: 217, 230, 168;
+  --accent-cyan: #cbdc97;
+  --accent-cyan-soft: #cbdc9724;
+  --accent-cyan-border: #cbdc9765;
+}
+
+body[data-art="moren-wuxia"] {
+  --reader-art: url("assets/bookshelf/jade-staff-landscape.webp");
+  --reader-art-shade: #242621;
+  --reader-art-panel: #2d2c24;
+  --reader-art-line: #837859;
+  --reader-art-title: #f3e9ce;
+  --accent: #dbcba4;
+  --accent-rgb: 219, 203, 164;
+}
+
+body[data-art="moren-wuxia"].theme-midnight {
+  --bg-main: #242621;
+  --bg-surface: #2b3028;
+  --bg-elevated: #37382d;
+}
+
+body[data-art="wind-indigo"] {
+  --reader-art: url("assets/bookshelf/wind-saga-landscape.webp");
+  --reader-art-shade: #151c30;
+  --reader-art-panel: #242c45;
+  --reader-art-line: #7186a9;
+  --reader-art-title: #e5ecfb;
+  --accent-cyan: #a5c3f5;
+  --accent-cyan-soft: #a5c3f525;
+  --accent-cyan-border: #a5c3f565;
+}
+
+body[data-art="wind-indigo"] .reader-cover-label {
+  color: #243455;
+  text-shadow: 0 0 0.35rem #f1f5fc;
+}
+
+body[data-art] {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--reader-art-shade), transparent 24%), var(--bg-main) 37rem),
+    var(--reader-art);
+  background-position: top center;
+  background-size: 100% 42rem, max(65rem, 100%) auto;
+  background-repeat: no-repeat;
+}
+
+body[data-art] :is(.cover-hero, #chapterCoverBanner) {
+  border-color: var(--reader-art-line);
+  background:
+    linear-gradient(110deg, var(--reader-art-panel) 26%, color-mix(in srgb, var(--reader-art-panel), transparent 15%)),
+    var(--reader-art) center / cover;
+}
+
+body[data-art] :is(.cover-title, #bannerTitle) { color: var(--reader-art-title); }
+body[data-art] #bannerCoverImg {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 32rem;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.reader-cover-label {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 100%;
+  color: #edf1dd;
+  font-family: "Noto Serif TC", "Songti TC", serif;
+  font-size: clamp(1.35rem, 3vw, 2.3rem);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 0.55rem #111c16, 0 0.12rem 0.2rem #111c16;
+  pointer-events: none;
+}
+
+body[data-art="moren-wuxia"] .reader-cover-label {
+  left: max(10%, calc(50% - 8rem));
+  width: auto;
+  color: #1d2c30;
+  writing-mode: vertical-rl;
+  text-shadow: 0 0 0.35rem #f2ebd9;
+}
+
+body[data-art] #chIllusImg { object-fit: contain; background: var(--reader-art-shade); }
+body[data-art] .gallery-card img { aspect-ratio: 1; }
+
+.reader-bookshelf-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--reader-art-line);
+  border-radius: 0.5rem;
+  color: var(--reader-art-title);
+  font-size: 0.875rem;
+}
+
+.reader-bookshelf-link:hover { background-color: var(--reader-art-shade); }

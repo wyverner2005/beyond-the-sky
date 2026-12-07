@@ -1,0 +1,26 @@
+/* Comfortable text and flexible flip cards for this interactive book note. */
+html {font-size:18px}
+body {font-size:18px}
+body :is(p,li,blockquote,label) {font-weight:400}
+body main :is(p,li,blockquote,label,td,th,.sp-mobile-copy) {font-size:1rem!important;line-height:1.85!important}
+body main .text-sm {font-size:1rem!important}
+body main .text-xs:not(p):not(li):not(blockquote):not(label) {font-size:.875rem!important;line-height:1.75!important}
+body main :is(button,summary,figcaption) {font-size:.9rem}
+.book-note-header>div {min-height:60px}
+.book-note-header #theme-toggle {min-height:44px;font-weight:400;font-size:14px}
+.book-note-header .book-note-title {font-size:16px}
+.flip-card-inner {display:grid}
+.flip-card-face {position:relative;inset:auto;grid-area:1/1;min-width:0;overflow-wrap:anywhere}
+.book-return-footer {margin:24px auto 0;max-width:1024px}
+.book-return-footer .sp-return-bar {border-radius:12px}
+@media(max-width:640px) {
+  .book-note-header .edition-label {display:none}
+  .book-note-header>div {padding-inline:16px}
+  body :is(main p,main li,main blockquote,main label) {font-size:1rem!important;line-height:1.85!important}
+  body main :is(button,[role=button]) {min-height:44px;font-weight:400}
+  body main :is(h2,h3,h4) {overflow-wrap:anywhere}
+  .flip-card-face {padding:18px}
+  .flip-card-inner {min-height:260px}
+  #quote-filters {gap:8px}
+  .book-return-footer {margin-inline:16px}
+}
