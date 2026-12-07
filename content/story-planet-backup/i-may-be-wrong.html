@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我可能錯了｜互動書摘・星際書房</title>
+
+  <!-- 載入繁體中文無襯線黑體（介面與內文）與襯線明體（金句與原著摘錄） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif TC"', '"Songti TC"', '"PMingLiU"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       一、雙模式主題色票變數：護眼淺黃（預設） vs. 森林深色（切換）
+       所有版面區塊、邊框、內嵌繪本 SVG 插畫皆透過 CSS 變數無縫同步切換
+       ========================================================================= */
+    :root {
+      --bg-page: #FDF9E7;
+      --bg-surface: #FFFDF6;
+      --bg-subcard: #F5EFE0;
+      --bg-callout: #EEE6CE;
+      --border-soft: #E2D9BE;
+      --border-strong: #C9BD9A;
+
+      --text-main: #242E28;
+      --text-muted: #515F56;
+
+      /* 北歐森林鼠尾草綠 & 暖琥珀金 */
+      --accent-sage: #2F4F38;
+      --accent-sage-soft: rgba(47, 79, 56, 0.11);
+      --accent-sage-on: #FDF9E7;
+
+      --accent-amber: #B07D3C;
+      --accent-amber-soft: rgba(176, 125, 60, 0.14);
+      --accent-amber-on: #FFFDF6;
+
+      /* 警示 / 慣性思維色調 */
+      --danger-bg: rgba(154, 63, 32, 0.11);
+      --danger-text: #9A3F20;
+
+      /* 3D 翻牌卡專用高對比變數（淺色模式） */
+      --flip-front-bg: #FFFDF7;
+      --flip-front-border: #D5C8A6;
+      --flip-front-title: #1B2620;
+      --flip-front-desc: #4A5850;
+      --flip-front-tag-bg: rgba(154, 63, 32, 0.12);
+      --flip-front-tag-text: #9A3F20;
+
+      --flip-back-bg: #26412E;
+      --flip-back-border: #26412E;
+      --flip-back-title: #FFFFFF;
+      --flip-back-desc: #EAF2EC;
+      --flip-back-tag-bg: rgba(247, 209, 136, 0.18);
+      --flip-back-tag-text: #F7D188;
+
+      /* 繪本插畫主題變數（淺色模式） */
+      --art-sky-top: #F2E7CA;
+      --art-sky-bot: #FAF3DC;
+      --art-hill-far: #B9C7B6;
+      --art-hill-mid: #7E9A84;
+      --art-hill-near: #3E5E47;
+      --art-ink: #2B3B31;
+      --art-glow: #E2A857;
+      --art-water: #8FAEB0;
+      --art-night-top: #2B4036;
+      --art-night-bot: #456153;
+
+      --shadow-card: 0 12px 30px -14px rgba(47, 79, 56, 0.15);
+    }
+
+    html.dark {
+      --bg-page: #121815;
+      --bg-surface: #1A221E;
+      --bg-subcard: #212C27;
+      --bg-callout: #27342E;
+      --border-soft: #2E3D36;
+      --border-strong: #43574D;
+
+      --text-main: #E9EFEA;
+      --text-muted: #ADC0B4;
+
+      /* 深色森林模式高明度鼠尾草綠 & 暖琥珀金 */
+      --accent-sage: #8BB896;
+      --accent-sage-soft: rgba(139, 184, 150, 0.16);
+      --accent-sage-on: #121815;
+
+      --accent-amber: #E8B572;
+      --accent-amber-soft: rgba(232, 181, 114, 0.18);
+      --accent-amber-on: #121815;
+
+      --danger-bg: rgba(255, 179, 138, 0.16);
+      --danger-text: #FFB38A;
+
+      /* 3D 翻牌卡專用高對比變數（暗色模式強制高對比修復） */
+      --flip-front-bg: #1E2A24;
+      --flip-front-border: #40594B;
+      --flip-front-title: #F5F8F4;
+      --flip-front-desc: #DCE6DF;
+      --flip-front-tag-bg: rgba(255, 179, 138, 0.18);
+      --flip-front-tag-text: #FFB38A;
+
+      --flip-back-bg: #243D2D;
+      --flip-back-border: #8BB896;
+      --flip-back-title: #FFFFFF;
+      --flip-back-desc: #E8F3EB;
+      --flip-back-tag-bg: rgba(250, 215, 142, 0.2);
+      --flip-back-tag-text: #FAD78E;
+
+      /* 繪本插畫主題變數（深色模式） */
+      --art-sky-top: #18231E;
+      --art-sky-bot: #23332B;
+      --art-hill-far: #2F4439;
+      --art-hill-mid: #3F5C4C;
+      --art-hill-near: #557A63;
+      --art-ink: #E6EFE9;
+      --art-glow: #F2C17A;
+      --art-water: #48686B;
+      --art-night-top: #111A16;
+      --art-night-bot: #1F3028;
+
+      --shadow-card: 0 16px 36px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.8;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* 基礎表面容器 */
+    .theme-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .theme-subcard {
+      background-color: var(--bg-subcard);
+      border-color: var(--border-soft);
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .theme-callout {
+      background-color: var(--bg-callout);
+      border-color: var(--border-strong);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .theme-muted {
+      color: var(--text-muted);
+    }
+
+    /* 主輔色工具類 */
+    .sage-bg {
+      background-color: var(--accent-sage);
+      color: var(--accent-sage-on);
+    }
+    .sage-text {
+      color: var(--accent-sage);
+    }
+    .sage-soft {
+      background-color: var(--accent-sage-soft);
+      color: var(--accent-sage);
+    }
+
+    .amber-bg {
+      background-color: var(--accent-amber);
+      color: var(--accent-amber-on);
+    }
+    .amber-text {
+      color: var(--accent-amber);
+    }
+    .amber-soft {
+      background-color: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    /* 金句與原著精讀引文：襯線明體搭配左側粗引線、行高 1.8 */
+    .quote-serif {
+      border-left: 4px solid var(--accent-amber);
+      font-family: 'Noto Serif TC', 'Songti TC', serif;
+      line-height: 1.8;
+    }
+
+    .excerpt-serif {
+      border-left: 4px solid var(--accent-sage);
+      font-family: 'Noto Serif TC', 'Songti TC', serif;
+      line-height: 1.85;
+    }
+
+    /* =========================================================================
+       二、3D 翻牌卡強制高對比度與防透字規格
+       ========================================================================= */
+    .flip-card {
+      perspective: 1200px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .flip-card:focus-visible .flip-card-inner {
+      box-shadow: 0 0 0 3px var(--accent-amber);
+      border-radius: 1rem;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 248px;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 1rem;
+      padding: 1.35rem;
+      border-style: solid;
+      border-width: 1.5px;
+    }
+
+    /* 翻牌正面 */
+    .flip-card-front {
+      background-color: var(--flip-front-bg);
+      border-color: var(--flip-front-border);
+      color: var(--flip-front-title);
+      transform: rotateY(0deg);
+    }
+
+    .flip-front-tag {
+      background-color: var(--flip-front-tag-bg);
+      color: var(--flip-front-tag-text);
+    }
+
+    .flip-front-title {
+      color: var(--flip-front-title);
+    }
+
+    .flip-front-desc {
+      color: var(--flip-front-desc);
+    }
+
+    /* 翻牌背面 */
+    .flip-card-back {
+      background-color: var(--flip-back-bg);
+      border-color: var(--flip-back-border);
+      color: var(--flip-back-title);
+      transform: rotateY(180deg);
+    }
+
+    .flip-back-tag {
+      background-color: var(--flip-back-tag-bg);
+      color: var(--flip-back-tag-text);
+    }
+
+    .flip-back-title {
+      color: var(--flip-back-title);
+    }
+
+    .flip-back-desc {
+      color: var(--flip-back-desc);
+    }
+
+    /* =========================================================================
+       三、手機版（<=720px）RWD 優化與評估表自動轉卡片式排版
+       ========================================================================= */
+    .rwd-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .rwd-table th,
+    .rwd-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    .rwd-table thead th {
+      background-color: var(--bg-callout);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 720px) {
+      .flip-card-inner {
+        min-height: 265px;
+      }
+
+      /* 窄螢幕下將表格轉為好讀的卡片清單 */
+      .rwd-table thead {
+        display: none;
+      }
+
+      .rwd-table,
+      .rwd-table tbody,
+      .rwd-table tr,
+      .rwd-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .rwd-table tr {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-soft);
+        border-radius: 1rem;
+        margin-bottom: 0.85rem;
+        padding: 0.75rem 0.9rem;
+      }
+
+      .rwd-table td {
+        border-bottom: 1px dashed var(--border-soft);
+        padding: 0.5rem 0;
+        font-size: 0.875rem;
+      }
+
+      .rwd-table td:last-child {
+        border-bottom: none;
+      }
+
+      .rwd-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--accent-amber);
+        margin-bottom: 0.2rem;
+      }
+    }
+
+    /* Toast 提示訊息平滑動畫 */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* 隱藏橫向導覽列捲軸但保持滑動流暢 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<meta name="description" content="《我可能錯了》互動書摘：生命軌跡、五大智慧、繪本圖解、書評與哲學對照，以及日常反思練習。星際書房・故事星球。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="reading-support.css">
+<link rel="stylesheet" href="reading-book.css">
+<script src="reading-support.js" defer></script>
+</head>
+
+<body class="font-sans antialiased selection:bg-[#B07D3C]/25">
+<div class="sp-return-bar" role="navigation" aria-label="星際書房導覽"><a class="sp-return-link" href="./#readingShelf">返回故事星球</a><span>星際書房</span></div>
+  <!-- 固定頂部閱讀進度條 -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent" aria-hidden="true">
+    <div
+      id="reading-progress"
+      class="h-full w-0 transition-[width] duration-100"
+      style="background: linear-gradient(90deg, var(--accent-sage), var(--accent-amber));"
+    ></div>
+  </div>
+
+  <!-- 黏性精簡頂部工具列 -->
+  <header
+    class="sticky top-0 z-40 border-b backdrop-blur-md transition-colors"
+    style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent); border-color: var(--border-soft);"
+  >
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <span class="edition-label sage-soft shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide sm:text-xs">
+          互動數位書摘・繪本精讀版
+        </span>
+        <span class="book-note-title truncate font-serif text-sm font-bold sm:text-base">
+          《我可能錯了》
+        </span>
+      </div>
+
+      <!-- 護眼淺黃 / 森林深色 即時切換按鈕 -->
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="切換護眼淺黃或森林深色模式"
+        class="theme-subcard inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold hover:opacity-90 active:scale-95"
+      >
+        <span id="theme-icon" aria-hidden="true">🌲</span>
+        <span id="theme-label">森林深色</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主要閱讀容器 -->
+  <main class="mx-auto max-w-5xl space-y-8 px-4 py-7 sm:space-y-10 sm:px-6 sm:py-10">
+
+    <!-- =======================================================================
+         Hero 書籍名片區：3D 北歐松林晨霧書封 + 書籍特質卡 + 8章節快速導覽
+         ======================================================================= -->
+    <section class="theme-surface rounded-3xl border p-5 sm:p-8 lg:p-10">
+      <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+        <!-- 左側：純 SVG 北歐松林晨霧 3D 立體書封（純繁體中文、零外部圖片） -->
+        <div class="flex justify-center md:col-span-4">
+          <div class="relative w-52 sm:w-56 md:w-full max-w-[242px]">
+            <img class="book-real-cover h-auto w-full" src="assets/books/i-may-be-wrong-cover.png" alt="《我可能錯了：森林智者的最後一堂人生課》繁體中文版書封" width="1000" height="1000" fetchpriority="high">
+          </div>
+        </div>
+
+        <!-- 右側：書籍基本資訊、一句話靈魂引文與 4 張書籍特質卡 -->
+        <div class="space-y-4 md:col-span-8">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="amber-soft rounded-full px-3 py-1 text-xs font-semibold">瑞典現象級生命暢銷書</span>
+            <span class="sage-soft rounded-full px-3 py-1 text-xs font-semibold">正念覺察・生命哲學</span>
+            <span class="sage-soft rounded-full px-3 py-1 text-xs font-semibold">全書深度精讀版</span>
+          </div>
+
+          <div>
+            <h1 class="font-serif text-2xl font-bold tracking-tight sm:text-4xl">
+              我可能錯了
+            </h1>
+            <p class="amber-text mt-1 font-serif text-base font-medium sm:text-xl">
+              森林智者的最後一堂人生課
+            </p>
+          </div>
+
+          <div class="theme-muted flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm">
+            <span><strong class="font-semibold text-[var(--text-main)]">作者：</strong>比約恩・納提科・林德布勞、卡羅琳・班克勒、納維德・莫迪里</span>
+            <span><strong class="font-semibold text-[var(--text-main)]">譯者：</strong>郭騰堅</span>
+          </div>
+
+          <blockquote class="quote-serif theme-subcard rounded-r-2xl py-3.5 pl-4 pr-4 text-sm sm:text-base">
+            「我們無法選擇腦中冒出的念頭，但我們永遠可以選擇要不要相信它們。當執念與衝突升溫時，在心底溫柔默念一句『我可能錯了』，就能為緊繃的生命騰出一片寬廣的餘地。」
+          </blockquote>
+
+          <!-- 4 張書籍特質卡 -->
+          <div class="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+            <div class="theme-subcard rounded-2xl border p-3.5">
+              <div class="sage-text text-xs font-bold tracking-wider">核心命題</div>
+              <p class="mt-1 text-xs font-medium leading-relaxed sm:text-sm">
+                念頭不等於真相；鬆開「非對不可」的拳頭，平靜與連結隨之而來。
+              </p>
+            </div>
+            <div class="theme-subcard rounded-2xl border p-3.5">
+              <div class="amber-text text-xs font-bold tracking-wider">作者真實經歷</div>
+              <p class="mt-1 text-xs font-medium leading-relaxed sm:text-sm">
+                準企業財務長 → 十七年泰國森林僧侶 → 重度憂鬱重生 → 漸凍症生命課。
+              </p>
+            </div>
+            <div class="theme-subcard rounded-2xl border p-3.5">
+              <div class="sage-text text-xs font-bold tracking-wider">最適合閱讀心境</div>
+              <p class="mt-1 text-xs font-medium leading-relaxed sm:text-sm">
+                思緒內耗、深陷人際爭辯、過度執著計畫，或面臨人生無常轉折時。
+              </p>
+            </div>
+            <div class="theme-subcard rounded-2xl border p-3.5">
+              <div class="amber-text text-xs font-bold tracking-wider">五大關鍵詞</div>
+              <div class="mt-1.5 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                <span class="sage-soft rounded-md px-2 py-0.5">我可能錯了</span>
+                <span class="amber-soft rounded-md px-2 py-0.5">張開手掌</span>
+                <span class="sage-soft rounded-md px-2 py-0.5">內在誠信</span>
+                <span class="amber-soft rounded-md px-2 py-0.5">這也會過去</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 大章節快速跳轉導覽列（手機版可橫向滑動或整齊換行） -->
+      <nav aria-label="章節快速導覽" class="mt-7 border-t pt-5" style="border-color: var(--border-soft);">
+        <div class="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+          <a href="#sec-01" class="theme-subcard inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium hover:border-[var(--accent-sage)] sm:text-sm">
+            <span class="sage-bg rounded px-1.5 py-0.5 text-[11px] font-bold">01</span><span>作者脈絡</span>
+          </a>
+          <a href="#sec-02" class="theme-subcard inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium hover:border-[var(--accent-sage)] sm:text-sm">
+            <span class="sage-bg rounded px-1.5 py-0.5 text-[11px] font-bold">02</span><span>轉念圖解</span>
+          </a>
+          <a href="#sec-03" class="theme-subcard inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium hover:border-[var(--accent-sage)] sm:text-sm">
+            <span class="sage-bg rounded px-1.5 py-0.5 text-[11px] font-bold">03</span><span>五大錦囊與翻牌</span>
+          </a>
+          <a href="#sec-04" class="theme-subcard inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium hover:border-[var(--accent-amber)] sm:text-sm">
+            <span class="amber-bg rounded px-1.5 py-0.5 text-[11px] font-bold">04</span><span>原著精讀片段</span>
+          </a>
+          <a href="#sec-05" class="theme-subcard inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium hover:border-[var(--accent-amber)] sm:text-sm">
+            <span class="amber-bg rounded px-1.5 py-0.5 text-[11px] font-bold">05</span><span>六則繪本故事</span>
+          </a>
+          <a href="#sec-06" class="theme-subcard inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium hover:border-[var(--accent-sage)] sm:text-sm">
+            <span class="sage-bg rounded px-1.5 py-0.5 text-[11px] font-bold">06</span><span>金句策展牆</span>
+          </a>
+          <a href="#sec-07" class="theme-subcard inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium hover:border-[var(--accent-amber)] sm:text-sm">
+            <span class="amber-bg rounded px-1.5 py-0.5 text-[11px] font-bold">07</span><span>書評與口碑分析</span>
+          </a>
+          <a href="#sec-08" class="theme-subcard inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium hover:border-[var(--accent-sage)] sm:text-sm">
+            <span class="sage-bg rounded px-1.5 py-0.5 text-[11px] font-bold">08</span><span>落地實踐清單</span>
+          </a>
+        </div>
+      </nav>
+    </section>
+
+    <!-- =======================================================================
+         01 作者生命軌跡與成書脈絡
+         ======================================================================= -->
+    <section id="sec-01" class="theme-surface scroll-mt-20 rounded-3xl border p-5 sm:p-8">
+      <div class="flex items-center gap-3.5 border-b pb-4" style="border-color: var(--border-soft);">
+        <span class="sage-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold">01</span>
+        <div>
+          <h2 class="font-serif text-xl font-bold sm:text-2xl">作者生命軌跡與成書脈絡</h2>
+          <p class="theme-muted text-xs sm:text-sm">走過名利巔峰、森林寺院、憂鬱幽谷與生命倒數的四段真實轉折</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <article class="theme-subcard rounded-2xl border p-5">
+          <div class="flex items-center justify-between">
+            <span class="amber-soft rounded-full px-3 py-0.5 text-xs font-bold">階段一・世俗巔峰</span>
+            <span class="theme-muted text-xs font-medium">二十六歲前</span>
+          </div>
+          <h3 class="mt-3 font-serif text-lg font-bold">瑞典跨國企業準財務長的內在空虛</h3>
+          <p class="theme-muted mt-2 text-sm">
+            比約恩二十六歲前即獲欽點為跨國集團準財務長，外人眼裡前途無量、名利雙收。但他卻日漸感到窒息，驚覺自己只是拼命扮演「成功人士」的劇本，與真實的內心越來越遙遠。
+          </p>
+        </article>
+
+        <article class="theme-subcard rounded-2xl border p-5">
+          <div class="flex items-center justify-between">
+            <span class="sage-soft rounded-full px-3 py-0.5 text-xs font-bold">階段二・森林修習</span>
+            <span class="theme-muted text-xs font-medium">長達十七年</span>
+          </div>
+          <h3 class="mt-3 font-serif text-lg font-bold">遠赴泰國出家，法名「納提科」</h3>
+          <p class="theme-muted mt-2 text-sm">
+            他毅然辭去高職、捨棄家產，進入泰國東北部森林寺院剃度出家，獲賜法名「納提科」，意為「在智慧中成長的人」。在沒有金錢與財產的極簡生活裡，他學會觀照念頭並與內心和平共處。
+          </p>
+        </article>
+
+        <article class="theme-subcard rounded-2xl border p-5">
+          <div class="flex items-center justify-between">
+            <span class="amber-soft rounded-full px-3 py-0.5 text-xs font-bold">階段三・低谷重生</span>
+            <span class="theme-muted text-xs font-medium">四十六歲還俗</span>
+          </div>
+          <h3 class="mt-3 font-serif text-lg font-bold">重返瑞典社會卻陷入重度憂鬱</h3>
+          <p class="theme-muted mt-2 text-sm">
+            四十六歲脫下僧袍重返世俗後，原以為十七年修行足以讓自己百毒不侵，卻意外跌入長期的重度憂鬱。這場黑暗逼他徹底放下「完美修行者」的偽裝，學會接納脆弱並重新找到愛與連結。
+          </p>
+        </article>
+
+        <article class="theme-subcard rounded-2xl border p-5">
+          <div class="flex items-center justify-between">
+            <span class="sage-soft rounded-full px-3 py-0.5 text-xs font-bold">階段四・最後一課</span>
+            <span class="theme-muted text-xs font-medium">二〇一八至二〇二二年</span>
+          </div>
+          <h3 class="mt-3 font-serif text-lg font-bold">確診漸凍症，化為最溫柔的公開生命課</h3>
+          <p class="theme-muted mt-2 text-sm">
+            在事業與婚姻剛步上軌道時，他確診無法治癒的漸凍症。面對身體逐步失能，他以幽默、坦誠與不卑不亢的平靜留下這本著作，並於二〇二二年一月在摯愛親友的陪伴與祝福中微笑告別。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         02 全書核心架構與轉念圖解（流程圖 + 握拳到張手繪本插畫）
+         ======================================================================= -->
+    <section id="sec-02" class="theme-surface scroll-mt-20 rounded-3xl border p-5 sm:p-8">
+      <div class="flex items-center gap-3.5 border-b pb-4" style="border-color: var(--border-soft);">
+        <span class="sage-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold">02</span>
+        <div>
+          <h2 class="font-serif text-xl font-bold sm:text-2xl">全書核心架構與轉念圖解</h2>
+          <p class="theme-muted text-xs sm:text-sm">看清「大腦慣性循環」與「森林覺察轉念」的分岔點，練習鬆開緊握的拳頭</p>
+        </div>
+      </div>
+
+      <!-- 圖解一：思維對照流程圖 -->
+      <div class="theme-subcard mt-6 rounded-2xl border p-3 sm:p-5">
+        <svg
+          viewBox="0 0 700 548"
+          class="mx-auto h-auto w-full max-w-3xl"
+          role="img"
+          aria-label="大腦慣性循環與森林覺察轉念對照流程圖"
+        >
+          <defs>
+            <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--danger-text)" />
+            </marker>
+            <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-sage)" />
+            </marker>
+            <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-amber)" />
+            </marker>
+          </defs>
+
+          <!-- 頂部共同起點 -->
+          <rect x="170" y="14" width="360" height="58" rx="14" fill="var(--bg-surface)" stroke="var(--accent-amber)" stroke-width="2" />
+          <text x="350" y="38" text-anchor="middle" fill="var(--accent-amber)" font-size="13" font-weight="700" font-family="'Noto Sans TC', sans-serif">
+            共同觸發點・日常情境
+          </text>
+          <text x="350" y="59" text-anchor="middle" fill="var(--text-main)" font-size="15.5" font-weight="700" font-family="'Noto Serif TC', serif">
+            現實不如預期 ／ 腦中升起情緒與評判念頭
+          </text>
+
+          <!-- 分岔箭頭 -->
+          <path d="M265 72 L175 110" stroke="var(--danger-text)" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrRed)" />
+          <path d="M435 72 L525 110" stroke="var(--accent-sage)" stroke-width="2.4" marker-end="url(#arrGreen)" />
+
+          <!-- 左欄：大腦慣性循環 -->
+          <rect x="18" y="116" width="302" height="416" rx="20" fill="var(--danger-bg)" stroke="var(--danger-text)" stroke-opacity="0.38" stroke-width="1.5" />
+          <text x="169" y="147" text-anchor="middle" fill="var(--danger-text)" font-size="16" font-weight="700" font-family="'Noto Serif TC', serif">
+            大腦慣性循環（緊握拳頭）
+          </text>
+
+          <rect x="42" y="164" width="254" height="62" rx="12" fill="var(--bg-surface)" stroke="var(--border-soft)" stroke-width="1.2" />
+          <text x="169" y="190" text-anchor="middle" fill="var(--text-main)" font-size="15" font-weight="700" font-family="'Noto Sans TC', sans-serif">1. 起念</text>
+          <text x="169" y="213" text-anchor="middle" fill="var(--text-muted)" font-size="12.5" font-family="'Noto Sans TC', sans-serif">大腦自動貼標籤、預演災難劇本</text>
+          <line x1="169" y1="226" x2="169" y2="249" stroke="var(--danger-text)" stroke-width="2" marker-end="url(#arrRed)" />
+
+          <rect x="42" y="255" width="254" height="62" rx="12" fill="var(--bg-surface)" stroke="var(--border-soft)" stroke-width="1.2" />
+          <text x="169" y="281" text-anchor="middle" fill="var(--text-main)" font-size="15" font-weight="700" font-family="'Noto Sans TC', sans-serif">2. 相信念頭</text>
+          <text x="169" y="304" text-anchor="middle" fill="var(--text-muted)" font-size="12.5" font-family="'Noto Sans TC', sans-serif">把主觀猜測誤當成百分之百的事實</text>
+          <line x1="169" y1="317" x2="169" y2="340" stroke="var(--danger-text)" stroke-width="2" marker-end="url(#arrRed)" />
+
+          <rect x="42" y="346" width="254" height="62" rx="12" fill="var(--bg-surface)" stroke="var(--border-soft)" stroke-width="1.2" />
+          <text x="169" y="372" text-anchor="middle" fill="var(--text-main)" font-size="15" font-weight="700" font-family="'Noto Sans TC', sans-serif">3. 緊握執著</text>
+          <text x="169" y="395" text-anchor="middle" fill="var(--text-muted)" font-size="12.5" font-family="'Noto Sans TC', sans-serif">死守「我是對的」與「事情應該如此」</text>
+          <line x1="169" y1="408" x2="169" y2="431" stroke="var(--danger-text)" stroke-width="2" marker-end="url(#arrRed)" />
+
+          <rect x="42" y="437" width="254" height="72" rx="12" fill="var(--bg-surface)" stroke="var(--danger-text)" stroke-width="1.8" />
+          <text x="169" y="466" text-anchor="middle" fill="var(--danger-text)" font-size="16" font-weight="700" font-family="'Noto Sans TC', sans-serif">4. 痛苦與衝突</text>
+          <text x="169" y="490" text-anchor="middle" fill="var(--text-muted)" font-size="12.5" font-family="'Noto Sans TC', sans-serif">焦慮內耗、關係對立、身心俱疲</text>
+
+          <!-- 中央轉念橋樑 -->
+          <path d="M323 286 L374 286" stroke="var(--accent-amber)" stroke-width="2.6" marker-end="url(#arrGold)" />
+          <rect x="326" y="248" width="48" height="26" rx="8" fill="var(--accent-amber)" />
+          <text x="350" y="265" text-anchor="middle" fill="var(--accent-amber-on)" font-size="12" font-weight="700" font-family="'Noto Sans TC', sans-serif">轉念</text>
+
+          <!-- 右欄：森林覺察轉念 -->
+          <rect x="380" y="116" width="302" height="416" rx="20" fill="var(--accent-sage-soft)" stroke="var(--accent-sage)" stroke-opacity="0.48" stroke-width="1.5" />
+          <text x="531" y="147" text-anchor="middle" fill="var(--accent-sage)" font-size="16" font-weight="700" font-family="'Noto Serif TC', serif">
+            森林覺察轉念（張開手掌）
+          </text>
+
+          <rect x="404" y="164" width="254" height="62" rx="12" fill="var(--bg-surface)" stroke="var(--border-soft)" stroke-width="1.2" />
+          <text x="531" y="190" text-anchor="middle" fill="var(--text-main)" font-size="15" font-weight="700" font-family="'Noto Sans TC', sans-serif">1. 覺察念頭</text>
+          <text x="531" y="213" text-anchor="middle" fill="var(--text-muted)" font-size="12.5" font-family="'Noto Sans TC', sans-serif">退後一步，看見「這只是腦中的念頭」</text>
+          <line x1="531" y1="226" x2="531" y2="249" stroke="var(--accent-sage)" stroke-width="2" marker-end="url(#arrGreen)" />
+
+          <rect x="404" y="255" width="254" height="62" rx="12" fill="var(--bg-surface)" stroke="var(--accent-amber)" stroke-width="2.2" />
+          <text x="531" y="281" text-anchor="middle" fill="var(--accent-amber)" font-size="15.5" font-weight="700" font-family="'Noto Serif TC', serif">2. 默念「我可能錯了」</text>
+          <text x="531" y="304" text-anchor="middle" fill="var(--text-muted)" font-size="12.5" font-family="'Noto Sans TC', sans-serif">鬆動自我防衛，為真相與善意留白</text>
+          <line x1="531" y1="317" x2="531" y2="340" stroke="var(--accent-sage)" stroke-width="2" marker-end="url(#arrGreen)" />
+
+          <rect x="404" y="346" width="254" height="62" rx="12" fill="var(--bg-surface)" stroke="var(--border-soft)" stroke-width="1.2" />
+          <text x="531" y="372" text-anchor="middle" fill="var(--text-main)" font-size="15" font-weight="700" font-family="'Noto Sans TC', sans-serif">3. 張開手掌</text>
+          <text x="531" y="395" text-anchor="middle" fill="var(--text-muted)" font-size="12.5" font-family="'Noto Sans TC', sans-serif">不餵養焦慮注意力，讓執念自然飛去</text>
+          <line x1="531" y1="408" x2="531" y2="431" stroke="var(--accent-sage)" stroke-width="2" marker-end="url(#arrGreen)" />
+
+          <rect x="404" y="437" width="254" height="72" rx="12" fill="var(--bg-surface)" stroke="var(--accent-sage)" stroke-width="1.8" />
+          <text x="531" y="466" text-anchor="middle" fill="var(--accent-sage)" font-size="16" font-weight="700" font-family="'Noto Sans TC', sans-serif">4. 平靜與自由</text>
+          <text x="531" y="490" text-anchor="middle" fill="var(--text-muted)" font-size="12.5" font-family="'Noto Sans TC', sans-serif">接納無常變化，重拾內心的寬廣與連結</text>
+        </svg>
+      </div>
+
+      <!-- 圖解二：溫潤繪本風「握緊拳頭轉為張開手掌、放出飛鳥與樹葉」意境插畫 -->
+      <div class="theme-subcard mt-5 overflow-hidden rounded-2xl border p-4 sm:p-6">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <span class="amber-soft rounded-full px-3 py-0.5 text-xs font-bold">繪本意境插畫</span>
+          <span class="theme-muted text-xs">從緊握控制到張開手掌，讓念頭如飛鳥與落葉自由飛去</span>
+        </div>
+        <svg
+          viewBox="0 0 720 220"
+          class="h-auto w-full rounded-xl"
+          role="img"
+          aria-label="握緊的拳頭轉為張開手掌，放出飛鳥與樹葉的溫潤繪本插畫"
+        >
+          <defs>
+            <linearGradient id="handSky" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="var(--bg-callout)" />
+              <stop offset="50%" stop-color="var(--art-sky-bot)" />
+              <stop offset="100%" stop-color="var(--accent-sage-soft)" />
+            </linearGradient>
+          </defs>
+
+          <!-- 溫潤背景 -->
+          <rect width="720" height="220" rx="16" fill="url(#handSky)" />
+
+          <!-- 左側：緊握拳頭與緊繃氣場 -->
+          <g transform="translate(55, 25)">
+            <circle cx="95" cy="90" r="64" fill="var(--danger-bg)" />
+            <circle cx="95" cy="90" r="46" fill="none" stroke="var(--danger-text)" stroke-dasharray="4 4" stroke-opacity="0.5" stroke-width="1.5" />
+            <!-- 緊握拳頭繪本手繪線條 -->
+            <path
+              d="M66 118 C60 95, 65 72, 82 68 C89 66, 95 72, 96 76 C100 69, 108 69, 111 77 C116 71, 124 73, 125 82 C131 80, 136 86, 134 98 C132 115, 118 128, 96 130 C80 131, 70 126, 66 118 Z"
+              fill="var(--bg-surface)"
+              stroke="var(--danger-text)"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <!-- 指節壓紋與大拇指緊扣 -->
+            <path d="M82 76 L82 98 M97 76 L97 98 M112 79 L111 99" stroke="var(--danger-text)" stroke-width="2" stroke-linecap="round" />
+            <path d="M74 102 C85 95, 105 97, 114 106 C105 114, 86 114, 74 102 Z" fill="var(--bg-callout)" stroke="var(--danger-text)" stroke-width="2" />
+            <!-- 手腕 -->
+            <path d="M76 128 L74 152 M112 128 L114 152" stroke="var(--danger-text)" stroke-width="2.2" stroke-linecap="round" />
+            <text x="95" y="176" text-anchor="middle" fill="var(--danger-text)" font-size="13" font-weight="700" font-family="'Noto Serif TC', serif">
+              緊握控制・能量耗竭
+            </text>
+          </g>
+
+          <!-- 中央：柔和轉換光波與微風曲線 -->
+          <g>
+            <path d="M238 112 C285 95, 325 128, 376 108" fill="none" stroke="var(--accent-amber)" stroke-width="2.2" stroke-dasharray="6 5" />
+            <polygon points="374,102 386,107 375,114" fill="var(--accent-amber)" />
+            <text x="310" y="92" text-anchor="middle" fill="var(--accent-amber)" font-size="12.5" font-weight="700" font-family="'Noto Serif TC', serif">
+              鬆開指節
+            </text>
+            <text x="310" y="136" text-anchor="middle" fill="var(--text-muted)" font-size="11.5" font-family="'Noto Sans TC', sans-serif">
+              不餵養念頭的注意力
+            </text>
+          </g>
+
+          <!-- 右側：張開手掌，放出飛鳥與飄舞樹葉 -->
+          <g transform="translate(390, 18)">
+            <!-- 暖光光暈 -->
+            <circle cx="155" cy="98" r="72" fill="var(--art-glow)" opacity="0.18" />
+            <circle cx="155" cy="98" r="46" fill="var(--art-glow)" opacity="0.22" />
+
+            <!-- 張開托起的手掌 -->
+            <path
+              d="M78 142 C102 138, 128 134, 158 138 C178 141, 198 132, 212 124 C218 120, 223 126, 216 132 C202 144, 180 156, 152 156 C125 156, 98 156, 78 156 Z"
+              fill="var(--bg-surface)"
+              stroke="var(--accent-sage)"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <path d="M150 137 C165 126, 186 118, 200 116" fill="none" stroke="var(--accent-sage)" stroke-width="2" stroke-linecap="round" />
+
+            <!-- 向上展翅的飛鳥群 -->
+            <path d="M126 92 Q136 78 146 90 Q156 76 168 88" fill="none" stroke="var(--accent-sage)" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M174 62 Q183 50 192 60 Q200 49 210 58" fill="none" stroke="var(--accent-amber)" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M98 58 Q105 49 112 56 Q119 48 126 55" fill="none" stroke="var(--accent-sage)" stroke-width="1.8" stroke-linecap="round" opacity="0.8" />
+
+            <!-- 隨風飄散的森林葉片 -->
+            <g fill="var(--accent-sage)" opacity="0.85">
+              <path d="M148 112 C154 102, 166 102, 168 112 C160 118, 152 117, 148 112 Z" />
+              <path d="M212 88 C220 79, 231 82, 230 92 C222 96, 214 93, 212 88 Z" fill="var(--accent-amber)" />
+              <path d="M116 116 C122 108, 132 109, 132 118 C126 122, 119 120, 116 116 Z" opacity="0.7" />
+              <path d="M242 66 C249 58, 258 60, 258 69 C251 73, 245 70, 242 66 Z" />
+            </g>
+
+            <!-- 柔和微風線 -->
+            <path d="M110 74 Q165 56, 232 42" fill="none" stroke="var(--accent-amber)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7" />
+
+            <text x="155" y="182" text-anchor="middle" fill="var(--accent-sage)" font-size="13" font-weight="700" font-family="'Noto Serif TC', serif">
+              張開手掌・讓念頭與微風自由流動
+            </text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         03 五大智慧錦囊與思維對照翻牌卡（暗色高對比徹底修復）
+         ======================================================================= -->
+    <section id="sec-03" class="theme-surface scroll-mt-20 rounded-3xl border p-5 sm:p-8">
+      <div class="flex items-center gap-3.5 border-b pb-4" style="border-color: var(--border-soft);">
+        <span class="sage-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold">03</span>
+        <div>
+          <h2 class="font-serif text-xl font-bold sm:text-2xl">五大智慧錦囊與思維對照翻牌卡</h2>
+          <p class="theme-muted text-xs sm:text-sm">提煉全書五項立即可用的心靈工具，並透過互動翻牌練習轉念</p>
+        </div>
+      </div>
+
+      <!-- Part A：5 張五大核心錦囊子卡片 -->
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <!-- 錦囊 1 -->
+        <article class="theme-subcard flex flex-col justify-between rounded-2xl border p-5">
+          <div>
+            <span class="sage-bg rounded-lg px-2.5 py-0.5 text-xs font-bold">錦囊 ①</span>
+            <h3 class="mt-3 font-serif text-lg font-bold">不要相信你的每個念頭</h3>
+            <p class="amber-text mt-0.5 text-xs font-semibold">副題：我的超能力</p>
+            <p class="theme-muted mt-2.5 text-sm">
+              我們無法阻止大腦像收音機般不停廣播，但只要看穿念頭不等於事實，就不再被焦慮與自我批判牽著鼻子走。
+            </p>
+          </div>
+          <div class="mt-4 rounded-xl p-2.5 text-xs" style="background-color: var(--accent-sage-soft);">
+            <strong class="sage-text">實踐口訣：</strong>「我聽見這個想法了，但我現在不打算相信它。」
+          </div>
+        </article>
+
+        <!-- 錦囊 2 -->
+        <article class="theme-subcard flex flex-col justify-between rounded-2xl border p-5">
+          <div>
+            <span class="amber-bg rounded-lg px-2.5 py-0.5 text-xs font-bold">錦囊 ②</span>
+            <h3 class="mt-3 font-serif text-lg font-bold">我可能錯了</h3>
+            <p class="amber-text mt-0.5 text-xs font-semibold">副題：化解衝突的魔法咒語</p>
+            <p class="theme-muted mt-2.5 text-sm">
+              大多數爭執源於雙方死守「我百分之百是對的」。懷抱誠意在心中默念三次「我可能錯了」，能瞬間刺破自我膨脹的氣球。
+            </p>
+          </div>
+          <div class="mt-4 rounded-xl p-2.5 text-xs" style="background-color: var(--accent-amber-soft);">
+            <strong class="amber-text">實踐口訣：</strong>「我想要贏得這場辯論，還是想保住彼此的關係？」
+          </div>
+        </article>
+
+        <!-- 錦囊 3 -->
+        <article class="theme-subcard flex flex-col justify-between rounded-2xl border p-5">
+          <div>
+            <span class="sage-bg rounded-lg px-2.5 py-0.5 text-xs font-bold">錦囊 ③</span>
+            <h3 class="mt-3 font-serif text-lg font-bold">可是，我會知道</h3>
+            <p class="amber-text mt-0.5 text-xs font-semibold">副題：無需觀眾的內在誠信</p>
+            <p class="theme-muted mt-2.5 text-sm">
+              即使四下無人，自己的良知始終在場。真誠與善良不是為了換取掌聲，而是為了與唯一陪伴自己一生的「自己」坦然相處。
+            </p>
+          </div>
+          <div class="mt-4 rounded-xl p-2.5 text-xs" style="background-color: var(--accent-sage-soft);">
+            <strong class="sage-text">實踐口訣：</strong>「把金箔貼在佛像背後，心安本身就是最大的回報。」
+          </div>
+        </article>
+
+        <!-- 錦囊 4 -->
+        <article class="theme-subcard flex flex-col justify-between rounded-2xl border p-5">
+          <div>
+            <span class="amber-bg rounded-lg px-2.5 py-0.5 text-xs font-bold">錦囊 ④</span>
+            <h3 class="mt-3 font-serif text-lg font-bold">喜歡他人本來的樣子</h3>
+            <p class="amber-text mt-0.5 text-xs font-semibold">副題：放下改造執念</p>
+            <p class="theme-muted mt-2.5 text-sm">
+              強迫身邊的人照著自己的劇本改變，只會製造無止盡的挫敗與疏離。練習尊重差異，往往能看見對方原本就有的光亮。
+            </p>
+          </div>
+          <div class="mt-4 rounded-xl p-2.5 text-xs" style="background-color: var(--accent-amber-soft);">
+            <strong class="amber-text">實踐口訣：</strong>「放掉『他應該要怎樣』的尺，才能真正看見眼前的人。」
+          </div>
+        </article>
+
+        <!-- 錦囊 5 -->
+        <article class="theme-subcard flex flex-col justify-between rounded-2xl border p-5 md:col-span-2 lg:col-span-2">
+          <div>
+            <span class="sage-bg rounded-lg px-2.5 py-0.5 text-xs font-bold">錦囊 ⑤</span>
+            <h3 class="mt-3 font-serif text-lg font-bold">這也會過去</h3>
+            <p class="amber-text mt-0.5 text-xs font-semibold">副題：擁抱無常與當下</p>
+            <p class="theme-muted mt-2.5 text-sm">
+              低谷不會永遠停留，順境也不會永恆不變。懂得「這也會過去」，讓人在痛苦裡看見希望的出口，在幸福裡更加珍惜眼前微小的當下，並停止盲目美化那條「沒走過的路」。
+            </p>
+          </div>
+          <div class="mt-4 rounded-xl p-2.5 text-xs" style="background-color: var(--accent-sage-soft);">
+            <strong class="sage-text">實踐口訣：</strong>「可能是好事，也可能不是；不急著替人生下定論，先溫柔活在此刻。」
+          </div>
+        </article>
+      </div>
+
+      <!-- Part B：4 張高對比互動 3D 翻牌卡 -->
+      <div class="mt-8 border-t pt-6" style="border-color: var(--border-soft);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-lg font-bold">互動翻牌：慣性執念 vs. 森林智者視角</h3>
+            <p class="theme-muted text-xs sm:text-sm">點擊卡片（或按空白鍵／輸入鍵）翻面，深淺模式下皆保持銳利清晰</p>
+          </div>
+          <button
+            id="flip-all-btn"
+            type="button"
+            class="sage-soft rounded-xl px-4 py-2 text-xs font-semibold hover:opacity-90 active:scale-95"
+          >
+            全部翻面
+          </button>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <!-- 翻牌 1 -->
+          <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="翻牌一：意見衝突情境">
+            <div class="flip-card-inner">
+              <div class="flip-card-face flip-card-front">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flip-front-tag rounded-full px-3 py-1 text-xs font-bold">慣性執念（平常的我）</span>
+                  <span class="flip-front-desc text-xs font-semibold">點擊翻面 ↻</span>
+                </div>
+                <p class="flip-front-title my-3 font-serif text-base font-bold leading-relaxed sm:text-lg">
+                  「他明明就搞錯重點了！我一定要據理力爭，讓他親口承認是我對的！」
+                </p>
+                <div class="flip-front-desc text-xs font-medium">情境：伴侶拌嘴或職場意見對立</div>
+              </div>
+
+              <div class="flip-card-face flip-card-back">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flip-back-tag rounded-full px-3 py-1 text-xs font-bold">森林智者（書中視角）</span>
+                  <span class="flip-back-desc text-xs font-semibold">點擊翻回 ↺</span>
+                </div>
+                <p class="flip-back-title my-3 font-serif text-base font-bold leading-relaxed sm:text-lg">
+                  「先深呼吸，在心裡誠心默念三次『我可能錯了』。別把這句話丟給對方，而是用來鬆開自己的防衛。」
+                </p>
+                <div class="flip-back-desc text-xs font-medium">轉念關鍵：從「爭輸贏」回到「修復連結」</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 翻牌 2 -->
+          <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="翻牌二：深夜焦慮情境">
+            <div class="flip-card-inner">
+              <div class="flip-card-face flip-card-front">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flip-front-tag rounded-full px-3 py-1 text-xs font-bold">慣性執念（平常的我）</span>
+                  <span class="flip-front-desc text-xs font-semibold">點擊翻面 ↻</span>
+                </div>
+                <p class="flip-front-title my-3 font-serif text-base font-bold leading-relaxed sm:text-lg">
+                  「萬一計畫失敗、大家對我失望怎麼辦？腦袋停不下來，越想越心慌……」
+                </p>
+                <div class="flip-front-desc text-xs font-medium">情境：深夜失眠、災難化過度預演</div>
+              </div>
+
+              <div class="flip-card-face flip-card-back">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flip-back-tag rounded-full px-3 py-1 text-xs font-bold">森林智者（書中視角）</span>
+                  <span class="flip-back-desc text-xs font-semibold">點擊翻回 ↺</span>
+                </div>
+                <p class="flip-back-title my-3 font-serif text-base font-bold leading-relaxed sm:text-lg">
+                  「念頭唯一的養分是注意力。我一生擔心的事多半都沒發生，此刻我選擇鬆開拳頭，不相信這個恐懼念頭。」
+                </p>
+                <div class="flip-back-desc text-xs font-medium">轉念關鍵：覺察腦中廣播，但不當真</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 翻牌 3 -->
+          <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="翻牌三：控制與改造他人">
+            <div class="flip-card-inner">
+              <div class="flip-card-face flip-card-front">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flip-front-tag rounded-full px-3 py-1 text-xs font-bold">慣性執念（平常的我）</span>
+                  <span class="flip-front-desc text-xs font-semibold">點擊翻面 ↻</span>
+                </div>
+                <p class="flip-front-title my-3 font-serif text-base font-bold leading-relaxed sm:text-lg">
+                  「計畫全被打亂了！為什麼事情和身邊的人，永遠不能照我安排的劇本走？」
+                </p>
+                <div class="flip-front-desc text-xs font-medium">情境：突發變故、控制感流失</div>
+              </div>
+
+              <div class="flip-card-face flip-card-back">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flip-back-tag rounded-full px-3 py-1 text-xs font-bold">森林智者（書中視角）</span>
+                  <span class="flip-back-desc text-xs font-semibold">點擊翻回 ↺</span>
+                </div>
+                <p class="flip-back-title my-3 font-serif text-base font-bold leading-relaxed sm:text-lg">
+                  「制定計畫沒問題，但執著『計畫必須實現』才會受苦。張開手掌吧，讓生命帶你走向意想不到的風景。」
+                </p>
+                <div class="flip-back-desc text-xs font-medium">轉念關鍵：允許「不知道」與不完美</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 翻牌 4 -->
+          <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="翻牌四：低潮與後悔選擇">
+            <div class="flip-card-inner">
+              <div class="flip-card-face flip-card-front">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flip-front-tag rounded-full px-3 py-1 text-xs font-bold">慣性執念（平常的我）</span>
+                  <span class="flip-front-desc text-xs font-semibold">點擊翻面 ↻</span>
+                </div>
+                <p class="flip-front-title my-3 font-serif text-base font-bold leading-relaxed sm:text-lg">
+                  「早知道當初選另一條路就好了！我現在陷入低潮，是不是證明我做錯決定？」
+                </p>
+                <div class="flip-front-desc text-xs font-medium">情境：陷入低谷、後悔與自我責怪</div>
+              </div>
+
+              <div class="flip-card-face flip-card-back">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flip-back-tag rounded-full px-3 py-1 text-xs font-bold">森林智者（書中視角）</span>
+                  <span class="flip-back-desc text-xs font-semibold">點擊翻回 ↺</span>
+                </div>
+                <p class="flip-back-title my-3 font-serif text-base font-bold leading-relaxed sm:text-lg">
+                  「別美化那條沒走過的路。這也會過去——在風暴裡對自己溫柔一點，今天的挫折也許正悄悄孕育未來的禮物。」
+                </p>
+                <div class="flip-back-desc text-xs font-medium">轉念關鍵：擁抱無常，練習自我慈悲</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         04 原著重要文字片段（5 段可展開／收合精讀卡，全繁體中文）
+         ======================================================================= -->
+    <section id="sec-04" class="theme-surface scroll-mt-20 rounded-3xl border p-5 sm:p-8">
+      <div class="flex items-center gap-3.5 border-b pb-4" style="border-color: var(--border-soft);">
+        <span class="amber-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold">04</span>
+        <div>
+          <h2 class="font-serif text-xl font-bold sm:text-2xl">原著重要文字片段（精讀引文卡）</h2>
+          <p class="theme-muted text-xs sm:text-sm">精選 5 段最動人的原著核心段落，首張預設展開，其餘可一鍵展開細讀</p>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4">
+        <!-- 片段 1（預設展開） -->
+        <article class="excerpt-card theme-subcard rounded-2xl border p-5" data-expanded="true">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="sage-soft rounded-full px-2.5 py-0.5 text-xs font-semibold">出處：前言・我的超能力</span>
+              <h3 class="mt-2 font-serif text-base font-bold sm:text-lg">
+                一、我們無法選擇念頭，只能選擇要不要相信它們
+              </h3>
+            </div>
+            <button
+              type="button"
+              class="excerpt-toggle sage-soft shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 active:scale-95"
+              aria-expanded="true"
+            >
+              收合 ▲
+            </button>
+          </div>
+          <div class="excerpt-body mt-4 space-y-4">
+            <blockquote class="excerpt-serif theme-surface rounded-r-2xl py-4 pl-4 pr-4 text-sm sm:text-base">
+              「如果有人問我，在泰國森林寺院裡修行十七年，到底學到了什麼最了不起的本領？我會笑著回答：我獲得了一項超能力——我不再相信腦中閃過的每一個念頭。我們無法命令大腦停止產生想法，也無法挑選下一個冒出來的念頭是什麼；但我們永遠擁有一個無比珍貴的自由，那就是決定要不要把這些念頭當真。當你不再盲從腦中的每一個聲音，內在的折磨就會在瞬間安靜一半。」
+            </blockquote>
+            <div class="theme-callout rounded-xl border p-4">
+              <div class="amber-text text-xs font-bold tracking-wide">✦ 為什麼這段重要（側邊批註）</div>
+              <p class="theme-muted mt-1 text-xs leading-relaxed sm:text-sm">
+                這段話是整本書的靈魂鑰匙。許多人誤以為平靜代表「腦袋一片空白」，結果越逼自己別亂想反而越焦慮；比約恩點破真正能帶來自由的，是看穿念頭只是過客，而非必須服從的命令。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 片段 2 -->
+        <article class="excerpt-card theme-subcard rounded-2xl border p-5" data-expanded="false">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="amber-soft rounded-full px-2.5 py-0.5 text-xs font-semibold">出處：第十三章・有魔法的箴言</span>
+              <h3 class="mt-2 font-serif text-base font-bold sm:text-lg">
+                二、禪堂裡的魔法箴言，與隔天煎蛋旁的「妳可能錯了」
+              </h3>
+            </div>
+            <button
+              type="button"
+              class="excerpt-toggle sage-soft shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 active:scale-95"
+              aria-expanded="false"
+            >
+              展開精讀 ▼
+            </button>
+          </div>
+          <div class="excerpt-body mt-4 hidden space-y-4">
+            <blockquote class="excerpt-serif theme-surface rounded-r-2xl py-4 pl-4 pr-4 text-sm sm:text-base">
+              「阿姜・賈亞薩羅在禪堂裡告訴我們：當衝突即將一觸即發時，誠心對自己默念三次『我可能錯了』。這句話如此簡單，卻蘊含不可思議的魔力。有意思的是，後來某天早晨在廚房煎蛋時，我與妻子伊莉莎白起了點小爭執。我心裡明明記著這句箴言，倔強的自尊卻搶先開口，對著她脫口而出：『妳可能錯了！』兩人愣了一下隨即大笑。我這才深刻體會，這句魔法咒語只有用在自己身上才有效，拿去對準別人時，只會變成另一把武器。」
+            </blockquote>
+            <div class="theme-callout rounded-xl border p-4">
+              <div class="amber-text text-xs font-bold tracking-wide">✦ 為什麼這段重要（側邊批註）</div>
+              <p class="theme-muted mt-1 text-xs leading-relaxed sm:text-sm">
+                這則廚房煎蛋的真實插曲，展現了比約恩最迷人的自嘲幽默。連修行十七年的僧侶在伴侶面前都會忍不住想改口說「妳可能錯了」，這份坦誠卸下了讀者的壓力，也精準點出：覺察永遠是向內照見自己，而不是拿去檢討別人。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 片段 3 -->
+        <article class="excerpt-card theme-subcard rounded-2xl border p-5" data-expanded="false">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="sage-soft rounded-full px-2.5 py-0.5 text-xs font-semibold">出處：關於控制與計畫</span>
+              <h3 class="mt-2 font-serif text-base font-bold sm:text-lg">
+                三、制定計畫很好，但認為計畫「必須實現」才是受苦之源
+              </h3>
+            </div>
+            <button
+              type="button"
+              class="excerpt-toggle sage-soft shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 active:scale-95"
+              aria-expanded="false"
+            >
+              展開精讀 ▼
+            </button>
+          </div>
+          <div class="excerpt-body mt-4 hidden space-y-4">
+            <blockquote class="excerpt-serif theme-surface rounded-r-2xl py-4 pl-4 pr-4 text-sm sm:text-base">
+              「回顧這一生，我花費無數力氣擔心過的事情，絕大多數從來沒有發生過。制定計畫本身沒有任何不妥，我們當然可以為明天做好準備；但『制定計畫』與『認定計畫必須照著我的意思實現』之間，有著天壤之別。每當我們以為自己能完全掌控人生這條大河，只要水流稍微轉彎，我們就會陷入焦慮與憤怒；唯有承認自己其實不知道下一刻會發生什麼，內心才能真正鬆弛下來。」
+            </blockquote>
+            <div class="theme-callout rounded-xl border p-4">
+              <div class="amber-text text-xs font-bold tracking-wide">✦ 為什麼這段重要（側邊批註）</div>
+              <p class="theme-muted mt-1 text-xs leading-relaxed sm:text-sm">
+                這段話釐清了現代職場人最常見的誤解：放下控制絕不是「放棄努力、不做規劃」，而是盡力規劃之後，把結果的掌控權交還給生命，讓自己在計畫變動時保有彈性與從容。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 片段 4 -->
+        <article class="excerpt-card theme-subcard rounded-2xl border p-5" data-expanded="false">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="amber-soft rounded-full px-2.5 py-0.5 text-xs font-semibold">出處：第十八章・握緊的拳頭，張開的手掌</span>
+              <h3 class="mt-2 font-serif text-base font-bold sm:text-lg">
+                四、念頭唯一的養分是注意力，鬆開手掌讓它飛去
+              </h3>
+            </div>
+            <button
+              type="button"
+              class="excerpt-toggle sage-soft shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 active:scale-95"
+              aria-expanded="false"
+            >
+              展開精讀 ▼
+            </button>
+          </div>
+          <div class="excerpt-body mt-4 hidden space-y-4">
+            <blockquote class="excerpt-serif theme-surface rounded-r-2xl py-4 pl-4 pr-4 text-sm sm:text-base">
+              「念頭就像停在枝頭的鳥，它唯一賴以維生的養分，就是你的注意力。當你越是緊握拳頭、越是與一個令你痛苦的想法搏鬥，你就給了它越多力量。試著輕輕把拳頭張開吧——當你停止餵養焦慮、不再死死抓著不放，那些沉重的念頭反而會像鬆手後的鳥兒一樣，自己振翅飛走，而你空出來的掌心，終於能接住此刻的微風與寧靜。」
+            </blockquote>
+            <div class="theme-callout rounded-xl border p-4">
+              <div class="amber-text text-xs font-bold tracking-wide">✦ 為什麼這段重要（側邊批註）</div>
+              <p class="theme-muted mt-1 text-xs leading-relaxed sm:text-sm">
+                作者把抽象的心理機制化為身體能立刻感受到的動作。下次焦慮或委屈纏身時，不必硬逼自己「想開一點」，只要先察覺自己是否正「緊握拳頭」，從身體的鬆手帶動心理的放手。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 片段 5 -->
+        <article class="excerpt-card theme-subcard rounded-2xl border p-5" data-expanded="false">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="sage-soft rounded-full px-2.5 py-0.5 text-xs font-semibold">出處：鏡邊便利貼與宇宙的模樣</span>
+              <h3 class="mt-2 font-serif text-base font-bold sm:text-lg">
+                五、永遠與人為善；宇宙不是它本來的面貌，而是你的模樣
+              </h3>
+            </div>
+            <button
+              type="button"
+              class="excerpt-toggle sage-soft shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 active:scale-95"
+              aria-expanded="false"
+            >
+              展開精讀 ▼
+            </button>
+          </div>
+          <div class="excerpt-body mt-4 hidden space-y-4">
+            <blockquote class="excerpt-serif theme-surface rounded-r-2xl py-4 pl-4 pr-4 text-sm sm:text-base">
+              「我在鏡子旁貼了一張提醒自己的便利貼：『你遇見的每一個人，都在進行一場你一無所知的戰鬥。所以，永遠與人為善。』當我們帶著防備、怨懟與批判看待世界，眼前的一切就會顯得充滿敵意；相反地，當我們選擇懷抱溫柔與好奇去回應，世界也會向我們展開柔和的臉龐。因為宇宙呈現給你的，從來不只是它本來的面貌，而是你內心的模樣。」
+            </blockquote>
+            <div class="theme-callout rounded-xl border p-4">
+              <div class="amber-text text-xs font-bold tracking-wide">✦ 為什麼這段重要（側邊批註）</div>
+              <p class="theme-muted mt-1 text-xs leading-relaxed sm:text-sm">
+                這兩句話將全書從「個人情緒安頓」提升至「看待世界的溫柔高度」。理解每個人背後都有不為人知的苦衷，能瞬間融化日常裡的許多冷漠與誤解，讓善意成為最自然的處世方式。
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         05 書中經典故事與隱喻檔案庫（附 6 幅專屬橫幅繪本 SVG 插畫）
+         ======================================================================= -->
+    <section id="sec-05" class="theme-surface scroll-mt-20 rounded-3xl border p-5 sm:p-8">
+      <div class="flex items-center gap-3.5 border-b pb-4" style="border-color: var(--border-soft);">
+        <span class="amber-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold">05</span>
+        <div>
+          <h2 class="font-serif text-xl font-bold sm:text-2xl">書中經典故事與隱喻檔案庫</h2>
+          <p class="theme-muted text-xs sm:text-sm">六幅專屬繪本意境插畫，串連全書最令人回味的人生寓言與真實故事</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+
+        <!-- 故事 1：阿姜・賈亞薩羅的魔法咒語（插畫：禪堂夜燈與熱咖啡香） -->
+        <article class="theme-subcard flex flex-col overflow-hidden rounded-2xl border">
+          <svg viewBox="0 0 420 140" class="h-auto w-full" role="img" aria-label="禪堂夜燈與熱咖啡香插畫">
+            <rect width="420" height="140" fill="var(--art-night-top)" />
+            <ellipse cx="145" cy="70" rx="110" ry="60" fill="var(--art-glow)" opacity="0.2" />
+            <!-- 禪堂木窗剪影 -->
+            <rect x="26" y="18" width="94" height="92" rx="6" fill="var(--art-night-bot)" stroke="var(--art-glow)" stroke-opacity="0.35" stroke-width="1.5" />
+            <line x1="73" y1="18" x2="73" y2="110" stroke="var(--art-night-top)" stroke-width="2" />
+            <line x1="26" y1="64" x2="120" y2="64" stroke="var(--art-night-top)" stroke-width="2" />
+            <!-- 窗外彎月 -->
+            <path d="M52 34 A11 11 0 1 0 64 46 A9 9 0 1 1 52 34 Z" fill="#F7D188" opacity="0.9" />
+            <!-- 懸掛夜燈 -->
+            <line x1="168" y1="0" x2="168" y2="34" stroke="#E8B572" stroke-width="1.6" />
+            <path d="M154 48 Q168 28 182 48 Z" fill="#E8B572" />
+            <circle cx="168" cy="52" r="7" fill="#FFF7D6" />
+            <circle cx="168" cy="52" r="24" fill="#F2C27B" opacity="0.28" />
+            <!-- 木桌與熱咖啡杯 -->
+            <rect x="0" y="114" width="420" height="26" fill="var(--art-hill-near)" opacity="0.7" />
+            <rect x="268" y="84" width="40" height="30" rx="5" fill="#FDF9E7" />
+            <path d="M308 90 C320 90, 320 106, 308 106" fill="none" stroke="#FDF9E7" stroke-width="3.5" />
+            <!-- 裊裊咖啡香 -->
+            <path d="M278 78 Q272 64 282 54 T280 34" fill="none" stroke="#F7D188" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+            <path d="M294 76 Q300 62 290 50 T295 30" fill="none" stroke="#F7D188" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+          </svg>
+          <div class="flex flex-1 flex-col p-5">
+            <span class="sage-soft self-start rounded-full px-2.5 py-0.5 text-xs font-bold">檔案 01・禪堂夜話</span>
+            <h3 class="mt-2.5 font-serif text-lg font-bold">阿姜・賈亞薩羅的魔法咒語</h3>
+            <div class="mt-3 flex-1 space-y-2.5 text-xs leading-relaxed sm:text-sm">
+              <p><strong class="sage-text">故事脈絡：</strong>深夜禪堂裡，住持端著溫熱飲品與僧眾談心，分享他一生中最受用、能化解任何衝突的一句護身箴言。</p>
+              <p><strong class="amber-text">轉折點：</strong>那句話並非深奧佛經，而是極其樸實的五個字——「我可能錯了」。當人誠實說出這句話，緊繃的自我防衛瞬間瓦解。</p>
+              <p class="theme-callout rounded-xl border p-3"><strong>給讀者的啟示：</strong>承認自己視野有限不是示弱，而是最高級的成熟；先對自己說這句話，才能看見衝突背後的善意。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 故事 2：阿姜・帕薩諾的威士忌（插畫：聖誕夜靜置的威士忌酒杯與星光） -->
+        <article class="theme-subcard flex flex-col overflow-hidden rounded-2xl border">
+          <svg viewBox="0 0 420 140" class="h-auto w-full" role="img" aria-label="聖誕夜靜置的威士忌酒杯與星光插畫">
+            <rect width="420" height="140" fill="var(--art-night-top)" />
+            <!-- 夜空星點 -->
+            <g fill="#F7D188">
+              <circle cx="54" cy="28" r="2" opacity="0.85" />
+              <circle cx="112" cy="42" r="1.5" opacity="0.7" />
+              <circle cx="195" cy="24" r="2.2" opacity="0.9" />
+              <circle cx="315" cy="30" r="1.8" opacity="0.8" />
+              <circle cx="364" cy="48" r="2.4" opacity="0.9" />
+              <path d="M90 22 L92 27 L97 29 L92 31 L90 36 L88 31 L83 29 L88 27 Z" opacity="0.95" />
+              <path d="M342 18 L344 23 L349 25 L344 27 L342 32 L340 27 L335 25 L340 23 Z" opacity="0.85" />
+            </g>
+            <!-- 遠處雪松剪影 -->
+            <polygon points="48,112 34,132 62,132" fill="var(--art-hill-near)" opacity="0.65" />
+            <polygon points="374,104 358,132 390,132" fill="var(--art-hill-near)" opacity="0.65" />
+            <!-- 桌面 -->
+            <rect x="0" y="114" width="420" height="26" fill="var(--art-night-bot)" />
+            <!-- 靜置的威士忌厚底玻璃杯 -->
+            <circle cx="210" cy="86" r="46" fill="#E8B572" opacity="0.16" />
+            <path d="M186 58 L234 58 L230 112 L190 112 Z" fill="rgba(255,253,246,0.16)" stroke="#EAF2EC" stroke-width="2" />
+            <!-- 琥珀酒液 -->
+            <path d="M188 80 L232 80 L229 107 L191 107 Z" fill="#C9873E" opacity="0.85" />
+            <ellipse cx="210" cy="80" rx="22" ry="4" fill="#E8B572" />
+            <!-- 冰塊反光 -->
+            <rect x="200" y="85" width="14" height="14" rx="2" transform="rotate(12 207 92)" fill="#FFFDF6" opacity="0.35" />
+          </svg>
+          <div class="flex flex-1 flex-col p-5">
+            <span class="amber-soft self-start rounded-full px-2.5 py-0.5 text-xs font-bold">檔案 02・無需觀眾的誠信</span>
+            <h3 class="mt-2.5 font-serif text-lg font-bold">阿姜・帕薩諾的威士忌：「可是，我會知道」</h3>
+            <div class="mt-3 flex-1 space-y-2.5 text-xs leading-relaxed sm:text-sm">
+              <p><strong class="sage-text">故事脈絡：</strong>出家十六年後首度回家過聖誕節的住持，被疼愛他的堂兄熱情勸酒：「這裡沒有別人，喝一小口沒人會知道。」</p>
+              <p><strong class="amber-text">轉折點：</strong>住持面帶微笑、極為平靜地回了一句：「可是，我會知道。」沒有說教，卻瞬間震撼在場每一個人。</p>
+              <p class="theme-callout rounded-xl border p-3"><strong>給讀者的啟示：</strong>誠信從來不是演給別人看的道德表演，而是為了守住與「自己」之間最清澈、無愧的關係。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 故事 3：將金箔貼在佛像背後（插畫：佛像背後閃耀的靜謐金箔） -->
+        <article class="theme-subcard flex flex-col overflow-hidden rounded-2xl border">
+          <svg viewBox="0 0 420 140" class="h-auto w-full" role="img" aria-label="佛像背後閃耀的靜謐金箔插畫">
+            <rect width="420" height="140" fill="var(--art-sky-top)" />
+            <!-- 溫潤光暈 -->
+            <circle cx="210" cy="76" r="58" fill="var(--art-glow)" opacity="0.28" />
+            <circle cx="210" cy="76" r="36" fill="var(--art-glow)" opacity="0.34" />
+            <!-- 靜謐禪坐佛像背影剪影 -->
+            <circle cx="210" cy="40" r="14" fill="var(--art-hill-near)" />
+            <circle cx="210" cy="24" r="5" fill="var(--art-hill-near)" />
+            <path d="M172 114 C172 82, 188 60, 210 60 C232 60, 248 82, 248 114 Z" fill="var(--art-hill-near)" />
+            <ellipse cx="210" cy="116" rx="58" ry="12" fill="var(--art-hill-mid)" />
+            <!-- 貼於佛像背後的閃耀金箔方片 -->
+            <rect x="200" y="72" width="16" height="16" rx="2" transform="rotate(-6 208 80)" fill="#F7D188" stroke="#FFFDF6" stroke-width="1" />
+            <rect x="210" y="82" width="14" height="14" rx="2" transform="rotate(8 217 89)" fill="#E8B572" opacity="0.95" />
+            <!-- 微光星芒 -->
+            <path d="M196 66 L198 70 L202 72 L198 74 L196 78 L194 74 L190 72 L194 70 Z" fill="#FFFDF6" />
+            <path d="M230 78 L231.5 81 L234.5 82.5 L231.5 84 L230 87 L228.5 84 L225.5 82.5 L228.5 81 Z" fill="#FFFDF6" />
+          </svg>
+          <div class="flex flex-1 flex-col p-5">
+            <span class="sage-soft self-start rounded-full px-2.5 py-0.5 text-xs font-bold">檔案 03・安靜的善意</span>
+            <h3 class="mt-2.5 font-serif text-lg font-bold">將金箔貼在佛像背後</h3>
+            <div class="mt-3 flex-1 space-y-2.5 text-xs leading-relaxed sm:text-sm">
+              <p><strong class="sage-text">故事脈絡：</strong>泰國寺院裡，信眾習慣將金箔貼在佛像正面祈福；但真正懂得修心的人，反而會默默走到無人注視的佛像背後貼上金箔。</p>
+              <p><strong class="amber-text">轉折點：</strong>正面閃閃發光容易吸引他人讚嘆，背後卻沒人會看見——這正好檢驗我們行善時，究竟是為了虛榮，還是出自純粹的愛。</p>
+              <p class="theme-callout rounded-xl border p-3"><strong>給讀者的啟示：</strong>不必急著在社群與人前證明自己的付出；在無人看見的角落依然溫柔正直，內心會湧現無比踏實的力量。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 故事 4：海灘上的鵝卵石（插畫：海浪拍打中漸趨圓潤發亮的鵝卵石） -->
+        <article class="theme-subcard flex flex-col overflow-hidden rounded-2xl border">
+          <svg viewBox="0 0 420 140" class="h-auto w-full" role="img" aria-label="海浪拍打中漸趨圓潤發亮的鵝卵石插畫">
+            <rect width="420" height="140" fill="var(--art-sky-bot)" />
+            <!-- 海面波浪 -->
+            <path d="M0 58 Q70 46 140 58 T280 58 T420 54 L420 140 L0 140 Z" fill="var(--art-water)" opacity="0.55" />
+            <path d="M0 82 Q85 70 170 84 T340 80 T420 84 L420 140 L0 140 Z" fill="var(--art-water)" opacity="0.82" />
+            <!-- 白色浪花曲線 -->
+            <path d="M18 86 Q90 74 168 88 T335 84 T412 88" fill="none" stroke="#FFFDF6" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+            <!-- 層疊圓潤發亮的鵝卵石 -->
+            <ellipse cx="146" cy="112" rx="34" ry="18" fill="var(--art-hill-near)" />
+            <ellipse cx="140" cy="106" rx="12" ry="4" fill="#FFFDF6" opacity="0.32" />
+
+            <ellipse cx="218" cy="114" rx="40" ry="20" fill="var(--accent-amber)" opacity="0.88" />
+            <ellipse cx="208" cy="107" rx="14" ry="4.5" fill="#FFFDF6" opacity="0.45" />
+
+            <ellipse cx="284" cy="116" rx="28" ry="15" fill="var(--art-hill-mid)" />
+            <ellipse cx="278" cy="111" rx="9" ry="3.5" fill="#FFFDF6" opacity="0.35" />
+
+            <ellipse cx="188" cy="94" rx="22" ry="12" fill="var(--bg-surface)" stroke="var(--art-hill-near)" stroke-width="1.5" />
+            <ellipse cx="184" cy="90" rx="7" ry="2.5" fill="var(--art-glow)" opacity="0.7" />
+          </svg>
+          <div class="flex flex-1 flex-col p-5">
+            <span class="amber-soft self-start rounded-full px-2.5 py-0.5 text-xs font-bold">檔案 04・關係的打磨</span>
+            <h3 class="mt-2.5 font-serif text-lg font-bold">海灘上的鵝卵石</h3>
+            <div class="mt-3 flex-1 space-y-2.5 text-xs leading-relaxed sm:text-sm">
+              <p><strong class="sage-text">故事脈絡：</strong>剛落入海灘的石塊都帶著尖銳稜角，在人際與寺院群體生活裡，彼此難免摩擦、碰撞，甚至讓人想逃回孤單的角落。</p>
+              <p><strong class="amber-text">轉折點：</strong>唯有願意留在生活的海浪中，與其他石頭日復一日地溫柔磨合，銳利傷人的稜角終會褪去，成為光滑圓潤、折射陽光的鵝卵石。</p>
+              <p class="theme-callout rounded-xl border p-3"><strong>給讀者的啟示：</strong>人際摩擦並不代表關係失敗，而是生命打磨我們的過程；在碰撞中練習柔軟，我們會成為更溫潤的人。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 故事 5：波斯國王的戒指與婚戒刻字（插畫：刻有「這也會過去」微光的金戒） -->
+        <article class="theme-subcard flex flex-col overflow-hidden rounded-2xl border">
+          <svg viewBox="0 0 420 140" class="h-auto w-full" role="img" aria-label="刻有這也會過去微光的金戒插畫">
+            <rect width="420" height="140" fill="var(--art-night-top)" />
+            <!-- 放射微光 -->
+            <circle cx="210" cy="72" r="56" fill="#E8B572" opacity="0.22" />
+            <circle cx="210" cy="72" r="34" fill="#F7D188" opacity="0.22" />
+            <!-- 金戒本體 -->
+            <ellipse cx="210" cy="78" rx="64" ry="30" fill="none" stroke="#E8B572" stroke-width="11" />
+            <ellipse cx="210" cy="78" rx="64" ry="30" fill="none" stroke="#FFF4D2" stroke-width="2" stroke-dasharray="42 180" />
+            <!-- 戒環微光刻字 -->
+            <text x="210" y="109" text-anchor="middle" fill="#FFFDF6" font-size="11.5" font-weight="700" letter-spacing="2" font-family="'Noto Serif TC', serif">
+              這也會過去
+            </text>
+            <!-- 四角星光 -->
+            <path d="M150 54 L152 59 L157 61 L152 63 L150 68 L148 63 L143 61 L148 59 Z" fill="#FFFDF6" />
+            <path d="M272 44 L273.5 47.5 L277 49 L273.5 50.5 L272 54 L270.5 50.5 L267 49 L270.5 47.5 Z" fill="#F7D188" />
+          </svg>
+          <div class="flex flex-1 flex-col p-5">
+            <span class="sage-soft self-start rounded-full px-2.5 py-0.5 text-xs font-bold">檔案 05・擁抱無常</span>
+            <h3 class="mt-2.5 font-serif text-lg font-bold">波斯國王的戒指與「最不浪漫的婚戒刻字」</h3>
+            <div class="mt-3 flex-1 space-y-2.5 text-xs leading-relaxed sm:text-sm">
+              <p><strong class="sage-text">故事脈絡：</strong>波斯國王尋求一句在狂喜與絕望時皆受用的箴言，智者送給他刻著「這也會過去」的戒指；比約恩甚至幽默地把這句話刻在自己的結婚戒指上。他也結合第十四章「可能是，可能不是」的塞翁失馬寓意，提醒別急著替眼前的好壞下結論。</p>
+              <p><strong class="amber-text">轉折點：</strong>看似最不浪漫的刻字，卻是最深情的提醒：正因一切終將流逝，我們在爭吵時才捨得早點和好，在相聚時才懂得全心珍惜。</p>
+              <p class="theme-callout rounded-xl border p-3"><strong>給讀者的啟示：</strong>失意時記得烏雲會散，順遂時懂得感恩當下；面對突發變故，不妨微笑說一句：「可能是好事，也可能不是。」</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 故事 6：波斯詩人魯米的原野（插畫：是非對錯之外的遼闊草原與微風） -->
+        <article class="theme-subcard flex flex-col overflow-hidden rounded-2xl border">
+          <svg viewBox="0 0 420 140" class="h-auto w-full" role="img" aria-label="是非對錯之外的遼闊草原與微風插畫">
+            <rect width="420" height="140" fill="var(--art-sky-top)" />
+            <!-- 落日微光 -->
+            <circle cx="318" cy="44" r="22" fill="var(--art-glow)" opacity="0.55" />
+            <circle cx="318" cy="44" r="36" fill="var(--art-glow)" opacity="0.2" />
+            <!-- 遠山與遼闊原野 -->
+            <path d="M0 78 Q95 56 205 74 T420 64 L420 140 L0 140 Z" fill="var(--art-hill-far)" />
+            <path d="M0 96 Q120 78 245 96 T420 88 L420 140 L0 140 Z" fill="var(--art-hill-mid)" />
+            <path d="M0 114 Q140 102 275 116 T420 110 L420 140 L0 140 Z" fill="var(--art-hill-near)" />
+            <!-- 柔和微風線與草葉 -->
+            <path d="M36 52 Q98 40 164 52 T276 46" fill="none" stroke="var(--bg-surface)" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+            <path d="M84 68 Q134 58 192 68" fill="none" stroke="var(--bg-surface)" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
+            <!-- 飛翔的鳥 -->
+            <path d="M126 36 Q132 30 138 36 Q144 30 150 36" fill="none" stroke="var(--art-ink)" stroke-width="1.5" opacity="0.65" />
+            <path d="M168 28 Q172 24 176 28 Q180 24 184 28" fill="none" stroke="var(--art-ink)" stroke-width="1.3" opacity="0.55" />
+          </svg>
+          <div class="flex flex-1 flex-col p-5">
+            <span class="amber-soft self-start rounded-full px-2.5 py-0.5 text-xs font-bold">檔案 06・超越對立</span>
+            <h3 class="mt-2.5 font-serif text-lg font-bold">波斯詩人魯米的原野</h3>
+            <div class="mt-3 flex-1 space-y-2.5 text-xs leading-relaxed sm:text-sm">
+              <p><strong class="sage-text">故事脈絡：</strong>比約恩深愛波斯詩人魯米的名句：「在對與錯的觀念之外，有一片遼闊的原野。我會在那裡等你。」</p>
+              <p><strong class="amber-text">轉折點：</strong>我們常被困在「你對我錯」的狹窄戰場裡彼此消耗，卻忘了只要願意往前多走一步，就能走進沒有評判、只有理解的寬廣原野。</p>
+              <p class="theme-callout rounded-xl border p-3"><strong>給讀者的啟示：</strong>真正深厚的關係，不是建立在永遠意見一致，而是願意走出是非對錯的高牆，在溫柔與尊重中再次相遇。</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         06 金句策展牆（分類篩選＋今日隨機提醒＋一鍵複製）
+         ======================================================================= -->
+    <section id="sec-06" class="theme-surface scroll-mt-20 rounded-3xl border p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b pb-4" style="border-color: var(--border-soft);">
+        <div class="flex items-center gap-3.5">
+          <span class="sage-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold">06</span>
+          <div>
+            <h2 class="font-serif text-xl font-bold sm:text-2xl">金句策展牆</h2>
+            <p class="theme-muted text-xs sm:text-sm">10 句純繁體中文森林提醒，支援主題篩選、隨機抽句與一鍵複製</p>
+          </div>
+        </div>
+
+        <button
+          id="random-quote-btn"
+          type="button"
+          class="amber-bg inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold shadow-sm transition hover:opacity-95 active:scale-95 sm:text-sm"
+        >
+          <span aria-hidden="true">✨</span>
+          <span>今日提醒（隨機抽一句）</span>
+        </button>
+      </div>
+
+      <!-- 今日隨機提醒聚光燈卡片 -->
+      <div
+        id="random-quote-box"
+        class="mt-5 hidden rounded-2xl border-2 p-5 transition-all"
+        style="background-color: var(--accent-amber-soft); border-color: var(--accent-amber);"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="amber-text text-xs font-bold tracking-wider">✨ 今日森林提醒</span>
+          <span id="random-quote-tag" class="sage-soft rounded-full px-2.5 py-0.5 text-xs font-semibold"></span>
+        </div>
+        <p id="random-quote-text" class="mt-3 font-serif text-lg font-bold leading-relaxed sm:text-xl"></p>
+        <p id="random-quote-note" class="theme-muted mt-2 text-xs sm:text-sm"></p>
+        <div class="mt-4 flex flex-wrap items-center gap-2.5">
+          <button
+            id="random-quote-copy"
+            type="button"
+            class="theme-surface inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 active:scale-95"
+          >
+            <span>📋</span><span>一鍵複製</span>
+          </button>
+          <button
+            id="random-quote-again"
+            type="button"
+            class="theme-muted px-2 py-1.5 text-xs font-medium underline underline-offset-4 hover:opacity-80"
+          >
+            再抽一句
+          </button>
+        </div>
+      </div>
+
+      <!-- 標籤篩選列 -->
+      <div id="quote-filters" class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="金句主題篩選">
+        <button type="button" data-filter="全部" class="filter-btn sage-bg rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm">全部 (10)</button>
+        <button type="button" data-filter="#面對焦慮" class="filter-btn theme-subcard rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm">#面對焦慮</button>
+        <button type="button" data-filter="#人際執念" class="filter-btn theme-subcard rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm">#人際執念</button>
+        <button type="button" data-filter="#內在誠信" class="filter-btn theme-subcard rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm">#內在誠信</button>
+        <button type="button" data-filter="#擁抱無常" class="filter-btn theme-subcard rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm">#擁抱無常</button>
+      </div>
+
+      <!-- 金句網格（JS 渲染） -->
+      <div id="quotes-grid" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+    </section>
+
+    <!-- =======================================================================
+         07 中英文書評精選、哲學對照與兩極口碑分析（4 頁籤切換）
+         ======================================================================= -->
+    <section id="sec-07" class="theme-surface scroll-mt-20 rounded-3xl border p-5 sm:p-8">
+      <div class="flex items-center gap-3.5 border-b pb-4" style="border-color: var(--border-soft);">
+        <span class="amber-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold">07</span>
+        <div>
+          <h2 class="font-serif text-xl font-bold sm:text-2xl">中英文書評精選、哲學對照與兩極口碑分析</h2>
+          <p class="theme-muted text-xs sm:text-sm">彙整華文與國際深度書評、正反兩派真實評價與跨經典哲學對話（全繁體中文整理）</p>
+        </div>
+      </div>
+
+      <!-- 4 個互動頁籤按鈕 -->
+      <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="書評與口碑分析頁籤">
+        <button type="button" role="tab" aria-selected="true" data-tab="tab-zh-review" class="review-tab sage-bg rounded-xl px-4 py-2.5 text-xs font-semibold transition sm:text-sm">
+          華文深度書評
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tab-intl-review" class="review-tab theme-subcard rounded-xl border px-4 py-2.5 text-xs font-semibold transition sm:text-sm">
+          國際與歐美書評
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tab-polar" class="review-tab theme-subcard rounded-xl border px-4 py-2.5 text-xs font-semibold transition sm:text-sm">
+          兩極口碑與適讀評估表
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tab-philo" class="review-tab theme-subcard rounded-xl border px-4 py-2.5 text-xs font-semibold transition sm:text-sm">
+          跨經典哲學對照
+        </button>
+      </div>
+
+      <!-- 頁籤面板容器 -->
+      <div class="mt-5">
+        <!-- 頁籤 1：華文深度書評 -->
+        <div id="tab-zh-review" class="review-panel grid grid-cols-1 gap-4 md:grid-cols-2">
+          <article class="theme-subcard rounded-2xl border p-5">
+            <span class="sage-soft rounded-full px-2.5 py-0.5 text-xs font-bold">閱讀前哨站・瓦基</span>
+            <h3 class="mt-2.5 font-serif text-base font-bold">念頭轉換法與「允許自己不知道」的勇氣</h3>
+            <p class="theme-muted mt-2 text-sm leading-relaxed">
+              瓦基在書評中高度肯定本書將深奧的禪修轉譯成日常工具，尤其推崇「不要相信每個念頭」的轉念練習與「允許自己不知道」的心態——現代人總急著對未來找標準答案，反而被控制欲綁架；承認未知，才是內心重獲自由的起點。
+            </p>
+          </article>
+
+          <article class="theme-subcard rounded-2xl border p-5">
+            <span class="amber-soft rounded-full px-2.5 py-0.5 text-xs font-bold">閱讀與瑜伽書評網</span>
+            <h3 class="mt-2.5 font-serif text-base font-bold">別美化沒走過的路，守住面對自己的誠信</h3>
+            <p class="theme-muted mt-2 text-sm leading-relaxed">
+              書評特別點出書中兩個最戳中現代人的提醒：一是停止在腦中美化「當初沒選的那條路」，因為想像中的平行人生永遠完美無瑕；二是阿姜・帕薩諾的「可是，我會知道」，提醒我們把誠信留給真正與自己朝夕相處的良心。
+            </p>
+          </article>
+
+          <article class="theme-subcard rounded-2xl border p-5">
+            <span class="sage-soft rounded-full px-2.5 py-0.5 text-xs font-bold">許瑞云醫師・推薦序</span>
+            <h3 class="mt-2.5 font-serif text-base font-bold">張開雙手，溫柔地與生命共舞</h3>
+            <p class="theme-muted mt-2 text-sm leading-relaxed">
+              長期陪伴病患的許瑞云醫師認為，比約恩以自身走過憂鬱與漸凍症的真實見證，為讀者示範了如何從緊繃對抗轉為「張開雙手與生命共舞」。當我們不再執著於改變外境與他人，身心自癒的力量便會自然流動。
+            </p>
+          </article>
+
+          <article class="theme-subcard rounded-2xl border p-5">
+            <span class="amber-soft rounded-full px-2.5 py-0.5 text-xs font-bold">台灣批踢踢書版・讀者熱議</span>
+            <h3 class="mt-2.5 font-serif text-base font-bold">盛讚第十四章徹底打破過度詮釋焦慮</h3>
+            <p class="theme-muted mt-2 text-sm leading-relaxed">
+              許多台灣讀者分享，全書最令人拍案叫絕的是第十四章〈可能是，可能不是〉。面對職場突變或人生低谷時，大腦總愛立刻判定「這真是場災難」；而這一章如同一盆溫柔的冷水，讓人學會暫緩評斷，把焦慮降到最低。
+            </p>
+          </article>
+        </div>
+
+        <!-- 頁籤 2：國際與歐美書評（全數流暢中文化，絕不附英文原文） -->
+        <div id="tab-intl-review" class="review-panel hidden grid grid-cols-1 gap-4 md:grid-cols-2">
+          <article class="theme-subcard rounded-2xl border p-5">
+            <span class="amber-soft rounded-full px-2.5 py-0.5 text-xs font-bold">英國《每日郵報》與《每日電訊報》</span>
+            <h3 class="mt-2.5 font-serif text-base font-bold">坦承懷疑的非凡書名，讓人幾乎每頁都折角畫線</h3>
+            <p class="theme-muted mt-2 text-sm leading-relaxed">
+              《每日郵報》讚譽這是一個在充滿傲慢與確定性的時代裡，極為罕見且非凡的書名——願意坦承懷疑本身就是深厚的智慧；《每日電訊報》書評更直言，這是一本讀起來溫柔卻後勁十足的作品，令人忍不住幾乎每一頁都折角畫線、反覆重讀。
+            </p>
+          </article>
+
+          <article class="theme-subcard rounded-2xl border p-5">
+            <span class="sage-soft rounded-full px-2.5 py-0.5 text-xs font-bold">美國精神導師・阿迪亞香提</span>
+            <h3 class="mt-2.5 font-serif text-base font-bold">毫不矯飾、腳踏實地的務實智慧</h3>
+            <p class="theme-muted mt-2 text-sm leading-relaxed">
+              知名心靈導師阿迪亞香提高度評價本書完全沒有高高在上的靈性說教，而是用最誠懇、接地氣的語言，呈現一位凡人如何在真實生活與病痛中活出清醒與慈悲，是極具生命力的務實智慧之作。
+            </p>
+          </article>
+
+          <article class="theme-subcard rounded-2xl border p-5">
+            <span class="amber-soft rounded-full px-2.5 py-0.5 text-xs font-bold">《瑞典日報》與芬蘭《赫爾辛基日報》</span>
+            <h3 class="mt-2.5 font-serif text-base font-bold">不懼展露脆弱的北歐禮物</h3>
+            <p class="theme-muted mt-2 text-sm leading-relaxed">
+              北歐主流媒體一致推崇比約恩敢於公開自己還俗後的憂鬱低谷與面對死亡的恐懼。正因他不偽裝成完美無瑕的聖人，這本書成了獻給北歐乃至全球讀者最真摯、最令人安心的生命禮物。
+            </p>
+          </article>
+
+          <article class="theme-subcard rounded-2xl border p-5">
+            <span class="sage-soft rounded-full px-2.5 py-0.5 text-xs font-bold">歐美書評站「未竟紀事」</span>
+            <h3 class="mt-2.5 font-serif text-base font-bold">不強迫正向思考，而是溫柔鬆開「應該」的執念</h3>
+            <p class="theme-muted mt-2 text-sm leading-relaxed">
+              該站深度評論指出，本書與坊間「有毒正向思考」最大的不同，在於作者從未強迫讀者保持樂觀，而是溫柔地邀請我們看清生活與職場中無數個「應該如此」的緊箍咒，一旦鬆開這些執念，平靜便不請自來。
+            </p>
+          </article>
+        </div>
+
+        <!-- 頁籤 3：兩極口碑與適讀評估表 -->
+        <div id="tab-polar" class="review-panel hidden space-y-5">
+          <!-- 支持派 vs 批評派對照卡片 -->
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div class="theme-subcard rounded-2xl border p-5">
+              <div class="sage-text text-sm font-bold">✦ 支持派核心讚譽</div>
+              <ul class="theme-muted mt-2.5 list-disc space-y-2 pl-5 text-sm">
+                <li><strong class="text-[var(--text-main)]">生命倒數賦予極強說服力：</strong>面對漸凍症仍能說出「放下與平靜」，不是紙上談兵，而是用生命寫下的真實見證。</li>
+                <li><strong class="text-[var(--text-main)]">如微風般撫慰人心：</strong>筆調誠懇幽默，特別適合在焦慮發作或失眠夜晚翻開，許多讀者更盛讚其有聲書如森林微風般療癒。</li>
+              </ul>
+            </div>
+
+            <div class="theme-subcard rounded-2xl border p-5">
+              <div class="text-sm font-bold" style="color: var(--danger-text);">✦ 批評派客觀提醒</div>
+              <ul class="theme-muted mt-2.5 list-disc space-y-2 pl-5 text-sm">
+                <li><strong class="text-[var(--text-main)]">對資深讀者觀念不算全新：</strong>若已大量閱讀正念、佛學或心理學書籍，可能會覺得核心概念似曾相識、段落意旨偶有反覆。</li>
+                <li><strong class="text-[var(--text-main)]">偏散文隨筆，缺乏系統化步驟：</strong>書中著重故事共鳴與心境提醒，而非條理分明的技巧手冊或科學實證架構。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 手機友善 RWD 適讀評估表（窄螢幕透過 data-label 轉卡片） -->
+          <div class="theme-subcard overflow-hidden rounded-2xl border p-4 sm:p-5">
+            <h3 class="mb-3 font-serif text-base font-bold">五類讀者適讀評估與延伸書單建議</h3>
+            <table class="rwd-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">讀者類型</th>
+                  <th style="width: 18%;">推薦指數</th>
+                  <th style="width: 34%;">典型閱讀感受</th>
+                  <th style="width: 26%;">延伸搭配書單</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="讀者類型" class="font-bold">高壓焦慮與完美主義者</td>
+                  <td data-label="推薦指數" class="amber-text font-bold">★★★★★ 極力推薦</td>
+                  <td data-label="典型閱讀感受" class="theme-muted text-sm">能立刻卸下過度控制與內耗，把「我可能錯了」當作隨身心理急救包。</td>
+                  <td data-label="延伸搭配書單" class="text-sm">《不完美的禮物》、《被討厭的勇氣》</td>
+                </tr>
+                <tr>
+                  <td data-label="讀者類型" class="font-bold">正念與靈性初學者</td>
+                  <td data-label="推薦指數" class="amber-text font-bold">★★★★★ 極力推薦</td>
+                  <td data-label="典型閱讀感受" class="theme-muted text-sm">沒有晦澀術語與宗教門檻，透過幽默故事輕鬆理解觀照念頭的精髓。</td>
+                  <td data-label="延伸搭配書單" class="text-sm">《當下的力量》、《正念的奇蹟》</td>
+                </tr>
+                <tr>
+                  <td data-label="讀者類型" class="font-bold">深陷人際或伴侶衝突者</td>
+                  <td data-label="推薦指數" class="amber-text font-bold">★★★★☆ 高度推薦</td>
+                  <td data-label="典型閱讀感受" class="theme-muted text-sm">從煎蛋插曲與魯米原野獲得啟發，學會跳脫是非輸贏、重建對話空間。</td>
+                  <td data-label="延伸搭配書單" class="text-sm">《非暴力溝通》、《愛的藝術》</td>
+                </tr>
+                <tr>
+                  <td data-label="讀者類型" class="font-bold">面臨失落、病痛或無常者</td>
+                  <td data-label="推薦指數" class="amber-text font-bold">★★★★★ 極力推薦</td>
+                  <td data-label="典型閱讀感受" class="theme-muted text-sm">在作者坦承憂鬱與漸凍症的陪伴下感到被理解，找回直視脆弱的溫柔勇氣。</td>
+                  <td data-label="延伸搭配書單" class="text-sm">《最後十四堂星期二的課》、《活出意義來》</td>
+                </tr>
+                <tr>
+                  <td data-label="讀者類型" class="font-bold">偏好嚴謹工具書與實證者</td>
+                  <td data-label="推薦指數" class="sage-text font-bold">★★★☆☆ 適度參考</td>
+                  <td data-label="典型閱讀感受" class="theme-muted text-sm">可能覺得結構較鬆散、觀念重複；建議定位為床頭溫潤散文而非操作手冊。</td>
+                  <td data-label="延伸搭配書單" class="text-sm">《原子習慣》、《思考，快與慢》</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 頁籤 4：跨經典哲學對照 -->
+        <div id="tab-philo" class="review-panel hidden grid grid-cols-1 gap-4 md:grid-cols-2">
+          <article class="theme-subcard rounded-2xl border p-5">
+            <span class="sage-soft rounded-full px-2.5 py-0.5 text-xs font-bold">對照《當下的力量》</span>
+            <h3 class="mt-2.5 font-serif text-base font-bold">高維靈性洞察 vs. 北歐凡人幽默</h3>
+            <p class="theme-muted mt-2 text-sm leading-relaxed">
+              兩部經典的核心都指向「你不等於你的念頭」，同樣教導人從思緒漩渦中抽離、回到此刻。然而《當下的力量》語氣深邃且偏向抽象靈性開悟；《我可能錯了》則充滿凡人的軟弱、自嘲與日常煙火氣——它告訴讀者，即便還會生氣、還會憂鬱，你依然可以溫柔地練習清醒。
+            </p>
+          </article>
+
+          <article class="theme-subcard rounded-2xl border p-5">
+            <span class="amber-soft rounded-full px-2.5 py-0.5 text-xs font-bold">對照斯多葛哲學《沉思錄》</span>
+            <h3 class="mt-2.5 font-serif text-base font-bold">古羅馬理性紀律 vs. 森林禪修溫柔慈悲</h3>
+            <p class="theme-muted mt-2 text-sm leading-relaxed">
+              馬可・奧理略在《沉思錄》中強調「控制二分法」：理性區分能掌控與不能掌控之事，鍛鍊堅不可摧的內在城塞；比約恩的森林智慧與之異曲同工，但多了一份柔軟的「張開手掌」與「自我慈悲」——不只靠意志力咬牙承受無常，而是以溫柔與善意與生命和解。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         08 落地提醒與反思練習清單（localStorage 自動存檔）
+         ======================================================================= -->
+    <section id="sec-08" class="theme-surface scroll-mt-20 rounded-3xl border p-5 sm:p-8">
+      <div class="flex items-center gap-3.5 border-b pb-4" style="border-color: var(--border-soft);">
+        <span class="sage-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-bold">08</span>
+        <div>
+          <h2 class="font-serif text-xl font-bold sm:text-2xl">落地提醒與反思練習清單</h2>
+          <p class="theme-muted text-xs sm:text-sm">把書中的溫柔提醒化為日常五個微行動（勾選進度將自動保存於此瀏覽器）</p>
+        </div>
+      </div>
+
+      <!-- 動態進度條與 5 項微行動清單 -->
+      <div class="theme-subcard mt-6 rounded-2xl border p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm font-bold">
+            實踐完成度：<span id="checklist-count" class="sage-text">0 / 5</span>
+            <span id="checklist-percent" class="amber-text ml-1.5 text-xs font-bold">(0%)</span>
+          </div>
+          <button
+            id="reset-checklist-btn"
+            type="button"
+            class="theme-muted text-xs font-medium underline underline-offset-4 hover:opacity-80"
+          >
+            重設勾選進度
+          </button>
+        </div>
+
+        <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full" style="background-color: var(--border-soft);">
+          <div
+            id="checklist-bar"
+            class="h-full w-0 rounded-full transition-all duration-300"
+            style="background: linear-gradient(90deg, var(--accent-sage), var(--accent-amber));"
+          ></div>
+        </div>
+
+        <ul id="checklist-items" class="mt-5 space-y-3"></ul>
+      </div>
+
+      <!-- 3 題深度自問題卡片 -->
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="theme-callout rounded-2xl border p-5">
+          <span class="amber-text font-serif text-lg font-bold">深度自問 01</span>
+          <h3 class="mt-2 font-serif text-base font-bold leading-snug">
+            最近哪一件事，讓你堅信「自己絕對是對的」？
+          </h3>
+          <p class="theme-muted mt-2 text-xs leading-relaxed">
+            如果在心裡輕輕對自己默念三次「我可能錯了」，你對那個人或那場爭執的情緒張力會不會稍微鬆開？
+          </p>
+        </div>
+
+        <div class="theme-callout rounded-2xl border p-5">
+          <span class="sage-text font-serif text-lg font-bold">深度自問 02</span>
+          <h3 class="mt-2 font-serif text-base font-bold leading-snug">
+            此刻的你，是否正在腦中過度美化那條「沒走過的路」？
+          </h3>
+          <p class="theme-muted mt-2 text-xs leading-relaxed">
+            把注意力從假想的平行時空拉回此刻，眼前這條路上有哪些微小卻真實的禮物，值得你今天好好感受？
+          </p>
+        </div>
+
+        <div class="theme-callout rounded-2xl border p-5">
+          <span class="amber-text font-serif text-lg font-bold">深度自問 03</span>
+          <h3 class="mt-2 font-serif text-base font-bold leading-snug">
+            在沒有任何觀眾的角落，今天你可以為自己貼上一片什麼樣的「背後金箔」？
+          </h3>
+          <p class="theme-muted mt-2 text-xs leading-relaxed">
+            一件不需要掌聲、單純讓你對自己感到坦然與安心的小小善意或誠實行動。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 頁尾出版引註（純繁體中文） -->
+    <footer class="theme-muted border-t py-6 text-center text-xs leading-relaxed" style="border-color: var(--border-soft);">
+      <p class="font-serif text-sm font-semibold text-[var(--text-main)]">
+        《我可能錯了：森林智者的最後一堂人生課》
+      </p>
+      <p class="mt-1">
+        作者：比約恩・納提科・林德布勞、卡羅琳・班克勒、納維德・莫迪里 ｜ 譯者：郭騰堅 ｜ 出版：先覺出版
+      </p>
+      <p class="mt-1 opacity-75">
+        互動數位書摘・八章節繪本精讀版｜本頁僅供個人閱讀筆記、深度研究與日常反思使用
+      </p>
+    </footer>
+  <footer class="book-return-footer"><div class="sp-return-bar" role="navigation" aria-label="星際書房導覽"><a class="sp-return-link" href="./#readingShelf">返回故事星球</a><span>星際書房</span></div></footer>
+</main>
+
+  <!-- Toast 輕量提示訊息（不使用瀏覽器彈窗） -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full px-5 py-2.5 text-xs font-semibold opacity-0 shadow-lg sm:text-sm"
+    style="background-color: var(--accent-sage); color: var(--accent-sage-on);"
+  >
+    已複製到剪貼簿
+  </div>
+
+  <!-- =========================================================================
+       互動邏輯腳本
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. 資料定義：10 句純繁體中文精選金句 & 5 項日常微行動
+         ----------------------------------------------------------------------- */
+      const QUOTES = [
+        {
+          id: 1,
+          tag: '#面對焦慮',
+          text: '「我不必相信我腦中閃過的每一個念頭。」',
+          note: '語境解讀：作者十七年森林修行最珍貴的領悟——念頭只是大腦自動產出的雜訊，辨識它而不盲從它，內耗便瞬間減半。',
+        },
+        {
+          id: 2,
+          tag: '#人際執念',
+          text: '「當衝突即將爆發時，誠心在心裡對自己默念三次：『我可能錯了，我可能錯了，我可能錯了。』」',
+          note: '語境解讀：阿姜・賈亞薩羅傳授的魔法咒語，用在自己身上能瓦解傲慢與防衛，為關係騰出溫柔對話的空間。',
+        },
+        {
+          id: 3,
+          tag: '#內在誠信',
+          text: '「即使全世界都沒有人看見，『可是，我會知道。』」',
+          note: '語境解讀：阿姜・帕薩諾婉拒威士忌時的平靜回應，提醒誠信是為了面對唯一陪伴自己一生的關係——自己。',
+        },
+        {
+          id: 4,
+          tag: '#內在誠信',
+          text: '「把金箔貼在佛像背後，不為博取掌聲，只為內心的清澈與踏實。」',
+          note: '語境解讀：源自泰國寺院的貼金箔傳統，鼓勵我們在無人注視的時刻依然保持善良與正直。',
+        },
+        {
+          id: 5,
+          tag: '#面對焦慮',
+          text: '「念頭唯一的養分是你的注意力；張開緊握的拳頭，讓焦慮像鳥兒一樣飛去。」',
+          note: '語境解讀：越與負面思緒搏鬥，它就越龐大；鬆開指節與執念，不再餵養它，心情便能自然歸於平靜。',
+        },
+        {
+          id: 6,
+          tag: '#面對焦慮',
+          text: '「制定計畫沒問題，但執著於『計畫必須實現』，才是痛苦的根源。」',
+          note: '語境解讀：一生擔心的事情多半從未發生；盡力規劃後保持彈性，才能從容迎接生命意料之外的轉彎。',
+        },
+        {
+          id: 7,
+          tag: '#人際執念',
+          text: '「你遇見的每一個人，都在進行一場你一無所知的戰鬥。永遠與人為善。」',
+          note: '語境解讀：作者貼在鏡邊的日常提醒，幫助我們在誤解與冷漠升起時，多一分體諒與同理。',
+        },
+        {
+          id: 8,
+          tag: '#人際執念',
+          text: '「在對與錯的觀念之外，有一片遼闊的原野。我會在那裡等你。」',
+          note: '語境解讀：引用波斯詩人魯米的名句，邀請我們放下非黑即白的爭辯，在彼此尊重的寬廣原野裡再次相遇。',
+        },
+        {
+          id: 9,
+          tag: '#擁抱無常',
+          text: '「這也會過去——在低谷裡給你盼望，在順境裡教你珍惜。」',
+          note: '語境解讀：波斯國王戒指上的永恆箴言，也是比約恩刻在婚戒上的深情提醒，教人在無常中安住當下。',
+        },
+        {
+          id: 10,
+          tag: '#擁抱無常',
+          text: '「宇宙呈現給你的，不是它本來的面貌，而是你內心的模樣。」',
+          note: '語境解讀：當我們帶著善意、好奇與鬆弛走進世界，原本緊繃的人際與日常也會隨之展現溫柔的回響。',
+        },
+      ];
+
+      const CHECKLIST_ITEMS = [
+        {
+          id: 'act-1',
+          title: '衝突前暫停三秒，對自己默念三次「我可能錯了」',
+          desc: '當對方說法讓你胸口發緊時，先不急著反駁，把這句咒語留給自己，觀察情緒如何降溫。',
+        },
+        {
+          id: 'act-2',
+          title: '替焦慮思緒貼上「這只是念頭」標籤',
+          desc: '察覺大腦又開始預演災難劇本時，輕聲告訴自己：「我聽見這個念頭了，但我今天不相信它。」',
+        },
+        {
+          id: 'act-3',
+          title: '進行一次三十秒「握拳到張開手掌」身體練習',
+          desc: '感到緊繃或控制欲升起時，先用力握拳五秒再緩慢張開掌心向上，體會鬆手後的輕鬆感。',
+        },
+        {
+          id: 'act-4',
+          title: '做一件無人知道的「背後金箔」小善舉',
+          desc: '不發動態、不求誇獎，在日常細節裡安靜地展現一次誠信或溫柔，感受內心的踏實。',
+        },
+        {
+          id: 'act-5',
+          title: '面對突發插曲，微笑對自己說「可能是，可能不是」',
+          desc: '今天遇到計畫被打亂或小挫折時，先不急著判定好壞，允許生命展現它的下一步安排。',
+        },
+      ];
+
+      const STORAGE_KEYS = {
+        theme: 'book_imaybewrong_v3_theme',
+        checklist: 'book_imaybewrong_v3_checklist',
+      };
+
+      /* -----------------------------------------------------------------------
+         2. 安全儲存、Toast 輕提示與 iframe 相容複製函式
+         ----------------------------------------------------------------------- */
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          // 若處於無痕或受限沙盒環境則靜默略過
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toastEl = document.getElementById('toast');
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-4');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-4');
+        }, 2200);
+      }
+
+      function copyTextToClipboard(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.top = '-9999px';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(ok ? '✓ 已複製到剪貼簿' : '複製失敗，請手動選取');
+        } catch (err) {
+          showToast('複製失敗，請手動選取');
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         3. 護眼淺黃 / 森林深色 模式切換
+         ----------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = '護眼淺黃';
+        } else {
+          htmlEl.classList.remove('dark');
+          themeIcon.textContent = '🌲';
+          themeLabel.textContent = '森林深色';
+        }
+      }
+
+      applyTheme(safeGetStorage(STORAGE_KEYS.theme) === 'dark');
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextIsDark = !htmlEl.classList.contains('dark');
+        applyTheme(nextIsDark);
+        safeSetStorage(STORAGE_KEYS.theme, nextIsDark ? 'dark' : 'light');
+      });
+
+      /* -----------------------------------------------------------------------
+         4. 頂部閱讀進度條
+         ----------------------------------------------------------------------- */
+      const progressBar = document.getElementById('reading-progress');
+      function updateReadingProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+      window.addEventListener('resize', updateReadingProgress);
+      updateReadingProgress();
+
+      /* -----------------------------------------------------------------------
+         5. 第 03 章：高對比 3D 翻牌卡互動邏輯
+         ----------------------------------------------------------------------- */
+      const flipCards = Array.from(document.querySelectorAll('.flip-card'));
+      const flipAllBtn = document.getElementById('flip-all-btn');
+
+      function toggleCard(card) {
+        const flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', String(flipped));
+      }
+
+      flipCards.forEach((card) => {
+        card.addEventListener('click', () => toggleCard(card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleCard(card);
+          }
+        });
+      });
+
+      flipAllBtn.addEventListener('click', () => {
+        const shouldFlip = flipCards.some((c) => !c.classList.contains('is-flipped'));
+        flipCards.forEach((c) => {
+          c.classList.toggle('is-flipped', shouldFlip);
+          c.setAttribute('aria-pressed', String(shouldFlip));
+        });
+        flipAllBtn.textContent = shouldFlip ? '全部翻回正面' : '全部翻面';
+      });
+
+      /* -----------------------------------------------------------------------
+         6. 第 04 章：原著精讀引文卡展開 / 收合
+         ----------------------------------------------------------------------- */
+      const excerptCards = Array.from(document.querySelectorAll('.excerpt-card'));
+      excerptCards.forEach((card) => {
+        const toggleBtn = card.querySelector('.excerpt-toggle');
+        const bodyEl = card.querySelector('.excerpt-body');
+        if (!toggleBtn || !bodyEl) return;
+
+        toggleBtn.addEventListener('click', () => {
+          const isExpanded = card.dataset.expanded === 'true';
+          const nextState = !isExpanded;
+          card.dataset.expanded = String(nextState);
+          bodyEl.classList.toggle('hidden', !nextState);
+          toggleBtn.setAttribute('aria-expanded', String(nextState));
+          toggleBtn.textContent = nextState ? '收合 ▲' : '展開精讀 ▼';
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         7. 第 06 章：金句策展牆（主題篩選＋今日隨機提醒＋一鍵複製）
+         ----------------------------------------------------------------------- */
+      const quotesGrid = document.getElementById('quotes-grid');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      let activeFilter = '全部';
+      let lastRandomId = null;
+
+      function renderQuotes(filterTag) {
+        const filtered = filterTag === '全部'
+          ? QUOTES
+          : QUOTES.filter((q) => q.tag === filterTag);
+
+        quotesGrid.innerHTML = '';
+
+        filtered.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'theme-subcard flex flex-col justify-between rounded-2xl border p-5';
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="sage-soft rounded-full px-2.5 py-0.5 text-xs font-semibold">${item.tag}</span>
+                <span class="theme-muted text-xs">第 ${String(item.id).padStart(2, '0')} 則</span>
+              </div>
+              <blockquote class="quote-serif mt-3.5 pl-3.5 text-base font-semibold sm:text-lg">
+                ${item.text}
+              </blockquote>
+              <p class="theme-muted mt-3 text-xs leading-relaxed sm:text-sm">
+                ${item.note}
+              </p>
+            </div>
+            <div class="mt-4 flex justify-end border-t pt-3" style="border-color: var(--border-soft);">
+              <button
+                type="button"
+                class="copy-quote-btn theme-surface inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold hover:opacity-90 active:scale-95"
+              >
+                <span>📋</span><span>一鍵複製</span>
+              </button>
+            </div>
+          `;
+
+          card.querySelector('.copy-quote-btn').addEventListener('click', () => {
+            copyTextToClipboard(`${item.text} ——《我可能錯了》比約恩・納提科・林德布勞`);
+          });
+
+          quotesGrid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            const isSelected = b === btn;
+            b.classList.toggle('sage-bg', isSelected);
+            b.classList.toggle('theme-subcard', !isSelected);
+            b.classList.toggle('border', !isSelected);
+          });
+          renderQuotes(activeFilter);
+        });
+      });
+
+      renderQuotes(activeFilter);
+
+      // 今日隨機提醒
+      const randomBtn = document.getElementById('random-quote-btn');
+      const randomAgainBtn = document.getElementById('random-quote-again');
+      const randomBox = document.getElementById('random-quote-box');
+      const randomTagEl = document.getElementById('random-quote-tag');
+      const randomTextEl = document.getElementById('random-quote-text');
+      const randomNoteEl = document.getElementById('random-quote-note');
+      const randomCopyBtn = document.getElementById('random-quote-copy');
+      let currentRandomQuote = null;
+
+      function pickRandomQuote() {
+        const pool = QUOTES.filter((q) => q.id !== lastRandomId);
+        const chosen = pool[Math.floor(Math.random() * pool.length)] || QUOTES[0];
+        lastRandomId = chosen.id;
+        currentRandomQuote = chosen;
+
+        randomTagEl.textContent = chosen.tag;
+        randomTextEl.textContent = chosen.text;
+        randomNoteEl.textContent = chosen.note;
+        randomBox.classList.remove('hidden');
+      }
+
+      randomBtn.addEventListener('click', pickRandomQuote);
+      randomAgainBtn.addEventListener('click', pickRandomQuote);
+      randomCopyBtn.addEventListener('click', () => {
+        if (!currentRandomQuote) return;
+        copyTextToClipboard(`${currentRandomQuote.text} ——《我可能錯了》比約恩・納提科・林德布勞`);
+      });
+
+      /* -----------------------------------------------------------------------
+         8. 第 07 章：書評、兩極口碑與哲學對照頁籤切換
+         ----------------------------------------------------------------------- */
+      const reviewTabs = Array.from(document.querySelectorAll('.review-tab'));
+      const reviewPanels = Array.from(document.querySelectorAll('.review-panel'));
+
+      reviewTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.dataset.tab;
+          reviewTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('sage-bg', active);
+            t.classList.toggle('theme-subcard', !active);
+            t.classList.toggle('border', !active);
+          });
+
+          reviewPanels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== targetId);
+          });
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         9. 第 08 章：日常微行動核取清單 + localStorage 自動保存
+         ----------------------------------------------------------------------- */
+      const checklistContainer = document.getElementById('checklist-items');
+      const checklistCountEl = document.getElementById('checklist-count');
+      const checklistPercentEl = document.getElementById('checklist-percent');
+      const checklistBarEl = document.getElementById('checklist-bar');
+      const resetChecklistBtn = document.getElementById('reset-checklist-btn');
+
+      function loadChecklistState() {
+        const raw = safeGetStorage(STORAGE_KEYS.checklist);
+        if (!raw) return {};
+        try {
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      let checklistState = loadChecklistState();
+
+      function updateChecklistProgress() {
+        const total = CHECKLIST_ITEMS.length;
+        const done = CHECKLIST_ITEMS.filter((item) => Boolean(checklistState[item.id])).length;
+        const pct = Math.round((done / total) * 100);
+        checklistCountEl.textContent = `${done} / ${total}`;
+        checklistPercentEl.textContent = `(${pct}%)`;
+        checklistBarEl.style.width = `${pct}%`;
+      }
+
+      function renderChecklist() {
+        checklistContainer.innerHTML = '';
+        CHECKLIST_ITEMS.forEach((item) => {
+          const isChecked = Boolean(checklistState[item.id]);
+          const li = document.createElement('li');
+          li.className = 'theme-surface rounded-xl border p-3.5 transition';
+
+          li.innerHTML = `
+            <label class="flex cursor-pointer items-start gap-3.5">
+              <input
+                type="checkbox"
+                class="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded accent-[#2F4F38]"
+                ${isChecked ? 'checked' : ''}
+              />
+              <div class="flex-1">
+                <div class="text-sm font-bold transition ${isChecked ? 'line-through opacity-55' : ''}">
+                  ${item.title}
+                </div>
+                <p class="theme-muted mt-0.5 text-xs leading-relaxed ${isChecked ? 'opacity-55' : ''}">
+                  ${item.desc}
+                </p>
+              </div>
+            </label>
+          `;
+
+          const checkbox = li.querySelector('input[type="checkbox"]');
+          checkbox.addEventListener('change', () => {
+            checklistState[item.id] = checkbox.checked;
+            safeSetStorage(STORAGE_KEYS.checklist, JSON.stringify(checklistState));
+            renderChecklist();
+            if (checkbox.checked) {
+              showToast('✓ 已自動儲存實踐進度');
+            }
+          });
+
+          checklistContainer.appendChild(li);
+        });
+
+        updateChecklistProgress();
+      }
+
+      resetChecklistBtn.addEventListener('click', () => {
+        checklistState = {};
+        safeSetStorage(STORAGE_KEYS.checklist, JSON.stringify(checklistState));
+        renderChecklist();
+        showToast('已重設勾選進度');
+      });
+
+      renderChecklist();
+    })();
+  </script>
+</body>
+</html>

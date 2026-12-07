@@ -1,0 +1,6 @@
+天空之外｜水彩素材
+hero-desktop.webp：無文字桌面封面，標題建議置於中央偏右。
+hero-mobile.webp：同畫面裁切，無文字，標題建議置於上方偏右。
+background.webp：淡化水彩背景，建議搭配 #F8F6EE。
+hero-title-preview.webp：含標題概念圖，僅作參考，不用於正式封面。
+正式標題使用 HTML，無副標題；分類與子群組使用小型圓角框。

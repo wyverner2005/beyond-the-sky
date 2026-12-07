@@ -1,0 +1,648 @@
+{
+  "site": {
+    "title": "天空之外",
+    "englishTitle": "Beyond the Sky",
+    "defaultCategory": "creation"
+  },
+  "categories": [
+    {
+      "id": "knowledge",
+      "name": "知識星球",
+      "mode": "link",
+      "url": "https://wyverner2005.github.io/knowledge-planet/",
+      "isExternal": true,
+      "icon": "assets/icons/knowledge.svg",
+      "tone": "sky",
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "library",
+      "name": "星際書房",
+      "mode": "expandable",
+      "icon": "assets/icons/library.svg",
+      "tone": "dusk",
+      "order": 2,
+      "enabled": true
+    },
+    {
+      "id": "creation",
+      "name": "創作網站",
+      "mode": "expandable",
+      "icon": "assets/icons/creation.svg",
+      "tone": "star",
+      "order": 3,
+      "enabled": true
+    },
+    {
+      "id": "tools",
+      "name": "百寶箱",
+      "mode": "expandable",
+      "icon": "assets/icons/tools.svg",
+      "tone": "meadow",
+      "order": 4,
+      "enabled": true
+    },
+    {
+      "id": "boardgames",
+      "name": "桌遊",
+      "mode": "expandable",
+      "icon": "assets/icons/boardgames.svg",
+      "tone": "sky",
+      "order": 5,
+      "enabled": true
+    },
+    {
+      "id": "videogames",
+      "name": "電玩攻略",
+      "mode": "expandable",
+      "icon": "assets/icons/videogames.svg",
+      "tone": "dusk",
+      "order": 6,
+      "enabled": true
+    }
+  ],
+  "items": [
+    {
+      "id": "lib-i-may-be-wrong",
+      "category": "library",
+      "group": "互動閱讀與導讀",
+      "groupOrder": 1,
+      "title": "我可能錯了",
+      "summary": "從森林智者的人生轉折探索念頭、放下與無常，以思維圖解、翻牌練習與日常微行動走進閱讀反思。",
+      "icon": "assets/icons/library.svg",
+      "tags": ["互動書摘", "比約恩・納提科・林德布勞"],
+      "primaryUrl": "https://journeys-on-earth.wyverner.chatgpt.site/i-may-be-wrong.html",
+      "links": [
+        {
+          "label": "閱讀",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/i-may-be-wrong.html",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "lib-stormlight-guide",
+      "category": "library",
+      "group": "互動閱讀與導讀",
+      "groupOrder": 1,
+      "title": "颶光典籍總複習",
+      "summary": "從羅沙的編年史回顧前四冊與中篇劇情，查閱人物、陣營與繁體中文互動地圖（含劇透）。",
+      "icon": "assets/icons/library.svg",
+      "tags": ["奇幻導讀", "布蘭登・山德森"],
+      "primaryUrl": "https://journeys-on-earth.wyverner.chatgpt.site/stormlight-guide.html",
+      "links": [
+        {
+          "label": "閱讀",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/stormlight-guide.html",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 2,
+      "enabled": true
+    },
+    {
+      "id": "cre-webgame-7wd",
+      "category": "creation",
+      "group": "Web Game",
+      "groupOrder": 1,
+      "title": "七大奇蹟：對決",
+      "summary": "瀏覽器雙人對弈與 AI 對戰版，支援從遊戲內即時切換原版規則與卡圖圖鑑。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["Web Game", "2 人／AI"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/7-wonders-duel/",
+      "links": [
+        {
+          "label": "開始遊戲",
+          "url": "https://wyverner2005.github.io/web-game/7-wonders-duel/",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "cre-webgame-santorini",
+      "category": "creation",
+      "group": "Web Game",
+      "groupOrder": 1,
+      "title": "Santorini 聖托里尼",
+      "summary": "在瀏覽器遊玩聖托里尼策略桌遊，支援雙人對弈與 AI 對戰，隨時查閱規則與神明能力。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["Web Game", "雙人／AI"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/santorini.html",
+      "links": [
+        {
+          "label": "開始遊戲",
+          "url": "https://wyverner2005.github.io/web-game/santorini.html",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 2,
+      "enabled": true
+    },
+    {
+      "id": "cre-webgame-aog",
+      "category": "creation",
+      "group": "Web Game",
+      "groupOrder": 1,
+      "title": "Age of Galaxy 銀河開拓史",
+      "summary": "手機與大螢幕皆可遊玩，支援 2–4 人與 AI，完整收錄 45 位派系能力與 16 項專屬科技。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["Web Game", "2–4 人／AI"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/age-of-galaxy/",
+      "links": [
+        {
+          "label": "開始遊戲",
+          "url": "https://wyverner2005.github.io/web-game/age-of-galaxy/",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 3,
+      "enabled": true
+    },
+    {
+      "id": "cre-world-explorer",
+      "category": "creation",
+      "group": "個人創作網站",
+      "groupOrder": 2,
+      "title": "世界探索星球",
+      "summary": "轉動地球、搜尋國家並沿著六大海運要道探索世界，搭配任務與觀察筆記展開地理共學。",
+      "icon": "assets/icons/creation.svg",
+      "tags": ["地理探索", "私人網站"],
+      "primaryUrl": "https://world-explorer-planet.wyverner.chatgpt.site",
+      "links": [
+        {
+          "label": "前往網站",
+          "url": "https://world-explorer-planet.wyverner.chatgpt.site",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "cre-ai-bobo-time",
+      "category": "creation",
+      "group": "AI 創作影片",
+      "groupOrder": 3,
+      "title": "波波警長 1｜時空追捕",
+      "summary": "紐約博物館時空寶石遭竊，大象波波警長駕警車穿越至侏羅紀，在恐龍叢林中展開攔截。",
+      "icon": "assets/icons/creation.svg",
+      "tags": ["AI 影片", "波波警長"],
+      "primaryUrl": "https://youtu.be/W4RM10arRuI",
+      "links": [
+        {
+          "label": "觀看",
+          "url": "https://youtu.be/W4RM10arRuI",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "cre-ai-bobo-ice",
+      "category": "creation",
+      "group": "AI 創作影片",
+      "groupOrder": 3,
+      "title": "波波警長 2｜冰川追逐",
+      "summary": "極地監獄失守，波波警長駕著雪地警車深入白色風暴，面對崩裂冰川與北極熊完成最後攔截。",
+      "icon": "assets/icons/creation.svg",
+      "tags": ["AI 影片", "波波警長"],
+      "primaryUrl": "https://youtu.be/4nNwOiISyRQ",
+      "links": [
+        {
+          "label": "觀看",
+          "url": "https://youtu.be/4nNwOiISyRQ",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 2,
+      "enabled": true
+    },
+    {
+      "id": "cre-ai-heroes-war",
+      "category": "creation",
+      "group": "AI 創作影片",
+      "groupOrder": 3,
+      "title": "英雄無敵｜世紀戰爭",
+      "summary": "不死軍團、吸血鬼王與黑龍兵臨城下，騎士、獅鷲與大天使自光中降臨迎戰最終黎明。",
+      "icon": "assets/icons/creation.svg",
+      "tags": ["AI 影片", "奇幻史詩"],
+      "primaryUrl": "https://youtu.be/Jp04ZsbMIv4",
+      "links": [
+        {
+          "label": "觀看",
+          "url": "https://youtu.be/Jp04ZsbMIv4",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 3,
+      "enabled": true
+    },
+    {
+      "id": "cre-ai-okayama-robot",
+      "category": "creation",
+      "group": "AI 創作影片",
+      "groupOrder": 3,
+      "title": "岡山覺醒｜巨城機甲之戰",
+      "summary": "隕石墜落喚醒鋼鐵巨軀的岡山城，波波警長啟動交通工具合體為大象機器人正面迎擊。",
+      "icon": "assets/icons/creation.svg",
+      "tags": ["AI 影片", "機甲創作"],
+      "primaryUrl": "https://youtu.be/TT0bUG5DsMs",
+      "links": [
+        {
+          "label": "觀看",
+          "url": "https://youtu.be/TT0bUG5DsMs",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 4,
+      "enabled": true
+    },
+    {
+      "id": "tool-tabicho-pocket",
+      "category": "tools",
+      "group": "旅遊與生活工具",
+      "groupOrder": 1,
+      "title": "旅帖 Pocket",
+      "summary": "查找旅遊景點與活動，規劃行程時同步整理交通路線與票券預約資訊。",
+      "icon": "assets/icons/tools.svg",
+      "tags": ["旅遊規劃", "繁體中文"],
+      "primaryUrl": "https://tabichopocket.com/tw/",
+      "links": [
+        {
+          "label": "使用工具",
+          "url": "https://tabichopocket.com/tw/",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "bg-7wd",
+      "category": "boardgames",
+      "group": "桌遊規則、計分與對戰",
+      "groupOrder": 1,
+      "title": "七大奇蹟：對決",
+      "summary": "涵蓋本體、萬神殿、Agora 與 Leaders 的繁中規則、卡圖領袖圖鑑、計分戰績與瀏覽器對戰。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["2 人", "策略對決"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/7-wonders-duel-guide/#rules",
+      "links": [
+        {
+          "label": "規則說明",
+          "url": "https://wyverner2005.github.io/web-game/7-wonders-duel-guide/#rules",
+          "isExternal": true
+        },
+        {
+          "label": "卡圖與領袖",
+          "url": "https://wyverner2005.github.io/web-game/7-wonders-duel-guide/#cards",
+          "isExternal": true
+        },
+        {
+          "label": "計分與戰績",
+          "url": "https://wyverner2005.github.io/web-game/7-wonders-duel-guide/#score",
+          "isExternal": true
+        },
+        {
+          "label": "Web Game",
+          "url": "https://wyverner2005.github.io/web-game/7-wonders-duel/",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "bg-santorini",
+      "category": "boardgames",
+      "group": "桌遊規則、計分與對戰",
+      "groupOrder": 1,
+      "title": "Santorini 聖托里尼",
+      "summary": "從無神明對弈學起，查閱第二版與萬神殿神明能力、記錄勝負，或直接線上開啟雙人與 AI 對戰。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["2–4 人", "抽象策略"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/santorini.html",
+      "links": [
+        {
+          "label": "規則與神明能力",
+          "url": "https://santorini-aegean-tw.wyverner.chatgpt.site",
+          "isExternal": true
+        },
+        {
+          "label": "Web Game",
+          "url": "https://wyverner2005.github.io/web-game/santorini.html",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 2,
+      "enabled": true
+    },
+    {
+      "id": "bg-aog",
+      "category": "boardgames",
+      "group": "桌遊規則、計分與對戰",
+      "groupOrder": 1,
+      "title": "Age of Galaxy 銀河開拓史",
+      "summary": "沿著銀色新月航路學習圖解規則，查閱五大意識形態派系檔案、終局計分與線上 Web Game。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["1–4 人", "4X 策略"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/age-of-galaxy-guide/#rules",
+      "links": [
+        {
+          "label": "規則說明",
+          "url": "https://wyverner2005.github.io/web-game/age-of-galaxy-guide/#rules",
+          "isExternal": true
+        },
+        {
+          "label": "派系圖鑑",
+          "url": "https://wyverner2005.github.io/web-game/age-of-galaxy-guide/#factions",
+          "isExternal": true
+        },
+        {
+          "label": "終局計分",
+          "url": "https://wyverner2005.github.io/web-game/age-of-galaxy-guide/#score",
+          "isExternal": true
+        },
+        {
+          "label": "Web Game",
+          "url": "https://wyverner2005.github.io/web-game/age-of-galaxy/",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 3,
+      "enabled": true
+    },
+    {
+      "id": "bg-brass",
+      "category": "boardgames",
+      "group": "桌遊規則、計分與對戰",
+      "groupOrder": 1,
+      "title": "工業革命：伯明翰",
+      "summary": "動手練習煤、鐵與啤酒運輸規則，查閱繁中圖文教學並結算運河與鐵路時代分數。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["2–4 人", "重度經濟"],
+      "primaryUrl": "https://brass-birmingham-companion.wyverner.chatgpt.site",
+      "links": [
+        {
+          "label": "規則與計分",
+          "url": "https://brass-birmingham-companion.wyverner.chatgpt.site",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 4,
+      "enabled": true
+    },
+    {
+      "id": "bg-azul",
+      "category": "boardgames",
+      "group": "桌遊規則、計分與對戰",
+      "groupOrder": 1,
+      "title": "花磚物語",
+      "summary": "看圖學習取磚與鋪牆規則，支援逐輪計分、直接登錄比分與對局紀錄回看。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["2–4 人", "家庭策略"],
+      "primaryUrl": "https://azul-palace-tw.wyverner.chatgpt.site",
+      "links": [
+        {
+          "label": "教學與計分",
+          "url": "https://azul-palace-tw.wyverner.chatgpt.site",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 5,
+      "enabled": true
+    },
+    {
+      "id": "bg-citadels",
+      "category": "boardgames",
+      "group": "桌遊規則、計分與對戰",
+      "groupOrder": 1,
+      "title": "富饒之城：王城紀事",
+      "summary": "查閱舊版與黑暗之城選角規則、翻閱 18 位宮廷人物能力，並結算城市分數保存戰績。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["2–8 人", "心機選角"],
+      "primaryUrl": "https://citadels-classic-tw.wyverner.chatgpt.site",
+      "links": [
+        {
+          "label": "規則與計分",
+          "url": "https://citadels-classic-tw.wyverner.chatgpt.site",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 6,
+      "enabled": true
+    },
+    {
+      "id": "bg-dixit",
+      "category": "boardgames",
+      "group": "桌遊規則、計分與對戰",
+      "groupOrder": 1,
+      "title": "妙語說書人",
+      "summary": "記錄每輪開票結果、自動計分與輪替說書人，支援回合撤銷、紀錄匯出與進度保存。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["3–6 人", "私人網站"],
+      "primaryUrl": "https://dixit-three-story-score.wyverner.chatgpt.site",
+      "links": [
+        {
+          "label": "計分系統",
+          "url": "https://dixit-three-story-score.wyverner.chatgpt.site",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 7,
+      "enabled": true
+    },
+    {
+      "id": "vg-witcher3",
+      "category": "videogames",
+      "group": "遊戲攻略手冊",
+      "groupOrder": 1,
+      "title": "巫師 3：狂獵",
+      "summary": "2026 重製版獵魔士攻略手冊，整合開局設定、主支線時間線、五大流派配點與昆特牌入門。",
+      "icon": "assets/icons/videogames.svg",
+      "tags": ["Steam", "角色扮演"],
+      "primaryUrl": "https://journeys-on-earth.wyverner.chatgpt.site/witcher-3",
+      "links": [
+        {
+          "label": "新手攻略",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/witcher-3.html#tab-beginner",
+          "isExternal": true
+        },
+        {
+          "label": "主線與支線",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/witcher-3.html#tab-quests",
+          "isExternal": true
+        },
+        {
+          "label": "流派配點",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/witcher-3.html#tab-builds",
+          "isExternal": true
+        },
+        {
+          "label": "昆特牌攻略",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/witcher-3.html#tab-gwent",
+          "isExternal": true
+        }
+      ],
+      "order": 1,
+      "enabled": true
+    },
+    {
+      "id": "vg-gwent",
+      "category": "videogames",
+      "group": "遊戲攻略手冊",
+      "groupOrder": 1,
+      "title": "GWENT 巫師之昆特牌",
+      "summary": "獨立版昆特牌官方風格完整互動攻略（Gwentfinity 終極版），涵蓋陣營特性與對局思路。",
+      "icon": "assets/icons/videogames.svg",
+      "tags": ["策略卡牌", "互動攻略"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/GWENT_%E5%B7%AB%E5%B8%AB%E4%B9%8B%E6%98%86%E7%89%B9%E7%89%8C_%E5%AE%98%E6%96%B9%E9%A2%A8%E6%A0%BC%E4%BA%92%E5%8B%95%E6%94%BB%E7%95%A5.html",
+      "links": [
+        {
+          "label": "互動攻略",
+          "url": "https://wyverner2005.github.io/web-game/GWENT_%E5%B7%AB%E5%B8%AB%E4%B9%8B%E6%98%86%E7%89%B9%E7%89%8C_%E5%AE%98%E6%96%B9%E9%A2%A8%E6%A0%BC%E4%BA%92%E5%8B%95%E6%94%BB%E7%95%A5.html",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 2,
+      "enabled": true
+    },
+    {
+      "id": "vg-spire2",
+      "category": "videogames",
+      "group": "遊戲攻略手冊",
+      "groupOrder": 1,
+      "title": "殺戮尖塔 2",
+      "summary": "查閱原版卡圖、基礎與升級效果，以及六位角色的流派構築與爬塔心法。",
+      "icon": "assets/icons/videogames.svg",
+      "tags": ["Steam", "牌組構築"],
+      "primaryUrl": "https://spire-2-field-guide.wyverner.chatgpt.site",
+      "links": [
+        {
+          "label": "爬塔圖鑑",
+          "url": "https://spire-2-field-guide.wyverner.chatgpt.site",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 3,
+      "enabled": true
+    },
+    {
+      "id": "vg-tta",
+      "category": "videogames",
+      "group": "遊戲攻略手冊",
+      "groupOrder": 1,
+      "title": "歷史巨輪｜Through the Ages",
+      "summary": "Steam 基礎版與新領袖與奇觀 DLC 的圖文規則、策略流派、科技政體、卡牌圖鑑與回合產出試算。",
+      "icon": "assets/icons/videogames.svg",
+      "tags": ["Steam", "文明策略"],
+      "primaryUrl": "https://through-the-ages-guide.wyverner.chatgpt.site",
+      "links": [
+        {
+          "label": "規則與圖鑑",
+          "url": "https://through-the-ages-guide.wyverner.chatgpt.site",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 4,
+      "enabled": true
+    },
+    {
+      "id": "vg-welldweller",
+      "category": "videogames",
+      "group": "遊戲攻略手冊",
+      "groupOrder": 1,
+      "title": "黯井微光｜Well Dweller",
+      "summary": "整合地圖路線、移動能力、頭目、故事書與雙結局攻略，附自動保存的 100% 進度清單（含劇透）。",
+      "icon": "assets/icons/videogames.svg",
+      "tags": ["Steam", "探索冒險"],
+      "primaryUrl": "https://journeys-on-earth.wyverner.chatgpt.site/well-dweller.html",
+      "links": [
+        {
+          "label": "攻略總覽",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/well-dweller.html",
+          "isExternal": true
+        },
+        {
+          "label": "互動地圖",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/well-dweller.html#maps",
+          "isExternal": true
+        },
+        {
+          "label": "遊玩順序",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/well-dweller.html#route",
+          "isExternal": true
+        },
+        {
+          "label": "雙結局",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/well-dweller.html#endings",
+          "isExternal": true
+        }
+      ],
+      "order": 5,
+      "enabled": true
+    },
+    {
+      "id": "vg-nier",
+      "category": "videogames",
+      "group": "遊戲攻略手冊",
+      "groupOrder": 1,
+      "title": "尼爾：自動人形｜NieR:Automata",
+      "summary": "寄葉戰術終端互動攻略，涵蓋周目順序、晶片配裝、全 26+1 結局條件與防雷進度清單。",
+      "icon": "assets/icons/videogames.svg",
+      "tags": ["Steam", "動作 RPG"],
+      "primaryUrl": "https://journeys-on-earth.wyverner.chatgpt.site/nier-automata.html",
+      "links": [
+        {
+          "label": "攻略總覽",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/nier-automata.html",
+          "isExternal": true
+        },
+        {
+          "label": "周目順序",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/nier-automata.html#sec-route",
+          "isExternal": true
+        },
+        {
+          "label": "全 26+1 結局",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/nier-automata.html#sec-endings",
+          "isExternal": true
+        },
+        {
+          "label": "進度清單",
+          "url": "https://journeys-on-earth.wyverner.chatgpt.site/nier-automata.html#sec-checklist",
+          "isExternal": true
+        }
+      ],
+      "order": 6,
+      "enabled": true
+    }
+  ]
+}

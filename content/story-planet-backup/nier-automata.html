@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NieR:Automata™ 尼爾：自動人形｜寄葉戰術終端互動攻略</title>
+  <style>
+    :root {
+      --bg-base: #12110f;
+      --bg-panel: #1a1815;
+      --bg-elevated: #23201b;
+      --bg-card: #1f1d19;
+      --border-subtle: rgba(212, 184, 114, 0.2);
+      --border-strong: rgba(212, 184, 114, 0.45);
+      --text-main: #eae5d8;
+      --text-muted: #a8a190;
+      --text-dim: #797264;
+      --accent-gold: #d4b872;
+      --accent-amber: #e29d3e;
+      --accent-crimson: #cc4c45;
+      --accent-cyan: #5eb8b2;
+      --accent-green: #7ab370;
+      --sidebar-w: 272px;
+      --radius: 4px;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(rgba(212, 184, 114, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(212, 184, 114, 0.03) 0%, transparent 320px);
+      background-size: 24px 24px, 100% 100%;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(212, 184, 114, 0.4);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    a:hover {
+      color: var(--accent-amber);
+      border-bottom-color: var(--accent-amber);
+    }
+
+    /* Top Reading Progress Bar */
+    #reading-progress-wrap {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      z-index: 1000;
+    }
+    #reading-progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-amber), var(--accent-crimson));
+      box-shadow: 0 0 10px rgba(212, 184, 114, 0.6);
+      transition: width 0.08s linear;
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Fixed Sidebar TOC */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: rgba(18, 17, 15, 0.96);
+      border-right: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      z-index: 900;
+      padding: 20px 16px;
+      overflow-y: auto;
+    }
+    .yorha-brand {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+    .yorha-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .yorha-tag::before {
+      content: "";
+      width: 8px; height: 8px;
+      background: var(--accent-gold);
+      display: inline-block;
+    }
+    .yorha-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+      color: var(--text-main);
+    }
+    .yorha-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sidebar-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .spoiler-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--accent-crimson);
+      background: rgba(204, 76, 69, 0.14);
+      color: #f3c4c1;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+    .spoiler-btn.revealed {
+      border-color: var(--accent-cyan);
+      background: rgba(94, 184, 178, 0.14);
+      color: #cdebe9;
+    }
+    .spoiler-btn:hover { filter: brightness(1.15); }
+
+    .mini-progress-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 10px;
+      border-radius: var(--radius);
+      font-size: 0.78rem;
+    }
+    .mini-progress-head {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-family: var(--font-mono);
+    }
+    .mini-progress-bar {
+      height: 5px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .mini-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-cyan));
+      transition: width 0.25s ease;
+    }
+
+    .toc-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .toc-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: none;
+      border-left: 2px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      transition: all 0.18s;
+    }
+    .toc-nav a:hover, .toc-nav a.active {
+      color: var(--text-main);
+      background: rgba(212, 184, 114, 0.1);
+      border-left-color: var(--accent-gold);
+    }
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+      opacity: 0.85;
+    }
+
+    .sidebar-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      text-align: center;
+      letter-spacing: 0.08em;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 28px 40px 80px;
+      max-width: 1220px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 36px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+    .hero-bg {
+      position: relative;
+      min-height: 310px;
+      display: flex;
+      align-items: flex-end;
+      background: linear-gradient(135deg, #1b1915 0%, #2b261e 50%, #141210 100%);
+    }
+    .hero-bg img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0.42;
+      filter: contrast(1.08) saturate(0.92);
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18,17,15,0.28) 0%, rgba(18,17,15,0.78) 65%, rgba(18,17,15,0.98) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 32px 34px 26px;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      color: #f6f1e4;
+      margin-bottom: 10px;
+    }
+    .hero-desc {
+      max-width: 780px;
+      color: #d6cfc0;
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      padding: 18px 34px 22px;
+      background: rgba(14, 13, 11, 0.85);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .kpi-card {
+      border-left: 2px solid var(--accent-gold);
+      padding: 4px 0 4px 12px;
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      line-height: 1.2;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 44px;
+      scroll-margin-top: 24px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .section-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: var(--accent-gold);
+      color: #12110f;
+      font-weight: 700;
+      padding: 3px 8px;
+      letter-spacing: 0.08em;
+    }
+    .section-head h2 {
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #f4efe2;
+    }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      position: relative;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 14px; height: 2px;
+      background: var(--accent-gold);
+    }
+    .card h3 {
+      font-size: 1.04rem;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p, .card li {
+      font-size: 0.91rem;
+      color: var(--text-main);
+    }
+    .card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 15px 18px;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--accent-gold);
+      background: rgba(212, 184, 114, 0.08);
+      margin: 16px 0;
+      font-size: 0.91rem;
+    }
+    .callout.danger {
+      border-left-color: var(--accent-crimson);
+      background: rgba(204, 76, 69, 0.12);
+    }
+    .callout.info {
+      border-left-color: var(--accent-cyan);
+      background: rgba(94, 184, 178, 0.1);
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #f7f2e7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .callout.danger .callout-title { color: #f4a49f; }
+    .callout.info .callout-title { color: #9de1dc; }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .gallery-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-img-wrap {
+      aspect-ratio: 16 / 10;
+      background: #141310;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover .gallery-img-wrap img { transform: scale(1.04); }
+    .gallery-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 14px;
+      text-align: center;
+      background: linear-gradient(135deg, #1b1915, #29251e);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    .gallery-cap {
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--bg-panel);
+    }
+    th {
+      background: rgba(212, 184, 114, 0.12);
+      color: var(--accent-gold);
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: top;
+    }
+    tr:hover td { background: rgba(212, 184, 114, 0.04); }
+
+    .table-field { display: none; }
+
+    /* Interactive Filter / Tab Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: all 0.18s;
+    }
+    .filter-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-main);
+    }
+    .filter-btn.active {
+      background: var(--accent-gold);
+      color: #12110f;
+      border-color: var(--accent-gold);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+    .badge-main { background: rgba(212, 184, 114, 0.2); color: var(--accent-gold); border: 1px solid rgba(212, 184, 114, 0.5); }
+    .badge-miss { background: rgba(204, 76, 69, 0.22); color: #f6a49f; border: 1px solid rgba(204, 76, 69, 0.6); }
+    .badge-dlc { background: rgba(94, 184, 178, 0.2); color: #8ee0da; border: 1px solid rgba(94, 184, 178, 0.5); }
+    .badge-joke { background: rgba(255, 255, 255, 0.08); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.15); }
+
+    /* SVG Diagram Container */
+    .svg-box {
+      background: #161411;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 18px 0;
+    }
+    .diagram-scroll { overflow-x: auto; }
+    .diagram-scroll:focus-visible { outline: 2px solid var(--accent-gold); }
+    .diagram-hint { display: none; }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 680px;
+    }
+    .svg-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+    }
+
+    /* Spoiler Protection */
+    .spoiler-block {
+      position: relative;
+      transition: filter 0.3s ease;
+    }
+    body.spoiler-locked .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+    }
+    .spoiler-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(18, 17, 15, 0.55);
+      border: 1px dashed var(--accent-crimson);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+    body.spoiler-locked .spoiler-overlay { display: flex; }
+    .spoiler-unlock-btn {
+      padding: 8px 18px;
+      background: var(--accent-crimson);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    /* Endings Grid */
+    .endings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
+    }
+    .ending-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ending-card.missable-card {
+      border-color: var(--accent-crimson);
+      background: rgba(204, 76, 69, 0.08);
+    }
+    .ending-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ending-letter {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+    .ending-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #dfd8c8;
+    }
+    .ending-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Checklist */
+    .checklist-group {
+      margin-bottom: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+    }
+    .checklist-group h3 {
+      font-size: 0.98rem;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--accent-gold);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-dim);
+    }
+
+    /* Mobile TOC Button */
+    .mobile-toc-fab {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 950;
+      padding: 11px 16px;
+      background: var(--accent-gold);
+      color: #12110f;
+      border: none;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      cursor: pointer;
+    }
+    .mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 880;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        width: min(var(--sidebar-w), calc(100% - 48px));
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease, visibility 0.25s;
+        overscroll-behavior: contain;
+      }
+      .sidebar.open { visibility: visible; transform: translateX(0); }
+      .sidebar .toc-nav a, .spoiler-btn { min-height: 44px; font-size: 0.95rem; }
+      .mobile-backdrop.open { display: block; }
+      .mobile-toc-fab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
+        padding: 0 14px;
+      }
+      .main {
+        margin-left: 0;
+        padding: 20px 18px 90px;
+      }
+      .hero-content { padding: 24px 20px 18px; }
+      .kpi-grid { padding: 14px 20px 18px; }
+    }
+    .story-planet-nav {
+      padding: 12px 16px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .story-planet-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+    }
+    .story-planet-nav a:focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .main {
+        padding: 10px max(12px, env(safe-area-inset-right))
+          calc(76px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        overflow-wrap: anywhere;
+      }
+      .story-planet-nav { padding: 0 0 10px; background: none; border: 0; }
+      .hero { margin-bottom: 26px; }
+      .hero-bg { min-height: 0; }
+      .hero-content { padding: 22px 16px 16px; }
+      .hero h1 { font-size: clamp(1.45rem, 6vw, 1.85rem); }
+      .hero-eyebrow { letter-spacing: 0.1em; }
+      .hero-desc { margin-bottom: 12px; }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 12px 14px;
+      }
+      .kpi-val { font-size: 1.1rem; }
+      .kpi-label, .badge, .ending-title { font-size: 0.875rem; }
+      .section { margin-bottom: 32px; scroll-margin-top: 12px; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 14px; }
+      .section-head h2 { font-size: 1.25rem; line-height: 1.4; letter-spacing: 0; }
+      .grid-2, .grid-3, .gallery-grid, .endings-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .card, .callout, .ending-card, .checklist-group { padding: 12px 14px; }
+      .hero-desc, .card p, .card li, .callout, .ending-desc, .check-item, .table-wrap td { font-size: 1rem; }
+      .section { --body-copy-size: 1rem; }
+      .ending-desc { line-height: 1.65; }
+      .ending-head { flex-wrap: wrap; }
+      .filter-btn, .spoiler-unlock-btn {
+        min-height: 44px;
+        font-size: 0.9375rem;
+        line-height: 1.35;
+      }
+      .hero .filter-btn, #char-tabs .filter-btn { flex: 1 1 100%; }
+      .hero .filter-btn { display: flex; align-items: center; justify-content: center; }
+      .check-item { min-height: 44px; padding: 8px 0; }
+      .check-item input[type="checkbox"] { flex: 0 0 20px; width: 20px; height: 20px; }
+
+      .table-wrap { border: 0; overflow: visible; }
+      .table-wrap table, .table-wrap tbody, .table-wrap td { display: block; }
+      .table-wrap table { background: none; }
+      .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .table-wrap tbody { display: grid; gap: 10px; }
+      .table-wrap tbody tr {
+        display: block;
+        padding: 12px 14px;
+        background: var(--bg-panel);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius);
+      }
+      .table-wrap td { padding: 0; border: 0; }
+      .table-wrap td:first-child { color: var(--accent-gold); }
+      .table-wrap td + td { margin-top: 8px; }
+      .table-field { display: block; color: var(--text-muted); font-size: 0.875rem; }
+
+      .svg-box { padding: 10px; }
+      .svg-box svg { min-width: 860px; }
+      .diagram-hint { display: block; margin-bottom: 6px; color: var(--text-muted); font-size: 0.875rem; }
+      .svg-caption { font-family: var(--font-sans); font-size: 0.875rem; text-align: left; }
+
+      body.spoiler-locked .spoiler-content { display: none; }
+      .spoiler-overlay { position: static; padding: 14px; background: var(--bg-panel); }
+    }
+  </style>
+<link rel="stylesheet" href="reading-support.css">
+<script src="reading-support.js" defer></script>
+</head>
+<body class="spoiler-locked">
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress-wrap"><div id="reading-progress"></div></div>
+
+  <!-- Mobile Backdrop & FAB -->
+  <div class="mobile-backdrop" id="mobile-backdrop"></div>
+  <button class="mobile-toc-fab" id="mobile-toc-fab" type="button" aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">☰</span> 目錄</button>
+
+  <div class="app-shell">
+    <!-- Left Fixed Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="yorha-brand">
+        <div class="yorha-tag">YoRHa // ARCHIVE 11945</div>
+        <div class="yorha-title">NieR:Automata™</div>
+        <div class="yorha-sub">尼爾：自動人形 互動攻略終端</div>
+      </div>
+
+      <div class="sidebar-controls">
+        <button class="spoiler-btn" id="global-spoiler-btn" type="button">
+          <span>🛡️ 防雷保護：開啟</span>
+          <small>點擊解除</small>
+        </button>
+        <div class="mini-progress-box">
+          <div class="mini-progress-head">
+            <span>100% 進度追蹤</span>
+            <span id="sidebar-pct">0%</span>
+          </div>
+          <div class="mini-progress-bar">
+            <div class="mini-progress-fill" id="sidebar-pct-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="toc-nav" id="toc-nav">
+        <li><a href="#sec-gallery"><span class="toc-num">01</span>官方視覺與截圖</a></li>
+        <li><a href="#sec-beginner"><span class="toc-num">02</span>新手攻略與核心系統</a></li>
+        <li><a href="#sec-maps"><span class="toc-num">03</span>互動地圖與關鍵座標</a></li>
+        <li><a href="#sec-route"><span class="toc-num">04</span>遊玩順序與不可逆點</a></li>
+        <li><a href="#sec-lore"><span class="toc-num">05</span>人物劇情與世界真相</a></li>
+        <li><a href="#sec-endings"><span class="toc-num">06</span>全 26+1 結局與隱藏結局</a></li>
+        <li><a href="#sec-tips"><span class="toc-num">07</span>極速刷等與防呆技巧</a></li>
+        <li><a href="#sec-checklist"><span class="toc-num">08</span>100% 互動進度清單</a></li>
+      </ul>
+
+      <div class="sidebar-footer">GLORY TO MANKIND // POD 042 &amp; 153</div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main"><div class="sp-return-bar" role="navigation" aria-label="返回故事星球"><a class="sp-return-link" href="https://journeys-on-earth.wyverner.chatgpt.site/#pcgameShelf">返回故事星球</a></div>
+      <nav class="story-planet-nav" aria-label="故事星球導覽">
+        <a href="./#pcgameShelf">返回電玩攻略專區</a>
+      </nav>
+      <!-- Hero Section -->
+      <header class="hero">
+        <div class="hero-bg">
+          <img
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/header.jpg?t=1793890935"
+            alt="NieR:Automata 官方主視覺"
+            onerror="this.style.display='none'"
+          />
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <div class="hero-eyebrow">SQUARE ENIX × PLATINUMGAMES // DIRECTED BY YOKO TARO</div>
+            <h1>NieR:Automata™ 完整互動攻略終端</h1>
+            <p class="hero-desc">
+              涵蓋 A–E 五大主線周目、全 26+1 結局觸發條件、唯一永久可錯過「Y 結局」防呆、晶片菱形合成與流派配置、三台輔助機與 39 把武器關鍵路線，以及遊樂園 Lv.80 黃金兔子極速刷等法。支援防雷保護與離線進度存檔。
+            </p>
+            <div class="btn-group" style="margin-bottom:0;">
+              <a class="filter-btn active" href="#sec-route" style="border:none;">查看周目順序與防呆</a>
+              <a class="filter-btn" href="#sec-endings" style="border-bottom:1px solid var(--border-subtle);">全 26+1 結局圖鑑</a>
+              <a class="filter-btn" href="https://store.steampowered.com/app/524220/NieRAutomata/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--border-subtle);">Steam 官方商店頁 ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val">26 + 1</div>
+            <div class="kpi-label">全結局數 (A–Z + DLC ◬)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">3 大周目</div>
+            <div class="kpi-label">A(2B) → B(9S) → C/D/E</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">39 把 / 3 台</div>
+            <div class="kpi-label">可收集武器與輔助機 Pod</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">僅 1 項</div>
+            <div class="kpi-label">永久可錯過 (Ending Y)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">40–65 hr</div>
+            <div class="kpi-label">全主線至 100% 預估時數</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 01 Official Visuals & Gallery -->
+      <section class="section" id="sec-gallery" tabindex="-1">
+        <div class="section-head">
+          <span class="section-code">01 // VISUALS</span>
+          <h2>官方視覺與實機截圖畫廊</h2>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <div class="gallery-img-wrap">
+              <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/header.jpg?t=1793890935" alt="Steam 官方封面主視覺" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <div class="gallery-fallback"><strong>YoRHa ARCHIVE</strong><span>Steam 官方主視覺</span></div>
+            </div>
+            <figcaption class="gallery-cap">
+              <span>Game of the YoRHa 主視覺</span>
+              <a href="https://store.steampowered.com/app/524220/NieRAutomata/" target="_blank" rel="noopener">Steam ↗</a>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="gallery-img-wrap">
+              <img src="https://preview.redd.it/nier-automata-main-key-visual-without-goggles-v0-u18ika5fqiaz.jpg?auto=webp&s=c892c8ad321aa07a872c43477ee10bf3d640ddb9" alt="2B 9S A2 官方主視覺插畫" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <div class="gallery-fallback"><strong>KEY VISUAL</strong><span>吉田明彥繪製三大主角主視覺</span></div>
+            </div>
+            <figcaption class="gallery-cap">
+              <span>2B・9S・A2 主視覺插畫</span>
+              <a href="https://www.reddit.com/r/nier/comments/6o7dvb/nierautomata_main_key_visual_without_goggles/" target="_blank" rel="noopener">來源 ↗</a>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="gallery-img-wrap">
+              <img src="https://ricedigital.co.uk/wp-content/uploads/2016/10/NieR-battle-555x312.jpg" alt="實機高速動作戰鬥截圖" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <div class="gallery-fallback"><strong>COMBAT LOG</strong><span>白金工作室高速動作實機戰鬥</span></div>
+            </div>
+            <figcaption class="gallery-cap">
+              <span>高速近戰與彈幕閃避實機畫面</span>
+              <a href="https://ricedigital.co.uk/nier-automata-battle-system-details-revealed/" target="_blank" rel="noopener">來源 ↗</a>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="gallery-img-wrap">
+              <img src="https://images.steamusercontent.com/ugc/1475443451774298157/887EAE031E9ECA30840078871DDF31ABB38B12BB/?imw=512&&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false" alt="廢墟都市開放世界場景" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <div class="gallery-fallback"><strong>CITY RUINS</strong><span>廢墟都市無縫開放世界</span></div>
+            </div>
+            <figcaption class="gallery-cap">
+              <span>廢墟都市 (City Ruins) 探索場景</span>
+              <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2173321757" target="_blank" rel="noopener">來源 ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 02 Beginner Guide & Core Systems -->
+      <section class="section" id="sec-beginner" tabindex="-1">
+        <div class="section-head">
+          <span class="section-code">02 // SYSTEMS</span>
+          <h2>新手攻略與核心戰鬥系統</h2>
+        </div>
+
+        <div class="callout danger">
+          <div class="callout-title">⚠️ 開局必知：序章（廢棄工廠）約 40 分鐘內完全無法存檔！</div>
+          <p>
+            進入遊戲後的序章沒有任何自動存檔或存取點，若在序章死亡將直接觸發 <strong>W 結局</strong> 並從頭重來（<a href="https://nierautomata.wiki.fextralife.com/Endings_Guide" target="_blank" rel="noopener">Fextralife Endings Guide</a>）。建議新手可先以 <strong>Easy 難度</strong>裝備免費的「自動閃避 / 自動攻擊晶片」通關序章，抵達基地並開啟存檔功能後，隨時可在設定切換回 Normal 或 Hard（本作<strong>沒有任何難度相關成就</strong>，<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2407981384" target="_blank" rel="noopener">Steam 100% Guide</a>）。
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <h3>⚔️ 核心戰鬥與義體回收機制</h3>
+            <ul>
+              <li><strong>極限閃避（Perfect Evade）</strong>：本作閃避判定極寬鬆，在敵人攻擊瞬間按閃避可無敵並觸發反擊（搭配「超頻 Overclock」晶片更可進入子彈時間）。</li>
+              <li><strong>死亡與義體回收</strong>：陣亡後所有已裝備的「插件晶片」會留在原地義體上，必須返回原處回收；若在回收前再次死亡，該組晶片將永久消失（<a href="https://nierautomata.wiki.fextralife.com/Plug-in_Chips" target="_blank" rel="noopener">Plug-in Chips Wiki</a>）。</li>
+              <li><strong>手動存檔習慣</strong>：開啟地圖上的「存取點（Access Point）」即可在附近手動存檔，後期主線會解鎖存取點之間的快速傳送（Fast Travel）。</li>
+              <li><strong>PC Steam 版提醒</strong>：若遇到 2026 年 11 月更新後的安裝空間異常，請至 Steam 內容的 DLC 頁籤確認僅勾選必要項目（<a href="https://store.steampowered.com/app/524220/NieRAutomata/" target="_blank" rel="noopener">Steam 商店頁公告</a>）。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🧩 插件晶片 (Plug-in Chips) 與菱形合成</h3>
+            <ul>
+              <li><strong>五大分類</strong>：攻擊、防禦、輔助、駭客（9S 專用）、系統 HUD（可拆掉不需要的 HUD 騰出空間，但<strong>絕對不要拆掉 OS 晶片</strong>，否則立即死亡觸發 T 結局）。</li>
+              <li><strong>菱形標記 (♦)</strong>：代表該等級的「最低容量消耗」晶片，優先保留敵人掉落的 ♦ 晶片來進行合成（<a href="https://nierautomata.wiki.fextralife.com/Plug-in_Chips" target="_blank" rel="noopener">Fextralife Wiki</a>）。</li>
+              <li><strong>+8 終極合成解鎖</strong>：一般商人僅能合成至 +6；前往森之地帶峽谷底部，饒過尋死的「山谷機械生命體」並完成支線《峽谷之主 (Lord of the Valley)》，即可解鎖 <strong>+8 晶片合成</strong>。</li>
+              <li><strong>屬性上限注意</strong>：道具掉落率上限為 <code>90%</code>（單顆 +8 即可達標），經驗值加成上限約 <code>450%</code>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Build Filter -->
+        <div class="card" style="margin-bottom:18px;">
+          <h3>🎛️ 互動式晶片流派配置器（點擊切換推薦配置）</h3>
+          <div class="btn-group" id="build-filters">
+            <button class="filter-btn active" data-build="starter">全能開荒流（A/B 周目）</button>
+            <button class="filter-btn" data-build="9s">9S 駭客與投槍爆傷流</button>
+            <button class="filter-btn" data-build="a2">A2 暴走 (B-Mode) 吸血無雙流</button>
+            <button class="filter-btn" data-build="farm">極速刷等 / 刷寶專用流</button>
+          </div>
+          <div id="build-display"></div>
+        </div>
+
+        <!-- Pods Table -->
+        <h3 style="color:var(--accent-gold);margin:18px 0 8px;font-size:1.08rem;">🤖 三台輔助機 (Pods) 取得位置與實戰特性</h3>
+        <div class="table-wrap">
+          <table role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader">輔助機</th>
+                <th role="columnheader">射擊類型</th>
+                <th role="columnheader">取得方式與位置</th>
+                <th role="columnheader">滿級蓄力與戰術特色</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <td role="cell"><strong>Pod A</strong> (042/153)</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">射擊類型</span>機槍 (Gatling)</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">取得方式與位置</span>遊戲開局預設持有</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">滿級蓄力與戰術特色</span>單體射擊與飛行裝備火力穩定；滿級蓄力發射分裂式集束炸彈。</td>
+              </tr>
+              <tr role="row">
+                <td role="cell"><strong>Pod B</strong></td>
+                <td role="cell"><span class="table-field" aria-hidden="true">射擊類型</span>雷射 (Laser)</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">取得方式與位置</span><strong>水沒都市 (Flooded City)</strong> 靠海側釣魚取得（非封閉水池，約 5–10 次內釣出）</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">滿級蓄力與戰術特色</span>穿透護甲與消除敵方彈幕極強；滿級蓄力發射 15 顆彈射追蹤雷射彈。</td>
+              </tr>
+              <tr role="row">
+                <td role="cell"><strong>Pod C</strong></td>
+                <td role="cell"><span class="table-field" aria-hidden="true">射擊類型</span>追蹤飛彈 (Missile)</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">取得方式與位置</span><strong>沙漠地帶 (Desert Zone)</strong> 沙丘區域地面拾取（靠近有高頻訊號音）</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">滿級蓄力與戰術特色</span>開闊場地無須鎖定即可精準轟炸（高難度神物）；滿級蓄力落下延時地雷群。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:var(--body-copy-size, 0.84rem);color:var(--text-muted);margin-bottom:16px;">
+          💡 <strong>進階小技巧</strong>：三台 Pod 的「輔助機程式（Pod Program）」冷卻時間各自獨立！可將常用技能（如 R010 雷射、A110 緩速）裝備在多台 Pod 上切換連發；同時按「跳躍＋Pod 射擊」可施展空中迴旋飛踢大幅拉長跳躍距離（資料來源：<a href="https://nierautomata.wiki.fextralife.com/Pods" target="_blank" rel="noopener">Fextralife Pods Wiki</a>、<a href="https://nierautomata.wiki.fextralife.com/Pod_Programs" target="_blank" rel="noopener">Pod Programs</a>）。
+        </p>
+
+        <!-- SVG Diagram #1: Chip & Combat Architecture -->
+        <div class="svg-box">
+          <p class="diagram-hint">左右滑動查看完整圖解</p>
+          <div class="diagram-scroll" role="region" aria-label="晶片系統架構與三大主角戰鬥定位圖" tabindex="0">
+            <svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="晶片系統架構與三大主角戰鬥定位圖">
+              <defs>
+                <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d4b872" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#d4b872" stop-opacity="0.05"/>
+                </linearGradient>
+                <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#5eb8b2" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#5eb8b2" stop-opacity="0.05"/>
+                </linearGradient>
+                <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#cc4c45" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#cc4c45" stop-opacity="0.05"/>
+                </linearGradient>
+              </defs>
+              <rect width="860" height="330" fill="#161411" rx="4"/>
+              <text x="24" y="30" fill="#d4b872" font-size="14" font-weight="700" font-family="sans-serif">寄葉機體戰鬥核心與晶片配置拓樸 (MAX 128 容量)</text>
+              <line x1="24" y1="40" x2="836" y2="40" stroke="#d4b872" stroke-opacity="0.3"/>
+
+              <!-- Three Characters Row -->
+              <rect x="24" y="58" width="252" height="104" rx="4" fill="url(#gGold)" stroke="#d4b872" stroke-opacity="0.6"/>
+              <text x="40" y="82" fill="#f5efe0" font-size="14" font-weight="700">2B｜近戰全能型 (Battler)</text>
+              <text x="40" y="103" fill="#c9c2b2" font-size="11.5">• 雙武器組 (輕/重攻擊連段流暢)</text>
+              <text x="40" y="121" fill="#c9c2b2" font-size="11.5">• 核心：武器攻擊UP + 閃避距離 + 超頻</text>
+              <text x="40" y="139" fill="#d4b872" font-size="11.5">• 推薦武器：白之契約 + 白之約定 / 百獸劍</text>
+
+              <rect x="304" y="58" width="252" height="104" rx="4" fill="url(#gCyan)" stroke="#5eb8b2" stroke-opacity="0.6"/>
+              <text x="320" y="82" fill="#e6f7f6" font-size="14" font-weight="700">9S｜駭客遠程型 (Scanner)</text>
+              <text x="320" y="103" fill="#c9c2b2" font-size="11.5">• 單武器組＋重攻擊鍵改為「駭客入侵」</text>
+              <text x="320" y="121" fill="#c9c2b2" font-size="11.5">• 隱藏神技：長槍蓄力投擲可破盾貫穿！</text>
+              <text x="320" y="139" fill="#5eb8b2" font-size="11.5">• 核心：燃燒 / 麻痺駭客 + 劫持強化</text>
+
+              <rect x="584" y="58" width="252" height="104" rx="4" fill="url(#gRed)" stroke="#cc4c45" stroke-opacity="0.6"/>
+              <text x="600" y="82" fill="#fbe7e6" font-size="14" font-weight="700">A2｜暴走輸出型 (Attacker)</text>
+              <text x="600" y="103" fill="#c9c2b2" font-size="11.5">• 雙武器組＋長按輕攻擊可「挑釁增傷」</text>
+              <text x="600" y="121" fill="#c9c2b2" font-size="11.5">• 專屬 B-Mode 暴走：持續扣血換極限傷害</text>
+              <text x="600" y="139" fill="#f09a95" font-size="11.5">• 核心：攻擊回復 + 擊殺回復 + 挑釁強化</text>
+
+              <!-- Connectors -->
+              <line x1="150" y1="162" x2="150" y2="195" stroke="#d4b872" stroke-dasharray="4 3"/>
+              <line x1="430" y1="162" x2="430" y2="195" stroke="#5eb8b2" stroke-dasharray="4 3"/>
+              <line x1="710" y1="162" x2="710" y2="195" stroke="#cc4c45" stroke-dasharray="4 3"/>
+
+              <!-- Bottom Chip Core Box -->
+              <rect x="24" y="195" width="812" height="112" rx="4" fill="#1e1c18" stroke="#d4b872" stroke-opacity="0.4"/>
+              <text x="40" y="219" fill="#d4b872" font-size="13" font-weight="700">必裝萬用晶片基座（所有角色與周目共通）</text>
+
+              <rect x="40" y="232" width="180" height="60" rx="3" fill="#27241e" stroke="#e29d3e" stroke-opacity="0.6"/>
+              <text x="52" y="253" fill="#e29d3e" font-size="12" font-weight="700">防禦生存三巨頭</text>
+              <text x="52" y="271" fill="#d6cfc0" font-size="11">防連續傷害 / 攻擊回復</text>
+              <text x="52" y="285" fill="#d6cfc0" font-size="11">自動回復 / 擊殺回復</text>
+
+              <rect x="236" y="232" width="180" height="60" rx="3" fill="#27241e" stroke="#d4b872" stroke-opacity="0.6"/>
+              <text x="248" y="253" fill="#d4b872" font-size="12" font-weight="700">輸出核心引擎</text>
+              <text x="248" y="271" fill="#d6cfc0" font-size="11">武器攻擊力UP / 衝擊波</text>
+              <text x="248" y="285" fill="#d6cfc0" font-size="11">爆擊UP / 連擊持續</text>
+
+              <rect x="432" y="232" width="188" height="60" rx="3" fill="#27241e" stroke="#5eb8b2" stroke-opacity="0.6"/>
+              <text x="444" y="253" fill="#5eb8b2" font-size="12" font-weight="700">探索便利神晶片</text>
+              <text x="444" y="271" fill="#d6cfc0" font-size="11">自動吸附道具 (雙胞胎買)</text>
+              <text x="444" y="285" fill="#d6cfc0" font-size="11">移動速度UP / 物品掃描</text>
+
+              <rect x="636" y="232" width="184" height="60" rx="3" fill="#2b1b1a" stroke="#cc4c45" stroke-opacity="0.7"/>
+              <text x="648" y="253" fill="#f39d98" font-size="12" font-weight="700">系統警告 (OS Chip)</text>
+              <text x="648" y="271" fill="#e8d0ce" font-size="11">OS 晶片不可卸除 (會死!)</text>
+              <text x="648" y="285" fill="#e8d0ce" font-size="11">可卸除 HUD 省下容量</text>
+            </svg>
+          </div>
+          <div class="svg-caption">圖解 01：寄葉三大主角戰鬥定位與晶片基座架構（參考 Fextralife Plug-in Chips &amp; Weapons Wiki）</div>
+        </div>
+      </section>
+
+      <!-- 03 Interactive Maps & Key Locations -->
+      <section class="section" id="sec-maps" tabindex="-1">
+        <div class="section-head">
+          <span class="section-code">03 // MAPS &amp; TOOLS</span>
+          <h2>互動地圖、進度追蹤與關鍵隱藏座標</h2>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:18px;">
+          <div class="card">
+            <h3>🗺️ FrontierNav 互動地圖</h3>
+            <p>支援標記寶箱、存取點、武器、Pod 程式與釣魚點的線上視覺化互動地圖與資料檢索。</p>
+            <p style="margin-top:10px;"><a href="https://frontiernav.net/wiki/nier-automata/visualisations/maps" target="_blank" rel="noopener">開啟 FrontierNav 互動地圖 ↗</a></p>
+          </div>
+          <div class="card">
+            <h3>📍 Fextralife 區域與百科</h3>
+            <p>涵蓋廢墟都市、沙漠、遊樂園、帕斯卡村、森之王國、水沒都市與複製城市的完整地點與支線索引。</p>
+            <p style="margin-top:10px;"><a href="https://nierautomata.wiki.fextralife.com/Locations" target="_blank" rel="noopener">開啟 Locations 區域指南 ↗</a></p>
+          </div>
+          <div class="card">
+            <h3>📚 IGN 檔案與 Steam 全收集</h3>
+            <p>查詢全部文字檔案（Archives）、47 項 Steam 成就路線與 39 把武器精準座標。</p>
+            <p style="margin-top:10px;">
+              <a href="https://www.ign.com/wikis/nier-automata/Archives" target="_blank" rel="noopener">IGN Archives ↗</a> ・
+              <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2407981384" target="_blank" rel="noopener">Steam 100% 指南 ↗</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader">關鍵地點 / NPC</th>
+                <th role="columnheader">所在區域</th>
+                <th role="columnheader">抵達方式與必做事項</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <td role="cell"><strong>鍛造大師 正宗 (Masamune)</strong></td>
+                <td role="cell"><span class="table-field" aria-hidden="true">所在區域</span>森林城堡 (Forest Castle)</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">抵達方式與必做事項</span>傳送至「王室前」存取點，往回走到斷橋旁向下跳至門洞，拉開阻擋的石塊即可進入隱藏鍛造屋——<strong>全遊戲唯一能將武器升至 Lv.4 的鐵匠</strong>（<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2407981384" target="_blank" rel="noopener">Steam Guide</a>）。</td>
+              </tr>
+              <tr role="row">
+                <td role="cell"><strong>山谷機械生命體 (+8 晶片)</strong></td>
+                <td role="cell"><span class="table-field" aria-hidden="true">所在區域</span>森之地帶・中央大峽谷底</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">抵達方式與必做事項</span>從廢墟都市「塔附近」吊橋滑翔至谷底，選擇不殺她並完成《峽谷之主》，解鎖最高 +8 晶片合成（<a href="https://nierautomata.wiki.fextralife.com/Plug-in_Chips" target="_blank" rel="noopener">Plug-in Chips</a>）。</td>
+              </tr>
+              <tr role="row">
+                <td role="cell"><strong>艾米爾的地下住宅</strong></td>
+                <td role="cell"><span class="table-field" aria-hidden="true">所在區域</span>廢墟都市大坑洞下水道</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">抵達方式與必做事項</span>與高速行駛的艾米爾商店對話並得知住處後，從大坑洞水管道進入地底深處，可拾取面具並觸發首次 Lv.99 艾米爾頭目戰取得「艾米爾的頭」拳套（<a href="https://nierautomata.wiki.fextralife.com/Emil%27s_Determination" target="_blank" rel="noopener">Emil's Determination</a>）。</td>
+              </tr>
+              <tr role="row">
+                <td role="cell"><strong>白之約定 (Virtuous Treaty)</strong></td>
+                <td role="cell"><span class="table-field" aria-hidden="true">所在區域</span>廢棄工廠 (序章頭目區)</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">抵達方式與必做事項</span>收到司令官「遺失裝備」郵件後重返廢棄工廠序章大橋起點，即可拔出 2B 的大型劍（<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2407981384" target="_blank" rel="noopener">Steam Guide</a>）。</td>
+              </tr>
+              <tr role="row">
+                <td role="cell"><strong>鐵管 (Iron Pipe) 武器</strong></td>
+                <td role="cell"><span class="table-field" aria-hidden="true">所在區域</span>通往遊樂園的下水道</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">抵達方式與必做事項</span>在下水道轉角處使用 Pod 釣魚即可釣出高暈眩與爆擊特效的隱藏小型劍（<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2407981384" target="_blank" rel="noopener">Steam Guide</a>）。</td>
+              </tr>
+              <tr role="row">
+                <td role="cell"><strong>官方成就購買商店</strong></td>
+                <td role="cell"><span class="table-field" aria-hidden="true">所在區域</span>反抗軍營地 (三周目後)</td>
+                <td role="cell"><span class="table-field" aria-hidden="true">抵達方式與必做事項</span>通關 C/D 結局後，找營地裡戴著機械頭套的「奇異的反抗軍女性」選擇「解鎖那個」，可直接用遊戲幣 G 購買非劇情類獎盃/成就（<a href="https://www.noobfeed.com/articles/nier-automata-aeur-you-can-aeuroebuyaeur-unlock-achievements-at-this-secret-shop" target="_blank" rel="noopener">NoobFeed</a>）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04 Playthrough Order & Point of No Return -->
+      <section class="section" id="sec-route" tabindex="-1">
+        <div class="section-head">
+          <span class="section-code">04 // ROUTE &amp; WARNINGS</span>
+          <h2>遊玩順序建議與不可逆點防呆</h2>
+        </div>
+
+        <p style="margin-bottom:14px;">
+          《尼爾：自動人形》的「多周目」並非傳統重複破關，而是<strong>完整故事的三個章節</strong>：破關 A 結局後請直接讀取該通關存檔進入 B 周目，武器、等級、金錢與已完成支線皆會完整繼承（<a href="https://www.reddit.com/r/JRPG/comments/7az874/playing_nier_automata_and_had_a_couple_questions/" target="_blank" rel="noopener">社群說明</a>）。
+        </p>
+
+        <!-- SVG Diagram #2: Route & Endings Flow -->
+        <div class="svg-box">
+          <p class="diagram-hint">左右滑動查看完整圖解</p>
+          <div class="diagram-scroll" role="region" aria-label="周目推進與全結局解鎖流程圖" tabindex="0">
+            <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="周目推進與全結局解鎖流程圖">
+              <rect width="860" height="320" fill="#161411" rx="4"/>
+              <text x="24" y="30" fill="#d4b872" font-size="14" font-weight="700">主線周目推進、不可逆點與真結局 (Ending E) 解鎖拓樸</text>
+              <line x1="24" y1="40" x2="836" y2="40" stroke="#d4b872" stroke-opacity="0.3"/>
+
+              <!-- Route A -->
+              <rect x="24" y="64" width="165" height="92" rx="4" fill="#23201b" stroke="#d4b872"/>
+              <text x="38" y="88" fill="#d4b872" font-size="13" font-weight="700">A 周目｜2B 視角</text>
+              <text x="38" y="108" fill="#dfd8c8" font-size="11">主線前半段表層戰役</text>
+              <text x="38" y="124" fill="#a8a190" font-size="10.5">⚠ 飛彈補給前清完想做支線</text>
+              <text x="38" y="144" fill="#e29d3e" font-size="11.5" font-weight="700">→ 達成 [A] 結局</text>
+
+              <!-- Arrow A->B -->
+              <line x1="189" y1="110" x2="225" y2="110" stroke="#d4b872" stroke-width="2"/>
+              <polygon points="225,105 235,110 225,115" fill="#d4b872"/>
+
+              <!-- Route B -->
+              <rect x="235" y="64" width="175" height="92" rx="4" fill="#23201b" stroke="#5eb8b2"/>
+              <text x="249" y="88" fill="#5eb8b2" font-size="13" font-weight="700">B 周目｜9S 視角</text>
+              <text x="249" y="108" fill="#dfd8c8" font-size="11">駭客視角＋機械記憶真相</text>
+              <text x="249" y="124" fill="#a8a190" font-size="10.5">建議完成《艾米爾的追憶》</text>
+              <text x="249" y="144" fill="#5eb8b2" font-size="11.5" font-weight="700">→ 達成 [B] 結局</text>
+
+              <!-- Arrow B->C -->
+              <line x1="410" y1="110" x2="446" y2="110" stroke="#5eb8b2" stroke-width="2"/>
+              <polygon points="446,105 456,110 446,115" fill="#5eb8b2"/>
+
+              <!-- Route C -->
+              <rect x="456" y="64" width="180" height="92" rx="4" fill="#23201b" stroke="#e29d3e"/>
+              <text x="470" y="88" fill="#e29d3e" font-size="13" font-weight="700">C 周目｜全新後半段</text>
+              <text x="470" y="108" fill="#dfd8c8" font-size="11">A2 與 9S 雙線交錯推進</text>
+              <text x="470" y="124" fill="#a8a190" font-size="10.5">最終塔頂二選一決戰</text>
+              <text x="470" y="144" fill="#e29d3e" font-size="11.5" font-weight="700">→ [C] (A2) 或 [D] (9S)</text>
+
+              <!-- Arrow C->E -->
+              <line x1="636" y1="110" x2="672" y2="110" stroke="#e29d3e" stroke-width="2"/>
+              <polygon points="672,105 682,110 672,115" fill="#e29d3e"/>
+
+              <!-- Ending E -->
+              <rect x="682" y="64" width="154" height="92" rx="4" fill="#2b1e1c" stroke="#cc4c45" stroke-width="1.5"/>
+              <text x="696" y="88" fill="#f5a49f" font-size="13" font-weight="700">真結局 [E] 觸發</text>
+              <text x="696" y="108" fill="#f0d9d7" font-size="11">選章 Ch.17-09 補完</text>
+              <text x="696" y="124" fill="#f0d9d7" font-size="11">另一結局後啟動資料檢查</text>
+              <text x="696" y="144" fill="#d4b872" font-size="11" font-weight="700">⚠ 破關連網彈幕＆刪檔選擇</text>
+
+              <!-- Post-Game Chapter Select Bar -->
+              <rect x="24" y="188" width="812" height="108" rx="4" fill="#1c1a16" stroke="#d4b872" stroke-opacity="0.35"/>
+              <text x="40" y="212" fill="#d4b872" font-size="13" font-weight="700">通關 C 或 D 後解鎖「章節選擇 (Chapter Select)」與破關後防呆路徑</text>
+
+              <rect x="40" y="226" width="246" height="56" rx="3" fill="#24211c" stroke="#5eb8b2" stroke-opacity="0.5"/>
+              <text x="52" y="246" fill="#5eb8b2" font-size="11.5" font-weight="700">① 補齊剩餘支線與 F–Z 結局</text>
+              <text x="52" y="264" fill="#c9c2b2" font-size="10.5">自由跳轉任意章節，補齊 39 武器</text>
+              <text x="52" y="277" fill="#c9c2b2" font-size="10.5">與 3 台 Pod、全檔案與釣魚圖鑑</text>
+
+              <rect x="304" y="226" width="256" height="56" rx="3" fill="#2d1918" stroke="#cc4c45" stroke-opacity="0.8"/>
+              <text x="316" y="246" fill="#f6a49f" font-size="11.5" font-weight="700">② 唯一永久可錯過：Y 結局！</text>
+              <text x="316" y="264" fill="#f0d9d7" font-size="10.5">全武器 Lv.4 →《艾米爾的決意》</text>
+              <text x="316" y="277" fill="#f0d9d7" font-size="10.5">先刻意等倒數自爆拿 Y，再重打通關</text>
+
+              <rect x="578" y="226" width="242" height="56" rx="3" fill="#24211c" stroke="#e29d3e" stroke-opacity="0.6"/>
+              <text x="590" y="246" fill="#e29d3e" font-size="11.5" font-weight="700">③ 最後再挑戰 E 結局刪檔</text>
+              <text x="590" y="264" fill="#c9c2b2" font-size="10.5">DLC 三競技場 &amp; 成就商店全清完後</text>
+              <text x="590" y="277" fill="#c9c2b2" font-size="10.5">再決定是否於 E 結局奉獻存檔</text>
+            </svg>
+          </div>
+          <div class="svg-caption">圖解 02：主線三周目推進、章節選擇解鎖與 Y / E 結局防呆順序（參考 Fextralife &amp; Steam Guide）</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout danger" style="margin:0;">
+            <div class="callout-title">🚨 兩大「不可逆點 / 暫時鎖定點」</div>
+            <ul style="padding-left:18px;margin-top:6px;">
+              <li><strong>A/B 周目暫時鎖定點（飛彈補給作戰）</strong>：完成主線《飛彈補給作戰 (Missile Supply Mission)》後，該周目尚未完成的大多數支線任務會自動失敗或關閉，需等下周目或解鎖章節選擇才能重接（<a href="https://nierautomata.wiki.fextralife.com/Side_Quests" target="_blank" rel="noopener">Side Quests Wiki</a>）。特別注意《艾米爾的追憶》建議在 B 周目第 7 章開頭優先完成（<a href="https://nierautomata.wiki.fextralife.com/Emil%27s_Memories" target="_blank" rel="noopener">Emil's Memories</a>）。</li>
+              <li><strong>全遊戲唯一永久不可逆點（Ending Y）</strong>：集齊 39 把武器並全升至 Lv.4 後，於商業設施廢墟接取支線《艾米爾的決意》。<strong>戰鬥最後當艾米爾啟動自爆倒數時，請先不要擊殺他，讓自爆倒數歸零以取得 Y 結局</strong>；若直接阻止自爆完成任務並存檔，將永遠無法在該存檔重觸發此戰鬥（<a href="https://nierautomata.wiki.fextralife.com/Emil%27s_Determination" target="_blank" rel="noopener">Emil's Determination</a>）。</li>
+            </ul>
+          </div>
+          <div class="callout info" style="margin:0;">
+            <div class="callout-title">🧭 推薦遊玩節奏（不劇透最佳體驗）</div>
+            <ul style="padding-left:18px;margin-top:6px;">
+              <li><strong>A 周目</strong>：專注主線與沿途順手支線，拿到 Pod C（沙漠）與 Pod B（水沒都市釣魚），熟悉閃避與晶片。</li>
+              <li><strong>B 周目</strong>：9S 視角可開啟上鎖寶箱與閱讀機械記憶，務必完成《艾米爾的追憶》與《安妮莫寧的過去》。</li>
+              <li><strong>C 周目</strong>：全新後半段劇情高潮，最終戰任選 A2 (C) 或 9S (D) 後，立刻用<strong>章節選擇 Ch.17-09</strong>選另一邊，隨即連網進入 <strong>E 真結局</strong>！</li>
+              <li><strong>破關後</strong>：刷至 Lv.99 → 全武器 Lv.4 → 先觸發 Y 結局 → 挑戰 DLC 三大競技場與社長隱藏戰。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Characters, Lore & Truth (Spoiler Protected) -->
+      <section class="section" id="sec-lore" tabindex="-1">
+        <div class="section-head">
+          <span class="section-code">05 // LORE &amp; CHARACTERS</span>
+          <h2>人物劇情、哲學隱喻與世界觀真相</h2>
+        </div>
+
+        <!-- Character Tabs -->
+        <div class="card" style="margin-bottom:18px;">
+          <h3>👥 主要角色與陣營檔案（點擊切換頁籤）</h3>
+          <div class="btn-group" id="char-tabs">
+            <button class="filter-btn active" data-char="2b">YoRHa No.2 Type B (2B)</button>
+            <button class="filter-btn" data-char="9s">YoRHa No.9 Type S (9S)</button>
+            <button class="filter-btn" data-char="a2">YoRHa Type A No.2 (A2)</button>
+            <button class="filter-btn" data-char="pascal">帕斯卡與機械生命體</button>
+            <button class="filter-btn" data-char="emil">艾米爾與雙胞胎</button>
+          </div>
+          <div id="char-display"></div>
+        </div>
+
+        <!-- Spoiler Protected Lore Truth & SVG #3 -->
+        <div class="spoiler-block" id="lore-spoiler-box">
+          <div class="spoiler-overlay">
+            <div style="font-weight:700;color:#f6a49f;font-size:1.05rem;">🔒 核心劇情防雷保護中（包含寄葉計畫真相、2B 真正型號與紅衣女孩）</div>
+            <p style="font-size:var(--body-copy-size, 0.85rem);color:#d6cfc0;max-width:480px;">建議通關 C/D/E 結局後再行檢視，或點擊下方按鈕解除全頁防雷保護。</p>
+            <button class="spoiler-unlock-btn" type="button" onclick="toggleGlobalSpoiler()">解除防雷模糊並檢視真相</button>
+          </div>
+          <div class="spoiler-content">
+            <div class="svg-box">
+              <p class="diagram-hint">左右滑動查看完整圖解</p>
+              <div class="diagram-scroll" role="region" aria-label="寄葉計畫與世界觀真相脈絡圖" tabindex="0">
+                <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="寄葉計畫與世界觀真相脈絡圖">
+                  <rect width="860" height="320" fill="#161411" rx="4"/>
+                  <text x="24" y="30" fill="#cc4c45" font-size="14" font-weight="700">[機密檔案 // CLASSIFIED] 寄葉計畫 (Project YoRHa) 與永恆循環真相</text>
+                  <line x1="24" y1="40" x2="836" y2="40" stroke="#cc4c45" stroke-opacity="0.4"/>
+
+                  <!-- Moon Council -->
+                  <rect x="290" y="56" width="280" height="62" rx="4" fill="#23201b" stroke="#d4b872"/>
+                  <text x="430" y="80" text-anchor="middle" fill="#d4b872" font-size="13" font-weight="700">月球人類會議 (虛構的謊言)</text>
+                  <text x="430" y="100" text-anchor="middle" fill="#c9c2b2" font-size="11">人類早在數千年前《尼爾：人工生命》後滅絕</text>
+
+                  <!-- Left: YoRHa -->
+                  <rect x="24" y="156" width="250" height="132" rx="4" fill="#221e1a" stroke="#e29d3e"/>
+                  <text x="38" y="180" fill="#e29d3e" font-size="13" font-weight="700">寄葉部隊 (YoRHa) 註定毀滅</text>
+                  <text x="38" y="200" fill="#dfd8c8" font-size="11">• 黑盒子其實由「機械生命體核心」製成</text>
+                  <text x="38" y="218" fill="#dfd8c8" font-size="11">• 太空站預留後門，時間到即啟動銷毀</text>
+                  <text x="38" y="236" fill="#f4a49f" font-size="11">• 2B 實為處刑者「2E」，反覆處決查明</text>
+                  <text x="38" y="252" fill="#f4a49f" font-size="11">  真相的 9S 並重置其記憶</text>
+                  <text x="38" y="272" fill="#a8a190" font-size="10.5">目的：永遠維持「人類仍在月球」的神話</text>
+
+                  <!-- Right: Machine Network -->
+                  <rect x="586" y="156" width="250" height="132" rx="4" fill="#221e1a" stroke="#5eb8b2"/>
+                  <text x="600" y="180" fill="#5eb8b2" font-size="13" font-weight="700">機械生命體網路 (紅衣女孩 N2)</text>
+                  <text x="600" y="200" fill="#dfd8c8" font-size="11">• 早已反噬並滅絕創造自己的外星人</text>
+                  <text x="600" y="218" fill="#dfd8c8" font-size="11">• 為了「不斷進化」刻意不徹底消滅人造人</text>
+                  <text x="600" y="236" fill="#dfd8c8" font-size="11">• 脫離網路的異變體：亞當/夏娃、帕斯卡</text>
+                  <text x="600" y="254" fill="#5eb8b2" font-size="11">• 白色巨塔實為「方舟」，承載記憶飛向宇宙</text>
+                  <text x="600" y="272" fill="#a8a190" font-size="10.5">兩大陣營皆是被創造者拋棄的孤兒</text>
+
+                  <!-- Center: Pods Breaking Cycle -->
+                  <rect x="304" y="168" width="252" height="114" rx="4" fill="#2a1d1c" stroke="#cc4c45" stroke-width="1.5"/>
+                  <text x="430" y="192" text-anchor="middle" fill="#f5a49f" font-size="13" font-weight="700">打破循環者：Pod 042 &amp; 153</text>
+                  <text x="430" y="213" text-anchor="middle" fill="#f0e8da" font-size="11">原定最終指令：刪除全數寄葉機體資料</text>
+                  <text x="430" y="232" text-anchor="middle" fill="#d4b872" font-size="11.5" font-weight="700">「未來不是被賜予的，而是自己奪取的」</text>
+                  <text x="430" y="252" text-anchor="middle" fill="#c9c2b2" font-size="11">於 E 結局反抗系統、重組 2B/9S/A2 記憶</text>
+                  <text x="430" y="269" text-anchor="middle" fill="#c9c2b2" font-size="11">並在玩家互助下給予三人全新的可能</text>
+
+                  <!-- Arrows -->
+                  <line x1="360" y1="118" x2="180" y2="156" stroke="#d4b872" stroke-dasharray="4 3"/>
+                  <line x1="500" y1="118" x2="680" y2="156" stroke="#5eb8b2" stroke-dasharray="4 3"/>
+                  <line x1="274" y1="224" x2="304" y2="224" stroke="#cc4c45" stroke-width="1.8"/>
+                  <line x1="586" y1="224" x2="556" y2="224" stroke="#cc4c45" stroke-width="1.8"/>
+                </svg>
+              </div>
+              <div class="svg-caption">圖解 03：寄葉計畫核心真相、黑盒子本質與 Pod 042/153 打破循環脈絡（參考 Fextralife Endings Guide）</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 All 26+1 Endings -->
+      <section class="section" id="sec-endings" tabindex="-1">
+        <div class="section-head">
+          <span class="section-code">06 // ENDINGS A–Z + ◬</span>
+          <h2>全 26+1 結局完整圖鑑與條件篩選</h2>
+        </div>
+
+        <p style="margin-bottom:14px;">
+          本作共有 <strong>5 個主線結局 (A–E)</strong>、<strong>21 個分支/趣味/失敗結局 (F–Z)</strong>，以及 <strong>1 個 DLC 隱藏結局 (◬)</strong>。以下整理皆核對自 <a href="https://nierautomata.wiki.fextralife.com/Endings_Guide" target="_blank" rel="noopener">Fextralife Endings Guide</a>、<a href="https://forum.gamer.com.tw/Co.php?bsn=17353&sn=2307" target="_blank" rel="noopener">巴哈姆特尼爾哈啦板全結局整理</a> 與 <a href="https://nier.fandom.com/wiki/3C3C1D119440927" target="_blank" rel="noopener">NIER Wiki DLC 條目</a>。
+        </p>
+
+        <div class="btn-group" id="ending-filters">
+          <button class="filter-btn active" data-filter="all">全部顯示 (27)</button>
+          <button class="filter-btn" data-filter="main">主線結局 A–E (5)</button>
+          <button class="filter-btn" data-filter="missable">永久可錯過 Y (1)</button>
+          <button class="filter-btn" data-filter="dlc">DLC 結局 ◬ (1)</button>
+          <button class="filter-btn" data-filter="joke">趣味與失敗結局 F–Z (20)</button>
+        </div>
+
+        <div class="endings-grid" id="endings-grid"></div>
+
+        <!-- DLC 3C3C1D119440927 Box -->
+        <div class="card" style="margin-top:20px;border-color:var(--accent-cyan);">
+          <h3 style="color:var(--accent-cyan);">🏟️ DLC《3C3C1D119440927》三大競技場與社長隱藏戰</h3>
+          <p style="margin-bottom:10px;">
+            《Game of the YoRHa Edition》已內含此 DLC（意指 3 套前作服裝、3 座競技場、1 個夢想，日期 11944/09/27）。於存取點讀取神秘郵件觸發《神祕的信件 (Mysterious Letter)》後，即可挑戰先前被道歉機器人擋住的三座電梯（<a href="https://www.ign.com/wikis/nier-automata/Battle_Arena_DLC_Walkthrough" target="_blank" rel="noopener">IGN DLC Walkthrough</a>、<a href="https://nier.fandom.com/wiki/3C3C1D119440927" target="_blank" rel="noopener">NIER Wiki</a>）：
+          </p>
+          <ul>
+            <li><strong>地下競技場（森之王國瀑布後）</strong>：僅限 <strong>9S</strong> 透過遠端控制機械生命體參戰（推薦裝「劫持強化」晶片並優先選用小型飛行體），可獲得 9S 前作少年服裝。</li>
+            <li><strong>賭徒競技場（水沒都市飛彈區後方）</strong>：通過 Rank S 可獲得 2B 凱寧服裝與「艾米爾彈幕外觀」；於觀眾席頂端反覆與反抗軍秘書對話要求挑戰「那位大人物」，可開啟與 Square Enix 社長松田洋祐 &amp; 白金工作室前社長佐藤賢一的惡搞 Boss 戰！</li>
+            <li><strong>沙之試煉（沙漠地帶）</strong>：特定規則挑戰，完成可獲得 A2 破壞者服裝與髮色染料。</li>
+            <li><strong>DLC 結局 ◬（柏拉圖 1728）</strong>：三座競技場皆通關至 Rank S 後收到《神祕邀請函》，前往遊樂園開啟隱藏地下室檢視藍色螢幕，體驗機械生命體 Plato 1728 的記憶並欣賞 amazarashi 合作 MV《命にふさわしい》。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 07 Farming & Practical Tips -->
+      <section class="section" id="sec-tips" tabindex="-1">
+        <div class="section-head">
+          <span class="section-code">07 // FARMING &amp; TIPS</span>
+          <h2>極速刷等、刷錢與 100% 實用防呆</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>🐇 遊樂園 Lv.80 黃金兔子雕像（60 → 99 級最速法）</h3>
+            <ul>
+              <li><strong>前置條件</strong>：等級建議達 Lv.60 以上（或裝備高倍增傷晶片），以 <strong>9S</strong> 前往遊樂園廣場正中央的兔子雕像，裝備大量「經驗值獲得量 UP」晶片（上限約 450%）。</li>
+              <li><strong>喚醒雕像</strong>：不斷以近戰與 Pod 攻擊雕像直到血條出現（傷害足夠時約 20–40 秒喚醒）。</li>
+              <li><strong>駭客秒殺</strong>：雕像甦醒後立刻使用 9S <strong>連續駭客入侵 3–4 次</strong>即可直接擊爆，單次可獲得數十萬 EXP，短短 10–15 分鐘即可直衝滿級 Lv.99（<a href="https://www.reddit.com/r/nier/comments/1el6umg/farming_the_amusement_park_rabbit_makes_leveling/" target="_blank" rel="noopener">Reddit 實測攻略</a>）。</li>
+              <li><strong>前期過渡刷點（Lv.30–60）</strong>：沙漠亞當誕生大坑洞或複製城市內敵人會無限重生，配合自動回復/自動攻擊晶片可輕鬆掛機刷等與素材。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>💎 100% 全收集與白金防呆提醒</h3>
+            <ul>
+              <li><strong>別急著在 E 結局刪檔</strong>：E 結局彈幕戰需<strong>開啟網路連線</strong>才會出現其他玩家的救援訊號（離線單通極難）。破關後若選擇幫助他人將會<strong>永久清空所有存檔槽</strong>，務必先完成全成就或備份存檔再奉獻（<a href="https://nierautomata.wiki.fextralife.com/Endings_Guide" target="_blank" rel="noopener">Endings Guide</a>）。</li>
+              <li><strong>善用官方成就商店</strong>：通關三周目後，若不想肝 80% 晶片圖鑑、釣魚 20 種或 Pod 全滿級（強化零件 S 有稀有黃金機器人掉落限制），可直接於反抗軍營地向「奇異的反抗軍女性」用 G 購買解鎖（<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2407981384" target="_blank" rel="noopener">Steam 100% Guide</a>）。</li>
+              <li><strong>線上義體撿晶片</strong>：開啟網路連線可在路邊看到其他玩家的義體，修復/回收常能免費獲得低消耗的高階晶片。</li>
+              <li><strong>帕斯卡三周目記憶選擇</strong>：第 14 章選擇「消除帕斯卡記憶」後重返帕斯卡村，他會成為商店並販售專屬武器「機械生命體的頭」與關鍵零件（<a href="https://nierautomata.wiki.fextralife.com/Pascal" target="_blank" rel="noopener">Pascal Wiki</a>）。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 Interactive 100% Checklist -->
+      <section class="section" id="sec-checklist" tabindex="-1">
+        <div class="section-head">
+          <span class="section-code">08 // CHECKLIST</span>
+          <h2>100% 互動攻略進度清單（自動存檔）</h2>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <p style="font-size:var(--body-copy-size, 0.9rem);color:var(--text-muted);">
+            勾選進度將自動儲存於瀏覽器 <code>localStorage</code>，下次開啟網頁仍會保留紀錄。
+          </p>
+          <button class="filter-btn" id="reset-checklist-btn" type="button" style="border-color:var(--accent-crimson);color:#f3a8a3;">重置所有勾選紀錄</button>
+        </div>
+
+        <div id="checklist-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 1. Build Configurator Data
+    const BUILDS = {
+      starter: {
+        title: "全能開荒流（A / B 周目泛用）",
+        summary: "兼顧高容錯與流暢動作體驗，讓新手輕鬆度過前中期所有頭目戰。",
+        chips: ["武器攻擊力 UP (+3~+6)", "攻擊回復 (Offensive Heal)", "擊殺回復 (Deadly Heal)", "防連續傷害 (Anti Chain Damage)", "超頻 (Overclock)", "自動吸附道具 (雙胞胎購買)"],
+        weapons: "主手：白之契約 (小型劍) ＋ 副手：白之約定 / 百獸劍王 (大型劍)",
+        pods: "Pod A (R010 雷射) ＋ Pod C (A080 波動 / A110 緩速)"
+      },
+      "9s": {
+        title: "9S 駭客與投槍爆傷流（B / C 周目）",
+        summary: "善用 9S 駭客瞬殺高血量頭目，並利用「長槍蓄力投擲」遠距貫穿破盾（傷害吃武器攻擊力而非射擊！）。",
+        chips: ["武器攻擊力 UP +8", "燃燒 (Combust)", "麻痺 (Stun)", "劫持強化 (Hijack Boost)", "駭客回復掉落 UP", "自動回復 (Auto-Heal)"],
+        weapons: "主手：白之尊嚴 / 龍騎兵長槍 (蓄力投擲破盾)",
+        pods: "Pod B 雷射清彈幕 ＋ Pod C 追蹤飛彈補傷害"
+      },
+      a2: {
+        title: "A2 暴走 (B-Mode) 吸血無雙流（C 周目 / 競技場）",
+        summary: "開啟 B-Mode 暴走狀態換取爆發攻速與傷害，透過「攻擊回復＋擊殺回復」完全抵銷持續扣血副作用！",
+        chips: ["攻擊回復 +6~+8", "擊殺回復 +6", "武器攻擊力 UP +8", "挑釁強化 (Taunt Up)", "衝擊波 (Shock Wave)", "連擊持續 (Continuous Combo)"],
+        weapons: "主手：三式戰術刀 / 古老霸王 ＋ 副手：鐵意志 / 三式戰術大劍",
+        pods: "Pod Program 裝 A060 物理護盾 + A170 掃描 / R020 幻影"
+      },
+      farm: {
+        title: "極速刷等 / 刷寶專用流（遊樂園黃金兔子 & 沙漠坑洞）",
+        summary: "專為衝刺 Lv.99 與收集 ♦ 菱形晶片、武器升級素材設計。",
+        chips: ["經驗值獲得量 UP (疊滿至 450% 上限)", "道具掉落率 UP (單顆 +8 達 90% 上限)", "自動吸附道具", "物品掃描 (Item Scan)", "移動速度 UP (+20%)"],
+        weapons: "9S 搭配高攻長槍或大型劍（喚醒黃金兔子後直接駭客秒殺）",
+        pods: "Pod A + Pod C 齊射加速喚醒兔子雕像"
+      }
+    };
+
+    function renderBuild(key) {
+      const b = BUILDS[key];
+      document.getElementById("build-display").innerHTML = `
+        <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);padding:16px;border-radius:4px;">
+          <h4 style="color:var(--accent-amber);margin-bottom:6px;font-size:1.02rem;">${b.title}</h4>
+          <p style="font-size:var(--body-copy-size, 0.89rem);color:var(--text-muted);margin-bottom:12px;">${b.summary}</p>
+          <div style="margin-bottom:10px;">
+            <strong style="color:var(--accent-gold);font-size:0.86rem;">推薦核心晶片：</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              ${b.chips.map(c => `<span class="badge badge-main">${c}</span>`).join("")}
+            </div>
+          </div>
+          <p style="font-size:var(--body-copy-size, 0.87rem);margin-bottom:4px;"><strong style="color:var(--accent-cyan);">武器搭配：</strong>${b.weapons}</p>
+          <p style="font-size:var(--body-copy-size, 0.87rem);"><strong style="color:var(--accent-cyan);">輔助機配置：</strong>${b.pods}</p>
+        </div>
+      `;
+    }
+    document.querySelectorAll("#build-filters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#build-filters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderBuild(btn.dataset.build);
+      });
+    });
+    renderBuild("starter");
+
+    // 2. Character Lore Tabs
+    const CHARS = {
+      "2b": {
+        name: "YoRHa No.2 Type B（2B）",
+        role: "A 周目主角｜近戰戰鬥型人造人",
+        safe: "沉著冷靜、嚴守「禁止擁有情感」紀律的戰鬥型寄葉機體，配備眼罩與雙武士刀，與 9S 搭檔執行地球奪還任務。",
+        spoiler: "真實型號為處刑特化型「2E (Executioner)」。司令官指派她監視好奇心過盛的 9S，每當 9S 觸及「人類已滅絕」真相時便必須親手處決他並重置其記憶。這也是她總說「每次結局都一樣」且極力壓抑情感的悲劇根源。"
+      },
+      "9s": {
+        name: "YoRHa No.9 Type S（9S）",
+        role: "B 周目與 C 周目雙線主角｜掃描駭客型",
+        safe: "擅長情報分析與駭客入侵的少年型機體，情感較豐富且對機械生命體充滿好奇，始終將 2B 視為最重要的搭檔。",
+        spoiler: "在 B 周目駭入基地伺服器揭穿「人類早已滅絕、月球會議為虛構」的真相；C 周目目睹 2B 感染邏輯病毒而死後精神崩潰，在白色巨塔中得知黑盒子竟源於機械生命體核心，最終與 A2 迎來宿命決戰。"
+      },
+      "a2": {
+        name: "YoRHa Type A No.2（A2）",
+        role: "C 周目雙線主角｜舊型原型機叛逃者",
+        safe: "獨來獨往的舊世代近戰原型機，被寄葉司令部通緝，對機械生命體懷有強烈敵意，於森之王國首次與 2B、9S 正面交鋒。",
+        spoiler: "原為珍珠港降下作戰的唯一倖存者（其餘隊友皆遭司令部當成實驗棄子犧牲）。C 周目承接了 2B 臨終前的記憶與遺願，逐漸理解帕斯卡等和平機械生命體，並在 C 結局犧牲自己摧毀巨塔拯救 9S。"
+      },
+      "pascal": {
+        name: "帕斯卡 (Pascal) 與機械生命體",
+        role: "和平機械村長｜哲學隱喻核心",
+        safe: "脫離機械生命體網路、熱愛閱讀人類哲學（取名自法國哲學家布萊茲・帕斯卡）的和平主義者，致力於教導機械孩童遠離戰爭。",
+        spoiler: "C 周目機械村遭邏輯病毒與暴走襲擊，帕斯卡教導孩童「恐懼」以求自保，卻導致孩童因恐懼集體自殺。心碎的帕斯卡懇求 A2 消除他的記憶或殺死他——無論哪種選擇都是本作最殘酷的悲劇之一。"
+      },
+      "emil": {
+        name: "艾米爾 (Emil) 與雙胞胎 (Devola & Popola)",
+        role: "連結前作《尼爾：人工生命》的關鍵人物",
+        safe: "在廢墟都市高速飆車販賣稀有素材的神秘球體商人艾米爾，以及駐守反抗軍營地、不斷贖罪的紅髮雙胞胎醫療官迪波拉與波波拉。",
+        spoiler: "艾米爾曾為對抗外星人不斷複製自我，導致記憶支離破碎（完成《艾米爾的追憶》可造訪滿開月之淚的地下花海，也是前作凱寧的小屋記憶）。雙胞胎則背負千年前同型號導致人類計畫失敗的原罪，在 C 周目白色巨塔前拼死掩護 9S 戰死。"
+      }
+    };
+
+    function renderChar(key) {
+      const c = CHARS[key];
+      document.getElementById("char-display").innerHTML = `
+        <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);padding:16px;border-radius:4px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <h4 style="color:var(--accent-gold);font-size:1.05rem;">${c.name}</h4>
+            <span class="badge badge-main">${c.role}</span>
+          </div>
+          <p style="font-size:var(--body-copy-size, 0.9rem);margin-bottom:10px;"><strong>【無雷簡介】</strong>${c.safe}</p>
+          <div class="spoiler-block" style="padding:10px 12px;background:rgba(204,76,69,0.08);border-left:3px solid var(--accent-crimson);border-radius:3px;">
+            <div class="spoiler-overlay" style="padding:8px;">
+              <button class="spoiler-unlock-btn" style="padding:5px 12px;font-size:var(--body-copy-size, 0.78rem);" type="button" onclick="toggleGlobalSpoiler()">🔓 點擊顯示角色核心劇透</button>
+            </div>
+            <div class="spoiler-content">
+              <p style="font-size:var(--body-copy-size, 0.88rem);color:#f1d7d5;"><strong>【核心真相劇透】</strong>${c.spoiler}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    document.querySelectorAll("#char-tabs .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#char-tabs .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderChar(btn.dataset.char);
+      });
+    });
+    renderChar("2b");
+
+    // 3. All 26+1 Endings Data (Verified via Fextralife + Bahamut + NIER Wiki)
+    const ENDINGS = [
+      { code: "A", title: "flowers for m[A]chines", cat: "main", route: "A 周目 (2B)", desc: "完成 A 周目主線並擊敗最終頭目夏娃（Eve）即可達成。" },
+      { code: "B", title: "or not to [B]e", cat: "main", route: "B 周目 (9S)", desc: "讀取 A 通關存檔，以 9S 視角完成 B 周目主線劇情達成。" },
+      { code: "C", title: "meaningless [C]ode", cat: "main", route: "C 周目 (Ch.17-09)", desc: "三周目白色巨塔最終決戰選擇操作 A2 並擊敗 9S 達成。" },
+      { code: "D", title: "chil[D]hood's end", cat: "main", route: "C 周目 (Ch.17-09)", desc: "三周目最終決戰選擇操作 9S 並擊敗 A2 達成（可透過選章 Ch.17-09 補齊）。" },
+      { code: "E", title: "the [E]nd of YoRHa", cat: "main", route: "真結局 (C+D 後)", desc: "同時達成 C、D 結局後於製作人員名單接受 Pod 資料檢查並選擇「希望他們存活」，連網完成彈幕射擊戰。⚠ 破關後會詢問是否刪檔幫助他人。" },
+      { code: "F", title: "mission [F]ailed", cat: "joke", route: "B 周目 (Ch.01-03_2)", desc: "9S 在序章遭受重創進行自我駭入修復時，不做任何操作等到倒數結束。" },
+      { code: "G", title: "hun[G]ry for knowledge", cat: "joke", route: "B 周目序章 (9S)", desc: "B 周目開場操作 9S 時不搭乘飛行裝備，反而沿著吊臂方向遠離任務區域。" },
+      { code: "H", title: "a mountain too [H]igh", cat: "joke", route: "A/B 周目 (2B/9S)", desc: "交付高黏度機油給帕斯卡後，巨型兵器強襲廢墟都市時不前去支援，反向朝遊樂園離開。" },
+      { code: "I", title: "no [I] in team", cat: "joke", route: "A 周目 (Ch.08-01_2)", desc: "在複製城市擊敗亞當後，不靠近倒地的 9S 而直接轉身離開廣場。" },
+      { code: "J", title: "bad [J]udgment", cat: "joke", route: "A/B 周目 (廢棄工廠)", desc: "與帕斯卡前往廢棄工廠進行和平談判時，直接攻擊大祭司與非敵對機械生命體。" },
+      { code: "K", title: "aji wo [K]utta", cat: "joke", route: "A/B 周目 (任一)", desc: "閱讀胡狼（Jackass）的「魚」郵件並取得竹莢魚後，在道具欄直接食用（體液凝固身亡）。" },
+      { code: "L", title: "[L]one wolf", cat: "joke", route: "A/B 周目 (Ch.10-02)", desc: "反抗軍營地遭受球狀兵器襲擊時逃離戰場（2B 跑去海邊當了 10 年漁夫）。" },
+      { code: "M", title: "break ti[M]e", cat: "joke", route: "C 周目 (A2)", desc: "收到帕斯卡求救稱村莊遭襲時，A2 不去救援反而朝反方向閒逛離開。" },
+      { code: "N", title: "[N]o man's village", cat: "joke", route: "A/B 周目 (帕斯卡村)", desc: "無視和平村村民的求饒，親手將帕斯卡村所有機械生命體徹底屠殺殆盡。" },
+      { code: "O", title: "just y[O]u and me", cat: "joke", route: "C 周目 (Ch.11-04)", desc: "三周目開頭「前往決戰之地」作戰時，9S 直接跑出作戰區域外放任寄葉部隊全滅。" },
+      { code: "P", title: "corru[P]tion", cat: "joke", route: "C 周目 (2B)", desc: "三周目 2B 感染邏輯病毒後不前往商業設施，放任感染率達到 100%。" },
+      { code: "Q", title: "[Q]uestionable actions", cat: "joke", route: "C 周目 (Ch.11-07)", desc: "9S 搜尋瀕死 2B 的黑盒子訊號時，不往商業設施/森林方向前進而反向脫離。" },
+      { code: "R", title: "mave[R]ick", cat: "joke", route: "C 周目 (A2)", desc: "村莊遇襲後抵達廢棄工廠避難所，聽完對話後直接攻擊並破壞避難的小機器人們。" },
+      { code: "S", title: "city e[S]cape", cat: "joke", route: "C 周目 (9S 駭塔)", desc: "突入白色巨塔時迪波拉與波波拉前來掩護，9S 卻拋下雙胞胎獨自離開戰場。" },
+      { code: "T", title: "fa[T]al error", cat: "joke", route: "全周目 (隨時)", desc: "在晶片裝備介面直接卸除「OS 晶片」（記得先存檔！）。" },
+      { code: "U", title: "deb[U]nked", cat: "joke", route: "A/B 周目 (太空站)", desc: "在寄葉基地（The Bunker）太空站內同時長按 L3+R3 啟動自爆（炸毀整座太空站）。" },
+      { code: "V", title: "reckless bra[V]ery", cat: "joke", route: "C 周目 (9S 駭塔)", desc: "突入白色巨塔時停止駭客作業，呆站原地目睹迪波拉與波波拉被機械海淹沒戰死。" },,
+      { code: "W", title: "broken [W]ings", cat: "joke", route: "A/B 周目序章", desc: "在序章廢棄工廠陣亡（或 B 周目序章 9S 受傷由 Pod 操作時未能護住 9S）。" },
+      { code: "X", title: "time to rela[X]", cat: "joke", route: "C 周目 (A2 登場)", desc: "被感染的 2B 遭襲、切換為 A2 操作時，不救 2B 直接跑離商業設施大橋。" },
+      { code: "Y", title: "head[Y] battle", cat: "missable", route: "⚠ 唯一永久可錯過", desc: "39 把武器全升至 Lv.4 後接取《艾米爾的決意》，沙漠 Lv.99 最終戰務必讓艾米爾自爆倒數歸零！若直接擊殺並存檔將永久錯失 Y 結局。" },
+      { code: "Z", title: "over[Z]ealous", cat: "joke", route: "C 周目 (A2)", desc: "在反抗軍營地外救助帕斯卡後，對話選擇「不原諒」並直接將帕斯卡擊殺。" },
+      { code: "◬", title: "3C3C1D119440927 (Plato 1728)", cat: "dlc", route: "DLC 隱藏結局", desc: "通關 DLC 三座競技場至 Rank S 後接取《神祕邀請函》，前往遊樂園地下室體驗柏拉圖 1728 記憶並欣賞 amazarashi 合作 MV。" }
+    ];
+
+    function renderEndings(filter) {
+      const list = filter === "all" ? ENDINGS : ENDINGS.filter(e => e.cat === filter);
+      const grid = document.getElementById("endings-grid");
+      grid.innerHTML = list.map(e => {
+        const badgeClass = e.cat === "main" ? "badge-main" : e.cat === "missable" ? "badge-miss" : e.cat === "dlc" ? "badge-dlc" : "badge-joke";
+        const cardClass = e.cat === "missable" ? "ending-card missable-card" : "ending-card";
+        return `
+          <div class="${cardClass}">
+            <div class="ending-head">
+              <span class="ending-letter">Ending ${e.code}</span>
+              <span class="badge ${badgeClass}">${e.route}</span>
+            </div>
+            <div class="ending-title">${e.title}</div>
+            <div class="ending-desc">${e.desc}</div>
+          </div>
+        `;
+      }).join("");
+    }
+    document.querySelectorAll("#ending-filters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ending-filters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderEndings(btn.dataset.filter);
+      });
+    });
+    renderEndings("all");
+
+    // 4. Global Spoiler Toggle
+    const spoilerBtn = document.getElementById("global-spoiler-btn");
+    function toggleGlobalSpoiler() {
+      const locked = document.body.classList.toggle("spoiler-locked");
+      if (locked) {
+        spoilerBtn.classList.remove("revealed");
+        spoilerBtn.innerHTML = `<span>🛡️ 防雷保護：開啟</span><small>點擊解除</small>`;
+      } else {
+        spoilerBtn.classList.add("revealed");
+        spoilerBtn.innerHTML = `<span>🔓 防雷保護：已解除</span><small>點擊隱藏</small>`;
+      }
+    }
+    spoilerBtn.addEventListener("click", toggleGlobalSpoiler);
+
+    // 5. Interactive 100% Checklist with localStorage
+    const STORAGE_KEY = "nier_automata_guide_checklist_v1";
+    const CHECKLIST_DATA = [
+      {
+        group: "一、主線周目與核心結局 (A–E)",
+        items: [
+          { id: "c_end_a", text: "通關 A 周目 (2B 視角) 取得 Ending A" },
+          { id: "c_end_b", text: "通關 B 周目 (9S 視角) 取得 Ending B（建議順手完成《艾米爾的追憶》）" },
+          { id: "c_end_cd", text: "通關 C 周目並透過章節選擇 Ch.17-09 取得 Ending C 與 Ending D" },
+          { id: "c_end_e", text: "連網完成製作人員名單彈幕戰，達成真結局 Ending E（奉獻存檔前請先確認 100% 目標）" }
+        ]
+      },
+      {
+        group: "二、關鍵裝備、輔助機與隱藏 NPC",
+        items: [
+          { id: "c_pod_b", text: "於水沒都市靠海側釣出 Pod B (雷射輔助機)" },
+          { id: "c_pod_c", text: "於沙漠地帶拾取 Pod C (追蹤飛彈輔助機)" },
+          { id: "c_masamune", text: "於森林城堡斷橋下拉開石塊，解鎖 Lv.4 武器鐵匠「正宗」" },
+          { id: "c_canyon", text: "完成《峽谷之主》支線，解鎖山谷機械生命體 +8 晶片合成" }
+        ]
+      },
+      {
+        group: "三、高風險防呆與隱藏頭目 / DLC",
+        items: [
+          { id: "c_lvl99", text: "以 9S 駭客遊樂園 Lv.80 黃金兔子雕像，快速升至 Lv.99" },
+          { id: "c_weapons39", text: "集齊全部 39 把武器並於正宗處全數強化至 Lv.4（含艾米爾的頭、鐵管、白之約定）" },
+          { id: "c_end_y", text: "⚠ 在《艾米爾的決意》最終自爆倒數時刻意放任自爆，取得唯一可錯過的 Ending Y！" },
+          { id: "c_all_fz", text: "集齊全 26 種結局 (A–Z) 印記" },
+          { id: "c_dlc_tri", text: "通關 DLC《3C3C1D119440927》三座競技場 Rank S 並取得 Ending ◬（及挑戰社長隱藏戰）" },
+          { id: "c_achieve", text: "達成全部 47 項成就 / 白金獎盃（可善用反抗軍營地成就商店補齊肝度獎盃）" }
+        ]
+      }
+    ];
+
+    let savedState = {};
+    try { savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { savedState = {}; }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist-container");
+      let total = 0, done = 0;
+      container.innerHTML = CHECKLIST_DATA.map(g => {
+        const itemsHtml = g.items.map(it => {
+          total++;
+          const isChecked = !!savedState[it.id];
+          if (isChecked) done++;
+          return `
+            <label class="check-item ${isChecked ? "checked" : ""}">
+              <input type="checkbox" data-id="${it.id}" ${isChecked ? "checked" : ""} />
+              <span>${it.text}</span>
+            </label>
+          `;
+        }).join("");
+        return `<div class="checklist-group"><h3>${g.group}</h3>${itemsHtml}</div>`;
+      }).join("");
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("sidebar-pct").textContent = `${pct}% (${done}/${total})`;
+      document.getElementById("sidebar-pct-bar").style.width = `${pct}%`;
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          savedState[cb.dataset.id] = cb.checked;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState)); } catch (e) {}
+          renderChecklist();
+        });
+      });
+    }
+    renderChecklist();
+
+    document.getElementById("reset-checklist-btn").addEventListener("click", () => {
+      savedState = {};
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderChecklist();
+    });
+
+    // 6. Reading Progress Bar & Active TOC Highlight
+    const progressEl = document.getElementById("reading-progress");
+    const sections = Array.from(document.querySelectorAll("section.section"));
+    const tocLinks = Array.from(document.querySelectorAll("#toc-nav a"));
+
+    function onScroll() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      progressEl.style.width = pct + "%";
+
+      let currentId = sections[0]?.id;
+      for (const s of sections) {
+        if (s.getBoundingClientRect().top <= 140) currentId = s.id;
+      }
+      tocLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + currentId);
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // 7. Mobile Sidebar Drawer
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("mobile-backdrop");
+    const fab = document.getElementById("mobile-toc-fab");
+
+    function setDrawer(open) {
+      sidebar.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      fab.setAttribute("aria-expanded", String(open));
+      if (open) (sidebar.querySelector(".toc-nav a.active") || tocLinks[0])?.focus();
+    }
+    function dismissDrawer() {
+      setDrawer(false);
+      fab.focus();
+    }
+    fab.addEventListener("click", () => setDrawer(!sidebar.classList.contains("open")));
+    backdrop.addEventListener("click", dismissDrawer);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && sidebar.classList.contains("open")) dismissDrawer();
+    });
+    tocLinks.forEach(link => link.addEventListener("click", () => {
+      if (!sidebar.classList.contains("open")) return;
+      setDrawer(false);
+      const section = document.getElementById(link.hash.slice(1));
+      section?.focus({ preventScroll: true });
+    }));
+  </script>
+</body>
+</html>

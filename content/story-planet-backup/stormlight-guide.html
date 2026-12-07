@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>颶光典籍總複習｜星際書房</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="novel-reader.css?v=7">
+<link rel="stylesheet" href="novel-art.css?v=2">
+  <link rel="stylesheet" href="stormlight-guide.css?v=5">
+</head>
+<body data-theme="oled" data-art="stormlight" data-view="cover">
+  <div id="reading-progress-track"><div id="reading-progress-bar"></div></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="btn shelf-return" href="./#readingShelf" title="回星際書房" aria-label="回星際書房"><span class="shelf-return-wide">回星際書房</span><span class="shelf-return-small" aria-hidden="true">書房</span></a>
+      <button id="btn-toggle-toc" class="btn btn-icon" title="開啟 / 收合目錄" aria-label="目錄">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span class="hide-sm">目錄</span>
+      </button>
+      <button id="btn-go-cover" class="btn btn-icon" title="回到封面" aria-label="封面">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <div class="topbar-book-title">颶光典籍總複習</div>
+      <div id="topbar-sub" class="topbar-chapter-sub">羅沙大陸・全系列導讀</div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btn-jump-bookmark" class="btn btn-gold" title="跳轉到上次標記的閱讀位置">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="hide-sm">回到上次閱讀</span>
+      </button>
+      <button id="btn-mark-position" class="btn btn-icon reader-mark-position" type="button" title="標記讀到這裡" aria-label="標記讀到這裡">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22l-6-4-6 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M9 9h6m-3-3v6"/></svg>
+        <span class="hide-sm">標記進度</span>
+      </button>
+      <button id="btn-settings" class="btn btn-icon" title="閱讀排版設定" aria-label="設定">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Settings Popover -->
+  <div id="settings-popover" class="settings-popover" role="dialog" aria-label="閱讀設定">
+    <div class="setting-row">
+      <div class="setting-label"><span>字體大小</span><span id="font-size-val">19px</span></div>
+      <div class="setting-btn-group">
+        <button id="btn-font-dec" class="setting-opt">A−</button>
+        <button id="btn-font-reset" class="setting-opt">標準</button>
+        <button id="btn-font-inc" class="setting-opt">A+</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-label"><span>閱讀字型</span></div>
+      <div class="setting-btn-group" style="grid-template-columns: 1fr 1fr;">
+        <button class="setting-opt active" data-font="serif">明體（護眼）</button>
+        <button class="setting-opt" data-font="sans">黑體（俐落）</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-label"><span>行距</span></div>
+      <div class="setting-btn-group">
+        <button class="setting-opt" data-line-height="1.75">緊湊</button>
+        <button class="setting-opt" data-line-height="1.98">標準</button>
+        <button class="setting-opt" data-line-height="2.2">寬鬆</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-label"><span>深色主題</span></div>
+      <div class="setting-btn-group" style="grid-template-columns:repeat(2,1fr)">
+        <button class="setting-opt active" data-theme-opt="oled">極致純黑</button>
+        <button class="setting-opt" data-theme-opt="ink">暖墨暗灰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar Backdrop (Mobile) -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Sidebar Table of Contents -->
+    <aside id="sidebar" class="sidebar" aria-label="章節目錄">
+      <div class="sidebar-header">
+        <div id="sidebar-bookmark-card" class="sidebar-bookmark-card" style="display:none;" role="button" tabindex="0">
+          <div class="sidebar-bookmark-label">
+            <span>🔖 上次讀到這裡</span>
+            <span id="sb-bm-time"></span>
+          </div>
+          <div id="sb-bm-title" class="sidebar-bookmark-title"></div>
+          <div id="sb-bm-snippet" class="sidebar-bookmark-snippet"></div>
+        </div>
+        <input id="toc-search" class="toc-search" type="search" placeholder="搜尋章節標題或卷數..." />
+      </div>
+      <nav id="toc-list" class="toc-list"></nav>
+    </aside>
+
+    <!-- Main Area -->
+    <main id="main-area" class="main-area">
+      <!-- Cover View -->
+      <section id="cover-view" class="cover-view">
+        <div class="cover-hero">
+          <div id="cover-art-wrap" class="cover-art-wrap" title="點擊放大封面">
+            <img id="cover-img" alt="颶光典籍總複習 封面插畫" />
+            <span class="reader-cover-label" aria-hidden="true">颶光典籍</span>
+          </div>
+          <div>
+            <div class="cover-tag">奇幻小說導讀</div>
+            <h1 class="cover-title">颶光典籍總複習</h1>
+            <div class="cover-author">圖文導讀 · 人物、世界觀、劇情與設定查核</div>
+            <p class="guide-spoilers">暴雷警示：本文完整彙整《王者之路》、《燦軍箴言》、《緣舞師》、《引誓之劍》、《晨碎》與《戰爭節奏》之劇情與設定，並含少量《執法鎔金：謎金》、《破戰者》與《無垠祕典》寰宇連動資訊，適合閱讀第五冊《風與真實》前全盤複習。</p>
+            <p class="cover-synopsis">彙整「山姆的寰宇小舖」三篇總複習長文（人物傳、世界觀、劇情線），並交叉比對官方設定與出版實證資料。從十一位核心角色的創傷與誓言，到十團燦軍、三種神光、幽界法則與四冊本傳加兩部中篇的完整脈絡，一次掌握第五冊《風與真實》開篇前的所有關鍵伏筆。</p>
+            <div class="cover-stats">
+              <div class="stat-pill"><strong id="stat-chapters">8</strong>章節</div>
+              <div class="stat-pill"><strong id="stat-chars">1.1 萬</strong>字</div>
+              <div class="stat-pill"><strong id="stat-read-count">0</strong>已讀章節</div>
+            </div>
+            <div class="cover-actions">
+              <button id="btn-choose-chapter" class="btn btn-primary-hero" aria-controls="chapter-picker">選擇章節</button>
+              <a class="btn" href="#guide-resources">地圖與人物圖</a>
+              <button id="btn-start-reading" class="btn">開始閱讀</button>
+                  <button id="btn-position-resume" class="btn btn-gold-hero" hidden>接續上次進度</button>
+              <button id="btn-cover-resume" class="btn btn-gold-hero" style="display:none;">🔖 繼續上次閱讀</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="gallery-section" id="chapter-picker" aria-labelledby="chapter-picker-title">
+          <h2 id="chapter-picker-title" class="section-heading" tabindex="-1">章節目錄</h2>
+          <div id="cover-chapters"></div>
+        </section>
+
+        <section class="gallery-section guide-resources" id="guide-resources" aria-labelledby="guide-resource-title">
+          <h2 id="guide-resource-title" class="section-heading" tabindex="-1">地圖、人物圖與延伸閱讀</h2>
+          <p class="guide-resource-note">外部圖集在新分頁開啟。人物圖集可能含第五冊劇透，請依各連結標示選讀。</p>
+          <p><a class="btn" href="roshar-hant.html">羅沙互動地圖｜繁中切換</a></p>
+          <div id="guide-resource-list" class="guide-resource-grid"></div>
+        </section>
+
+        <details class="gallery-section illustrations">
+          <summary class="section-heading">場景插畫</summary>
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </details>
+      </section>
+
+      <!-- Reader View -->
+      <article id="reader-view" class="reader-container" style="display:none;">
+        <div class="chapter-header">
+          <div id="ch-vol-badge" class="chapter-vol-badge"></div>
+          <h1 id="ch-title" class="chapter-title"></h1>
+          <div class="chapter-meta">
+            <span id="ch-char-count"></span>
+            <span id="ch-read-time"></span>
+            <span id="ch-progress-label"></span>
+            <label class="guide-image-toggle">
+              <input id="guide-illustrations-toggle" type="checkbox" checked>
+              <span>顯示插圖</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="ch-body" class="chapter-body"></div>
+
+        <aside id="guide-related" class="guide-related" aria-label="本章的相關章節與圖文"></aside>
+
+        <div class="chapter-nav-footer">
+          <button id="btn-go-top" class="btn" type="button">↑ 回到章首</button>
+          <button id="btn-prev-ch" class="btn">← 上一章</button>
+          <button id="btn-footer-mark" class="btn btn-gold">🔖 標記讀到本章結尾</button>
+          <button id="btn-next-ch" class="btn btn-cyan">下一章 →</button>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="圖片放大檢視">
+    <img id="lightbox-img" alt="放大插畫" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script src="stormlight-guide-data.js"></script>
+  <script src="stormlight-chronicle-data.js"></script>
+  <script src="stormlight-illustrations.js?v=3"></script>
+  <script src="novel-reader.js?v=7"></script>
+  <script src="stormlight-links.js?v=4"></script>
+</body>
+</html>
