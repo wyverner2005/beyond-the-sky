@@ -72,12 +72,12 @@
       "summary": "從森林智者的人生轉折探索念頭、放下與無常，以思維圖解、翻牌練習與日常微行動走進閱讀反思。",
       "icon": "assets/icons/library.svg",
       "tags": ["互動書摘", "比約恩・納提科・林德布勞"],
-      "primaryUrl": "https://journeys-on-earth.wyverner.chatgpt.site/i-may-be-wrong.html",
+      "primaryUrl": "https://wyverner2005.github.io/beyond-the-sky/library/i-may-be-wrong/",
       "links": [
         {
           "label": "閱讀",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/i-may-be-wrong.html",
-          "isExternal": true,
+          "url": "https://wyverner2005.github.io/beyond-the-sky/library/i-may-be-wrong/",
+          "isExternal": false,
           "primary": true
         }
       ],
@@ -93,12 +93,12 @@
       "summary": "從羅沙的編年史回顧前四冊與中篇劇情，查閱人物、陣營與繁體中文互動地圖（含劇透）。",
       "icon": "assets/icons/library.svg",
       "tags": ["奇幻導讀", "布蘭登・山德森"],
-      "primaryUrl": "https://journeys-on-earth.wyverner.chatgpt.site/stormlight-guide.html",
+      "primaryUrl": "https://wyverner2005.github.io/beyond-the-sky/library/stormlight-guide/",
       "links": [
         {
           "label": "閱讀",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/stormlight-guide.html",
-          "isExternal": true,
+          "url": "https://wyverner2005.github.io/beyond-the-sky/library/stormlight-guide/",
+          "isExternal": false,
           "primary": true
         }
       ],
@@ -485,27 +485,27 @@
       "summary": "2026 重製版獵魔士攻略手冊，整合開局設定、主支線時間線、五大流派配點與昆特牌入門。",
       "icon": "assets/icons/videogames.svg",
       "tags": ["Steam", "角色扮演"],
-      "primaryUrl": "https://journeys-on-earth.wyverner.chatgpt.site/witcher-3",
+      "primaryUrl": "https://wyverner2005.github.io/beyond-the-sky/videogames/witcher-3/",
       "links": [
         {
           "label": "新手攻略",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/witcher-3.html#tab-beginner",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/witcher-3/#tab-beginner",
+          "isExternal": false
         },
         {
           "label": "主線與支線",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/witcher-3.html#tab-quests",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/witcher-3/#tab-quests",
+          "isExternal": false
         },
         {
           "label": "流派配點",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/witcher-3.html#tab-builds",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/witcher-3/#tab-builds",
+          "isExternal": false
         },
         {
           "label": "昆特牌攻略",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/witcher-3.html#tab-gwent",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/witcher-3/#tab-gwent",
+          "isExternal": false
         }
       ],
       "order": 1,
@@ -583,27 +583,27 @@
       "summary": "整合地圖路線、移動能力、頭目、故事書與雙結局攻略，附自動保存的 100% 進度清單（含劇透）。",
       "icon": "assets/icons/videogames.svg",
       "tags": ["Steam", "探索冒險"],
-      "primaryUrl": "https://journeys-on-earth.wyverner.chatgpt.site/well-dweller.html",
+      "primaryUrl": "https://wyverner2005.github.io/beyond-the-sky/videogames/well-dweller/",
       "links": [
         {
           "label": "攻略總覽",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/well-dweller.html",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/well-dweller/",
+          "isExternal": false
         },
         {
           "label": "互動地圖",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/well-dweller.html#maps",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/well-dweller/#maps",
+          "isExternal": false
         },
         {
           "label": "遊玩順序",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/well-dweller.html#route",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/well-dweller/#route",
+          "isExternal": false
         },
         {
           "label": "雙結局",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/well-dweller.html#endings",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/well-dweller/#endings",
+          "isExternal": false
         }
       ],
       "order": 5,
@@ -618,27 +618,27 @@
       "summary": "寄葉戰術終端互動攻略，涵蓋周目順序、晶片配裝、全 26+1 結局條件與防雷進度清單。",
       "icon": "assets/icons/videogames.svg",
       "tags": ["Steam", "動作 RPG"],
-      "primaryUrl": "https://journeys-on-earth.wyverner.chatgpt.site/nier-automata.html",
+      "primaryUrl": "https://wyverner2005.github.io/beyond-the-sky/videogames/nier-automata/",
       "links": [
         {
           "label": "攻略總覽",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/nier-automata.html",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/nier-automata/",
+          "isExternal": false
         },
         {
           "label": "周目順序",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/nier-automata.html#sec-route",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/nier-automata/#sec-route",
+          "isExternal": false
         },
         {
           "label": "全 26+1 結局",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/nier-automata.html#sec-endings",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/nier-automata/#sec-endings",
+          "isExternal": false
         },
         {
           "label": "進度清單",
-          "url": "https://journeys-on-earth.wyverner.chatgpt.site/nier-automata.html#sec-checklist",
-          "isExternal": true
+          "url": "https://wyverner2005.github.io/beyond-the-sky/videogames/nier-automata/#sec-checklist",
+          "isExternal": false
         }
       ],
       "order": 6,
