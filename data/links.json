@@ -635,6 +635,26 @@
       ],
       "order": 6,
       "enabled": true
+    },
+    {
+      "id": "cre-puli-house",
+      "category": "creation",
+      "group": "創作網站",
+      "groupOrder": 1,
+      "title": "埔里周宅 Digital Twin",
+      "summary": "埔里周宅建築精準重建與互動升級 V3.0",
+      "icon": "assets/icons/creation.svg",
+      "tags": ["建築", "Digital Twin"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/puli-house/",
+      "links": [
+        {
+          "label": "前往網站",
+          "url": "https://wyverner2005.github.io/web-game/puli-house/",
+          "isExternal": true
+        }
+      ],
+      "order": 99,
+      "enabled": true
     }
   ]
 }
