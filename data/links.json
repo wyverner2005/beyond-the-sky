@@ -169,7 +169,7 @@
       "enabled": true
     },
     {
-      "id": "cre-world-explorer",
+      "id": "cre-webgame-gwent",       "category": "creation",       "group": "Web Game",       "groupOrder": 1,       "title": "昆特牌 GWENT",       "summary": "巫師 3 實體版昆特牌網頁遊戲，單人對 AI、三種難度、原版卡圖。",       "icon": "assets/icons/boardgames.svg",       "tags": ["Web Game", "單人／AI"],       "primaryUrl": "https://wyverner2005.github.io/web-game/gwent/",       "links": [         {           "label": "開始遊戲",           "url": "https://wyverner2005.github.io/web-game/gwent/",           "isExternal": true,           "primary": true         }       ],       "order": 99,       "enabled": true     },     {       "id": "cre-world-explorer",
       "category": "creation",
       "group": "個人創作網站",
       "groupOrder": 2,
