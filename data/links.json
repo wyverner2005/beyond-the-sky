@@ -35,30 +35,25 @@
       "enabled": true
     },
     {
-      "id": "tools",
+      "id": "webgame", "name": "Web Game", "mode": "expandable", "icon": "assets/icons/creation.svg", "tone": "star", "order": 4, "enabled": true }, { "id": "tools",
       "name": "百寶箱",
       "mode": "expandable",
       "icon": "assets/icons/tools.svg",
-      "tone": "meadow",
-      "order": 4,
+      "tone": "meadow", "order": 5,
       "enabled": true
     },
     {
       "id": "boardgames",
       "name": "桌遊",
       "mode": "expandable",
-      "icon": "assets/icons/boardgames.svg",
-      "tone": "sky",
-      "order": 5,
+      "icon": "assets/icons/boardgames.svg", "tone": "sky", "order": 6,
       "enabled": true
     },
     {
       "id": "videogames",
       "name": "電玩攻略",
       "mode": "expandable",
-      "icon": "assets/icons/videogames.svg",
-      "tone": "dusk",
-      "order": 6,
+      "icon": "assets/icons/videogames.svg", "tone": "dusk", "order": 7,
       "enabled": true
     }
   ],
@@ -106,8 +101,7 @@
       "enabled": true
     },
     {
-      "id": "cre-webgame-7wd",
-      "category": "creation",
+      "id": "cre-webgame-7wd", "category": "webgame",
       "group": "Web Game",
       "groupOrder": 1,
       "title": "七大奇蹟：對決",
@@ -127,8 +121,7 @@
       "enabled": true
     },
     {
-      "id": "cre-webgame-santorini",
-      "category": "creation",
+      "id": "cre-webgame-santorini", "category": "webgame",
       "group": "Web Game",
       "groupOrder": 1,
       "title": "Santorini 聖托里尼",
@@ -148,8 +141,7 @@
       "enabled": true
     },
     {
-      "id": "cre-webgame-aog",
-      "category": "creation",
+      "id": "cre-webgame-aog", "category": "webgame",
       "group": "Web Game",
       "groupOrder": 1,
       "title": "Age of Galaxy 銀河開拓史",
@@ -169,7 +161,7 @@
       "enabled": true
     },
     {
-      "id": "cre-webgame-gwent",       "category": "creation",       "group": "Web Game",       "groupOrder": 1,       "title": "昆特牌 GWENT",       "summary": "巫師 3 實體版昆特牌網頁遊戲，單人對 AI、三種難度、原版卡圖。",       "icon": "assets/icons/boardgames.svg",       "tags": ["Web Game", "單人／AI"],       "primaryUrl": "https://wyverner2005.github.io/web-game/gwent/",       "links": [         {           "label": "開始遊戲",           "url": "https://wyverner2005.github.io/web-game/gwent/",           "isExternal": true,           "primary": true         }       ],       "order": 99,       "enabled": true     },     {       "id": "cre-world-explorer",
+      "id": "cre-webgame-gwent", "category": "webgame",       "group": "Web Game",       "groupOrder": 1,       "title": "昆特牌 GWENT",       "summary": "巫師 3 實體版昆特牌網頁遊戲，單人對 AI、三種難度、原版卡圖。",       "icon": "assets/icons/boardgames.svg",       "tags": ["Web Game", "單人／AI"],       "primaryUrl": "https://wyverner2005.github.io/web-game/gwent/",       "links": [         {           "label": "開始遊戲",           "url": "https://wyverner2005.github.io/web-game/gwent/",           "isExternal": true,           "primary": true         }       ],       "order": 99,       "enabled": true     },     {       "id": "cre-webgame-azul", "category": "webgame", "group": "Web Game", "groupOrder": 1, "title": "花磚物語 Azul", "summary": "瀏覽器版花磚物語 Azul，線上遊玩取磚與鋪牆的策略桌遊。", "icon": "assets/icons/boardgames.svg", "tags": ["Web Game", "桌遊"], "primaryUrl": "https://wyverner2005.github.io/web-game/azul/", "links": [ { "label": "開始遊戲", "url": "https://wyverner2005.github.io/web-game/azul/", "isExternal": true, "primary": true } ], "order": 4, "enabled": true }, { "id": "cre-world-explorer",
       "category": "creation",
       "group": "個人創作網站",
       "groupOrder": 2,
