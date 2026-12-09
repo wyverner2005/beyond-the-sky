@@ -2,7 +2,7 @@
   "site": {
     "title": "天空之外",
     "englishTitle": "Beyond the Sky",
-    "defaultCategory": "creation"
+    "defaultCategory": "webgame"
   },
   "categories": [
     {
@@ -161,7 +161,7 @@
       "enabled": true
     },
     {
-      "id": "cre-webgame-gwent", "category": "webgame",       "group": "Web Game",       "groupOrder": 1,       "title": "昆特牌 GWENT",       "summary": "巫師 3 實體版昆特牌網頁遊戲，單人對 AI、三種難度、原版卡圖。",       "icon": "assets/icons/boardgames.svg",       "tags": ["Web Game", "單人／AI"],       "primaryUrl": "https://wyverner2005.github.io/web-game/gwent/",       "links": [         {           "label": "開始遊戲",           "url": "https://wyverner2005.github.io/web-game/gwent/",           "isExternal": true,           "primary": true         }       ],       "order": 99,       "enabled": true     },     {       "id": "cre-webgame-azul", "category": "webgame", "group": "Web Game", "groupOrder": 1, "title": "花磚物語 Azul", "summary": "瀏覽器版花磚物語 Azul，線上遊玩取磚與鋪牆的策略桌遊。", "icon": "assets/icons/boardgames.svg", "tags": ["Web Game", "桌遊"], "primaryUrl": "https://wyverner2005.github.io/web-game/azul/", "links": [ { "label": "開始遊戲", "url": "https://wyverner2005.github.io/web-game/azul/", "isExternal": true, "primary": true } ], "order": 4, "enabled": true }, { "id": "cre-world-explorer",
+      "id": "cre-webgame-gwent", "category": "webgame",       "group": "Web Game",       "groupOrder": 1,       "title": "昆特牌 GWENT",       "summary": "巫師 3 實體版昆特牌網頁遊戲，單人對 AI、三種難度、原版卡圖。",       "icon": "assets/icons/boardgames.svg",       "tags": ["Web Game", "單人／AI"],       "primaryUrl": "https://wyverner2005.github.io/web-game/gwent/",       "links": [         {           "label": "開始遊戲",           "url": "https://wyverner2005.github.io/web-game/gwent/",           "isExternal": true,           "primary": true         }       ],       "order": 99,       "enabled": true     },     {       "id": "cre-webgame-azul", "category": "webgame", "group": "Web Game", "groupOrder": 1, "title": "花磚物語 Azul", "summary": "瀏覽器版花磚物語 Azul，線上遊玩取磚與鋪牆的策略桌遊。", "icon": "assets/icons/boardgames.svg", "tags": ["Web Game", "桌遊"], "primaryUrl": "https://wyverner2005.github.io/web-game/azul/", "links": [ { "label": "開始遊戲", "url": "https://wyverner2005.github.io/web-game/azul/", "isExternal": true, "primary": true } ], "order": 4, "enabled": true },     { "id": "cre-webgame-mistborn", "category": "webgame", "group": "Web Game", "groupOrder": 1, "title": "迷霧之子 Mistborn", "summary": "瀏覽器版迷霧之子 Mistborn，線上遊玩。", "icon": "assets/icons/boardgames.svg", "tags": ["Web Game", "桌遊"], "primaryUrl": "https://wyverner2005.github.io/web-game/mistborn/", "links": [ { "label": "開始遊戲", "url": "https://wyverner2005.github.io/web-game/mistborn/", "isExternal": true, "primary": true } ], "order": 5, "enabled": true }, { "id": "cre-world-explorer",
       "category": "creation",
       "group": "個人創作網站",
       "groupOrder": 2,
