@@ -326,7 +326,7 @@
         .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
       state.items = data.items || [];
 
-      const defaultId = data.site?.defaultCategory || 'creation';
+      const defaultId = data.site?.defaultCategory || 'webgame';
       const defaultCat = state.categories.find(
         (cat) => cat.id === defaultId && cat.mode === 'expandable'
       );
