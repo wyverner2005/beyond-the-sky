@@ -656,5 +656,27 @@
       "order": 99,
       "enabled": true
     }
+  ,
+    {
+      "id": "cre-webgame-civilization",
+      "category": "webgame",
+      "group": "Web Game",
+      "groupOrder": 1,
+      "title": "文明帝國 Civilization",
+      "summary": "在瀏覽器遊玩《文明帝國 Civilization》策略遊戲。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["Web Game", "文明策略"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/civilization/?v=v3-6-1-rc2",
+      "links": [
+        {
+          "label": "開始遊戲",
+          "url": "https://wyverner2005.github.io/web-game/civilization/?v=v3-6-1-rc2",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "order": 6,
+      "enabled": true
+    }
   ]
 }
