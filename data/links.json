@@ -636,6 +636,26 @@
       "order": 6,
       "enabled": true
     },
+        {
+      "id": "vg-silksong-sea-of-sorrow",
+      "category": "videogames",
+      "group": "遊戲攻略手冊",
+      "groupOrder": 1,
+      "title": "空洞騎士：絲綢之歌《悲慟之海》DLC 完整攻略",
+      "summary": "2026 免費航海擴充包完整指南，含地圖、三島順序、全5位Boss打法與107%檢核清單",
+      "icon": "assets/icons/videogames.svg",
+      "tags": ["Steam", "動作 RPG"],
+      "primaryUrl": "./guides/silksong-sea-of-sorrow.html",
+      "links": [
+        {
+          "label": "完整攻略",
+          "url": "./guides/silksong-sea-of-sorrow.html",
+          "isExternal": false
+        }
+      ],
+      "order": 7,
+      "enabled": true
+    },
     {
       "id": "cre-puli-house",
       "category": "creation",
