@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>空洞騎士：絲綢之歌《悲慟之海 Sea of Sorrow》DLC 官方風格完整互動攻略</title>
+<style>
+  :root {
+    --bg: #07111a;
+    --bg-alt: #0c1b29;
+    --surface: #112436;
+    --surface-2: #173047;
+    --border: rgba(56, 217, 192, 0.22);
+    --border-strong: rgba(56, 217, 192, 0.45);
+    --text: #e6f1f8;
+    --text-muted: #9bb4c9;
+    --accent-teal: #38d9c0;
+    --accent-crimson: #e63956;
+    --accent-gold: #f2b84b;
+    --accent-blue: #4ea8ff;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --radius: 14px;
+    --sidebar-w: 256px;
+  }
+
+  [data-theme="light"] {
+    --bg: #f6f1e4;
+    --bg-alt: #efe7d4;
+    --surface: #fbf8f0;
+    --surface-2: #f1e9d7;
+    --border: rgba(24, 78, 92, 0.2);
+    --border-strong: rgba(24, 78, 92, 0.42);
+    --text: #1b2833;
+    --text-muted: #516575;
+    --accent-teal: #0d8f7e;
+    --accent-crimson: #c22542;
+    --accent-gold: #b87c14;
+    --accent-blue: #1f6bb8;
+    --shadow: 0 10px 26px rgba(27, 40, 51, 0.1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  a { color: var(--accent-teal); text-decoration: none; border-bottom: 1px dashed rgba(56,217,192,0.45); transition: opacity 0.2s; }
+  a:hover { opacity: 0.82; border-bottom-style: solid; }
+
+  /* Reading Progress Bar */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 4px; width: 0%;
+    background: linear-gradient(90deg, var(--accent-crimson), var(--accent-teal), var(--accent-gold));
+    z-index: 1000; transition: width 0.1s linear;
+  }
+
+  /* Layout */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar TOC */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+    background: var(--bg-alt); border-right: 1px solid var(--border);
+    padding: 24px 16px 28px; overflow-y: auto; z-index: 500;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .sidebar-brand {
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .sidebar-brand .eyebrow {
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent-teal); font-weight: 700;
+  }
+  .sidebar-brand h2 {
+    margin: 4px 0 0; font-size: 17px; line-height: 1.3; color: var(--text);
+  }
+  .toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .toc-list a {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+    border-radius: 9px; border: none; color: var(--text-muted); font-size: 13.5px;
+    transition: background 0.18s, color 0.18s;
+  }
+  .toc-list a:hover, .toc-list a.active {
+    background: rgba(56, 217, 192, 0.14); color: var(--accent-teal); font-weight: 600;
+  }
+  .toc-num {
+    font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11.5px;
+    background: rgba(230, 57, 86, 0.18); color: var(--accent-crimson);
+    padding: 1px 6px; border-radius: 6px; font-weight: 700; flex-shrink: 0;
+  }
+  .sidebar-controls {
+    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ctrl-btn {
+    width: 100%; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .ctrl-btn:hover { background: var(--surface-2); transform: translateY(-1px); }
+
+  /* Main Container */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    width: calc(100% - var(--sidebar-w));
+    max-width: 1040px;
+    padding: 28px 32px 84px;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+    background: linear-gradient(135deg, #06131f 0%, #0d2a3d 55%, #1d1020 100%);
+    margin-bottom: 28px;
+  }
+  .hero-media {
+    position: relative; width: 100%; height: 340px; overflow: hidden;
+    background: #050d16;
+  }
+  .hero-media img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: brightness(0.86) contrast(1.06);
+  }
+  .hero-gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(7,17,26,0.18) 0%, rgba(7,17,26,0.65) 62%, rgba(7,17,26,0.98) 100%);
+  }
+  .hero-content {
+    position: relative; padding: 22px 28px 26px; margin-top: -86px; z-index: 2;
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge {
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    letter-spacing: 0.4px;
+  }
+  .badge-teal { background: rgba(56,217,192,0.18); color: #5ef2dc; border: 1px solid rgba(56,217,192,0.45); }
+  .badge-crimson { background: rgba(230,57,86,0.22); color: #ff7b92; border: 1px solid rgba(230,57,86,0.45); }
+  .badge-gold { background: rgba(242,184,75,0.2); color: #ffd479; border: 1px solid rgba(242,184,75,0.45); }
+
+  .hero h1 {
+    margin: 4px 0 8px; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.25;
+    color: #ffffff; text-shadow: 0 4px 18px rgba(0,0,0,0.65);
+  }
+  .hero-sub {
+    margin: 0 0 18px; color: #cde2f0; font-size: 15px; max-width: 780px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  .kpi-card {
+    background: rgba(12, 27, 41, 0.82); border: 1px solid rgba(56,217,192,0.28);
+    border-radius: 12px; padding: 12px 14px; backdrop-filter: blur(6px);
+  }
+  .kpi-val { font-size: 20px; font-weight: 800; color: var(--accent-teal); line-height: 1.2; }
+  .kpi-label { font-size: 12px; color: #b7cde0; margin-top: 3px; }
+
+  /* Section Frame */
+  section.chapter {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 26px 26px 28px;
+    margin-bottom: 24px; box-shadow: var(--shadow);
+  }
+  .chapter-header {
+    display: flex; align-items: baseline; gap: 12px;
+    padding-bottom: 12px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-num {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 14px; font-weight: 800; padding: 3px 10px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent-crimson), #a31d37); color: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-header h2 { margin: 0; font-size: 22px; line-height: 1.3; }
+
+  h3 { font-size: 17.5px; margin: 22px 0 10px; color: var(--accent-teal); }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+
+  /* Callout */
+  .callout {
+    border-radius: 12px; padding: 14px 16px; margin: 14px 0 18px;
+    border-left: 4px solid var(--accent-teal); background: var(--surface-2);
+  }
+  .callout.warn { border-left-color: var(--accent-crimson); }
+  .callout.gold { border-left-color: var(--accent-gold); }
+  .callout-title { font-weight: 800; margin-bottom: 4px; font-size: 14.5px; }
+
+  /* Card Grid */
+  .card-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px; margin: 14px 0 18px;
+  }
+  .card {
+    background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: 12px; padding: 15px 16px;
+  }
+  .card h4 { margin: 0 0 6px; font-size: 15.5px; color: var(--accent-gold); }
+  .card p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+  /* Tabs */
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-btn, .filter-btn {
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-strong);
+    background: var(--bg-alt); color: var(--text); font-size: 13.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.18s;
+  }
+  .tab-btn.active, .filter-btn.active {
+    background: var(--accent-teal); color: #05131c; border-color: var(--accent-teal);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* SVG Box */
+  .svg-box {
+    background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; margin: 16px 0 20px;
+  }
+  .svg-caption {
+    font-size: 13px; color: var(--text-muted); margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+  }
+  .svg-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .svg-box svg { width: 100%; height: auto; display: block; min-width: 300px; }
+  .scroll-hint {
+    display: none; font-size: 12px; color: var(--accent-gold); font-weight: 600;
+  }
+
+  /* Gallery */
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+  }
+  .gallery-card {
+    background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.2s;
+  }
+  .gallery-card:hover { transform: translateY(-2px); border-color: var(--accent-teal); }
+  .gallery-img-wrap { width: 100%; height: 170px; background: #06131f; overflow: hidden; }
+  .gallery-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery-cap { padding: 10px 12px; font-size: 13px; color: var(--text-muted); }
+  .gallery-cap strong { display: block; color: var(--text); margin-bottom: 2px; font-size: 14px; }
+
+  /* Responsive Tables (Card Stack on Mobile) */
+  .table-wrap { width: 100%; margin: 14px 0 18px; }
+  table.rwd-table {
+    width: 100%; border-collapse: collapse; font-size: 14px;
+    background: var(--bg-alt); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  table.rwd-table th, table.rwd-table td {
+    padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.rwd-table th {
+    background: var(--surface-2); color: var(--accent-teal); font-weight: 700; font-size: 13.5px;
+  }
+  table.rwd-table tr:last-child td { border-bottom: none; }
+  .tag-pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  }
+  .tag-main { background: rgba(230,57,86,0.2); color: #ff7b92; }
+  .tag-opt { background: rgba(242,184,75,0.2); color: var(--accent-gold); }
+  .tag-secret { background: rgba(56,217,192,0.2); color: var(--accent-teal); }
+
+  /* Boss Cards */
+  .boss-list { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+  .boss-card {
+    background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .boss-card.hidden { display: none; }
+  .boss-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .boss-name { font-size: 17px; font-weight: 800; color: var(--text); }
+  .boss-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+
+  /* Spoiler Shield */
+  .spoiler-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    background: rgba(230, 57, 86, 0.14); border: 1px solid rgba(230, 57, 86, 0.42);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+  }
+  .spoiler-content { transition: filter 0.25s ease; }
+  .spoiler-content.blurred {
+    filter: blur(8px); user-select: none; pointer-events: none; opacity: 0.65;
+  }
+
+  /* Checklist */
+  .check-progress-wrap {
+    background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .check-bar-bg {
+    height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 8px;
+  }
+  .check-bar-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold));
+    transition: width 0.25s ease;
+  }
+  .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .checklist li {
+    background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; margin: 0;
+  }
+  .checklist label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 14.5px; }
+  .checklist input[type="checkbox"] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent-teal); flex-shrink: 0; }
+  .checklist li.done label { text-decoration: line-through; color: var(--text-muted); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(4, 10, 16, 0.9);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2000;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 84vh; border-radius: 12px; border: 1px solid var(--border-strong); }
+  .lightbox-close {
+    position: fixed; top: 18px; right: 20px; background: var(--accent-crimson); color: #fff;
+    border: none; border-radius: 999px; width: 40px; height: 40px; font-size: 20px; cursor: pointer;
+  }
+
+  /* Mobile Floating TOC Button */
+  .mobile-toc-btn {
+    display: none; position: fixed; right: 16px; bottom: 18px; z-index: 900;
+    background: var(--accent-teal); color: #05131c; border: none; border-radius: 999px;
+    padding: 12px 18px; font-weight: 800; font-size: 14px; box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    cursor: pointer;
+  }
+  .drawer-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 480;
+  }
+  .drawer-backdrop.open { display: block; }
+
+  /* Footer */
+  .sources-list { font-size: 13.5px; color: var(--text-muted); }
+  .sources-list li { margin-bottom: 5px; }
+
+  /* Responsive <= 720px */
+  @media (max-width: 720px) {
+    .sidebar {
+      transform: translateX(-105%); transition: transform 0.25s ease;
+      width: 270px; box-shadow: 8px 0 28px rgba(0,0,0,0.6);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .mobile-toc-btn { display: inline-flex; align-items: center; gap: 6px; }
+    .main { margin-left: 0; width: 100%; padding: 16px 14px 86px; }
+    .hero-media { height: 220px; }
+    .hero-content { padding: 16px 16px 20px; margin-top: -54px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    section.chapter { padding: 18px 14px 20px; }
+    .chapter-header h2 { font-size: 19px; }
+    .scroll-hint { display: inline; }
+    .svg-box svg.wide-svg { min-width: 640px; }
+
+    /* Table to Cards on Mobile */
+    table.rwd-table thead { display: none; }
+    table.rwd-table, table.rwd-table tbody, table.rwd-table tr, table.rwd-table td {
+      display: block; width: 100%;
+    }
+    table.rwd-table { background: transparent; border: none; }
+    table.rwd-table tr {
+      background: var(--bg-alt); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 12px; padding: 6px 10px;
+    }
+    table.rwd-table td {
+      border-bottom: 1px dashed var(--border); padding: 8px 4px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    table.rwd-table td:last-child { border-bottom: none; }
+    table.rwd-table td::before {
+      content: attr(data-label);
+      font-size: 11.5px; font-weight: 700; color: var(--accent-teal);
+    }
+  }
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="eyebrow">Hollow Knight: Silksong</div>
+      <h2>悲慟之海 DLC<br>Sea of Sorrow 攻略</h2>
+    </div>
+    <ul class="toc-list" id="tocList">
+      <li><a href="#sec-01"><span class="toc-num">01</span>基本規則與系統圖解</a></li>
+      <li><a href="#sec-02"><span class="toc-num">02</span>官方視覺與實機截圖</a></li>
+      <li><a href="#sec-03"><span class="toc-num">03</span>新手開局、紋章與工具</a></li>
+      <li><a href="#sec-04"><span class="toc-num">04</span>詳細地圖與四鐘謎題</a></li>
+      <li><a href="#sec-05"><span class="toc-num">05</span>遊玩順序與區域拓樸</a></li>
+      <li><a href="#sec-06"><span class="toc-num">06</span>全 5 Boss（7 場戰鬥）</a></li>
+      <li><a href="#sec-07"><span class="toc-num">07</span>人物劇情與家族真相</a></li>
+      <li><a href="#sec-08"><span class="toc-num">08</span>真結局收尾與 107% 清單</a></li>
+    </ul>
+    <div class="sidebar-controls">
+      <button class="ctrl-btn" id="themeToggle" type="button">☀️ 切換淺色護眼模式</button>
+      <button class="ctrl-btn" id="spoilerGlobalBtn" type="button">🛡️ 目前已開啟防雷保護</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-media">
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/606d4deb4db8c15ea53b3624/ebed6619-538d-4968-bd8d-5a3241533539/bannersea.jpg"
+          alt="Hollow Knight: Silksong - Sea of Sorrow 官方主視覺"
+          onerror="fallbackImg(this, '空洞騎士：絲綢之歌 — 悲慟之海', 'Team Cherry 官方航海大型擴充包')"
+        />
+        <div class="hero-gradient"></div>
+      </div>
+      <div class="hero-content">
+        <div class="badge-row">
+          <span class="badge badge-teal">2026/12/11 免費大型擴充包</span>
+          <span class="badge badge-crimson">Team Cherry 官方首部 DLC</span>
+          <span class="badge badge-gold">完成度上限 100% → 107%</span>
+        </div>
+        <h1>空洞騎士：絲綢之歌《悲慟之海》<br>Sea of Sorrow 完整互動攻略</h1>
+        <p class="hero-sub">
+          橫渡鹽蝕之海、駕駛自駕潛艇「海泳號（Seaswimmer）」探索未知群島與沉沒深淵。完整收錄基本操作與新系統 SVG 圖解、進入條件、三島推薦順序、全 5 位 Boss（7 場戰鬥）打法、Zykes 家族悲劇真相與真結局收尾步驟。
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val">5 位 / 7 戰</div>
+            <div class="kpi-label">全新 Boss（含 1 隱藏釣魚王）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">107%</div>
+            <div class="kpi-label">全遊戲最高完成度（+170 要素）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">60 種魚</div>
+            <div class="kpi-label">全新釣魚圖鑑（36 種解鎖密王）</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">Act 2 / 3</div>
+            <div class="kpi-label">免費更新即可於腐化水道進入</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: 基本遊玩規則與官方系統指南 -->
+    <section class="chapter" id="sec-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2>基本遊玩規則與官方系統指南（含專屬 SVG 圖文解說）</h2>
+      </div>
+
+      <p>
+        《悲慟之海（Sea of Sorrow）》是 Team Cherry 為《空洞騎士：絲綢之歌》推出的首部免費大型航海擴充包（PC 版本需更新至 <code>1.1.33339</code> 以上，主選單左下角會出現藍色海洋標誌與海洋主題背景）。本節先以白話整理<strong>基本操作規則、進入 DLC 門檻、航海／潛艇與釣魚新系統</strong>，搭配 3 張繁體中文向量圖解，讓你快速上手。
+      </p>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="rule-access">1. DLC 進入條件</button>
+        <button class="tab-btn" data-tab="rule-combat">2. 核心戰鬥與絲綢</button>
+        <button class="tab-btn" data-tab="rule-sea">3. 航海與潛艇規則</button>
+        <button class="tab-btn" data-tab="rule-fish">4. 釣魚與三階魚餌</button>
+      </div>
+
+      <div class="tab-panel active" id="rule-access">
+        <div class="card-grid">
+          <div class="card">
+            <h4>必要前置能力（缺一不可）</h4>
+            <p>必須已推進至本傳 <strong>Act 2 中後期或 Act 3</strong>，並取得 <strong>Faydown Cloak（二段跳）</strong> 與 <strong>Clawline（鉤爪線）</strong>，且能經由記憶館（Memorium）抵達<strong>腐化水道（Putrified Ducts）</strong>。</p>
+          </div>
+          <div class="card">
+            <h4>Act 2 自行探索進入法</h4>
+            <p>前往腐化水道最右側的<strong>蒼白湖（Pale Lake／跳蚤鎮 Fleatopia）</strong>（不需先找齊 30 隻跳蚤），游過清澈湖面到最右端，打破藏有鍛造金屬（Craftmetal）的暗牆，沿崩塌通道前進並對遺骸執行 Bind，即會觸發被掠奪者伏擊的劇情，醒來進入<strong>紡絡灣（Pharloom Bay）</strong>。</p>
+          </div>
+          <div class="card">
+            <h4>Act 3 願望牆指引進入法</h4>
+            <p>若已在 Act 3（或通關真結局），直接回<strong>鐘心鎮（Bellhart）</strong>查看願望牆，接取新願望<strong>「被遺忘之海（The Forgotten Sea）」</strong>，往左上找信差 Tipp 與 Pill 對話後，搭鐘獸前往腐化水道最右側即可。</p>
+          </div>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">⚠️ 重要機制提醒：Act 2 vs Act 3 進入差異</div>
+          因主線劇情影響，<strong>在 Act 3 進入《悲慟之海》時，DLC 區域敵人有機率受到虛空腐化（Corrupted）而強化</strong>。若想體驗原汁原味難度，建議於 Act 2 尾聲進入，或利用讀檔畫面的 <strong>Rewind（存檔回溯）</strong>功能回到 Act 2（注意回溯會覆蓋該存檔）；若你已在 Act 3 且骨針、面甲、線軸都已全滿，直接硬剛也完全沒問題！
+        </div>
+      </div>
+
+      <div class="tab-panel" id="rule-combat">
+        <div class="card-grid">
+          <div class="card">
+            <h4>骨針近戰與下劈（Pogo）</h4>
+            <p>黃蜂女以高機動骨針（Needle）戰鬥，下劈彈跳（Pogo）是本 DLC 跳躍海面浮標、爬漁網梯與躲避海怪水柱的核心技巧。</p>
+          </div>
+          <div class="card">
+            <h4>絲綢（Silk）與空中治療（Bind）</h4>
+            <p>攻擊敵人累積絲綢槽；消耗絲綢可施放絲綢技，或在<strong>空中瞬發 Bind</strong> 一次回復多格血量，節奏遠比初代快且適合海戰平台。</p>
+          </div>
+          <div class="card">
+            <h4>紋章（Crest）與三色工具</h4>
+            <p>切換紋章會徹底改變普攻與下劈動作（DLC 新增<strong>航海者紋章 Seafarer Crest</strong>）。工具分<strong>紅（主動武器/投擲物）</strong>、<strong>藍（防禦/護盾/增益）</strong>、<strong>黃（探索輔助）</strong>三類，紅工具需消耗甲殼碎片在長椅補充。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="rule-sea">
+        <div class="card-grid">
+          <div class="card">
+            <h4>前期：船蟲（Boatbug）付費擺渡</h4>
+            <p>剛抵達紡絡灣（Pharloom Bay）中央長椅旁即可找船蟲對話，支付<strong>念珠（Rosaries）</strong>前往各島（鹹殼酒館 15、雙子島 25、蛤咬灣 30、鹽破莊園 45）。</p>
+          </div>
+          <div class="card">
+            <h4>中期解鎖：自駕潛艇「海泳號」</h4>
+            <p>擊敗加莫加實驗室（Gamorga）底層的 Boss <strong>Plasmalax</strong> 並逃出崩塌隧道，即可獲得潛艇 <strong>Seaswimmer（海泳號）</strong>！從此<strong>免念珠自由航行全島與海底</strong>，且潛艇內部自帶隨身安全長椅。</p>
+          </div>
+          <div class="card">
+            <h4>新解鎖島嶼的規則：望遠鏡</h4>
+            <p>許多未知海域不會直接出現在航線清單中，必須先登上現有島嶼、攀爬至高處透過<strong>望遠鏡（Telescope）</strong>眺望發現遠方島嶼，再回報船蟲或直接開潛艇前往。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="rule-fish">
+        <div class="card-grid">
+          <div class="card">
+            <h4>取得釣竿（Linecaster）</h4>
+            <p>前往<strong>鹽破莊園（Saltbreak Manor）</strong>（需先用簡單鑰匙開鎖看望遠鏡解鎖航線），從右側繞進冰冷水底進入莊園下層暗廊，與背景中的 <strong>Saltservant Scratch</strong> 多次對話即可取得釣竿、基礎魚餌與魚籃，並接下「釣客儀式（Reeler's Rite）」。</p>
+          </div>
+          <div class="card">
+            <h4>60 種 Reelbugs 與三階魚餌</h4>
+            <p>不只 DLC 海域，本傳的苔蘚洞窟、深塢岩漿池、腐沼全都有專屬魚種！在長椅裝備對應魚餌才能釣出特殊水域的魚：<strong>基礎餌 → 熔岩餌（22 種解鎖）→ 生命血餌（36 種解鎖）</strong>。</p>
+          </div>
+          <div class="card">
+            <h4>釣魚獎勵里程碑</h4>
+            <p><strong>12 種</strong>：記憶盒（Memory Locket）／<strong>22 種</strong>：熔岩魚餌（Lava Lure）／<strong>36 種</strong>：臥室鑰匙（取得生命血餌，召喚隱藏 Boss Plasmidia）／<strong>60 種</strong>：Master Angler 成就與紀念品。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG 1: 核心戰鬥與絲綢循環 -->
+      <div class="svg-box">
+        <div class="svg-caption">
+          <span><strong>圖解 1-1｜黃蜂女核心戰鬥、絲綢（Silk）與三色工具循環</strong></span>
+          <span class="scroll-hint">↔ 可左右滑動檢視</span>
+        </div>
+        <div class="svg-scroll">
+          <svg class="wide-svg" viewBox="0 0 820 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="核心戰鬥與絲綢循環圖">
+            <defs>
+              <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38d9c0" />
+              </marker>
+              <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2b84b" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="820" height="230" rx="12" fill="#091724" />
+            <!-- Box 1 -->
+            <rect x="24" y="55" width="165" height="110" rx="12" fill="#132c42" stroke="#e63956" stroke-width="2" />
+            <text x="106" y="88" text-anchor="middle" fill="#ff7b92" font-size="15" font-weight="700">1. 骨針攻擊／下劈</text>
+            <text x="106" y="114" text-anchor="middle" fill="#dbe9f4" font-size="12.5">依裝備「紋章 Crest」</text>
+            <text x="106" y="134" text-anchor="middle" fill="#dbe9f4" font-size="12.5">決定普攻與下劈彈跳</text>
+            <text x="106" y="153" text-anchor="middle" fill="#9bb4c9" font-size="11.5">命中敵人累積絲綢</text>
+            <!-- Arrow -->
+            <line x1="189" y1="110" x2="235" y2="110" stroke="#38d9c0" stroke-width="2.5" marker-end="url(#arr1)" />
+            <!-- Box 2 -->
+            <rect x="242" y="55" width="165" height="110" rx="12" fill="#132c42" stroke="#38d9c0" stroke-width="2" />
+            <text x="324" y="88" text-anchor="middle" fill="#38d9c0" font-size="15" font-weight="700">2. 絲綢槽 (Silk)</text>
+            <text x="324" y="114" text-anchor="middle" fill="#dbe9f4" font-size="12.5">核心能量池</text>
+            <text x="324" y="134" text-anchor="middle" fill="#dbe9f4" font-size="12.5">可選「空中瞬發 Bind」</text>
+            <text x="324" y="153" text-anchor="middle" fill="#9bb4c9" font-size="11.5">或施放高傷絲綢技</text>
+            <!-- Split Arrows -->
+            <path d="M 407 88 L 458 64" stroke="#38d9c0" stroke-width="2.2" marker-end="url(#arr1)" fill="none" />
+            <path d="M 407 132 L 458 158" stroke="#f2b84b" stroke-width="2.2" marker-end="url(#arr2)" fill="none" />
+            <!-- Box 3 Top -->
+            <rect x="466" y="22" width="165" height="82" rx="12" fill="#132c42" stroke="#38d9c0" stroke-width="1.8" />
+            <text x="548" y="50" text-anchor="middle" fill="#5ef2dc" font-size="14" font-weight="700">空中治療 (Bind)</text>
+            <text x="548" y="72" text-anchor="middle" fill="#dbe9f4" font-size="12">海戰水面平台極少</text>
+            <text x="548" y="90" text-anchor="middle" fill="#9bb4c9" font-size="11.5">滯空瞬間回血保命</text>
+            <!-- Box 3 Bottom -->
+            <rect x="466" y="122" width="165" height="82" rx="12" fill="#132c42" stroke="#f2b84b" stroke-width="1.8" />
+            <text x="548" y="150" text-anchor="middle" fill="#ffd479" font-size="14" font-weight="700">三色工具 (Tools)</text>
+            <text x="548" y="172" text-anchor="middle" fill="#dbe9f4" font-size="12">紅：主動輸出（齒輪蠅）</text>
+            <text x="548" y="190" text-anchor="middle" fill="#9bb4c9" font-size="11.5">藍：護盾增益｜黃：輔助</text>
+            <!-- Box 4 Right -->
+            <rect x="652" y="45" width="146" height="135" rx="12" fill="#1c2336" stroke="#4ea8ff" stroke-width="1.8" stroke-dasharray="5,4" />
+            <text x="725" y="75" text-anchor="middle" fill="#7ec4ff" font-size="14" font-weight="700">長椅補給點</text>
+            <text x="725" y="100" text-anchor="middle" fill="#dbe9f4" font-size="12">• 更換紋章與工具</text>
+            <text x="725" y="120" text-anchor="middle" fill="#dbe9f4" font-size="12">• 切換三階魚餌</text>
+            <text x="725" y="140" text-anchor="middle" fill="#dbe9f4" font-size="12">• 甲殼碎片補紅工具</text>
+            <text x="725" y="162" text-anchor="middle" fill="#38d9c0" font-size="11.5" font-weight="700">★ 潛艇自帶免費長椅</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SVG 2: DLC 進入與航海/潛艇切換 -->
+      <div class="svg-box">
+        <div class="svg-caption">
+          <span><strong>圖解 1-2｜如何進入《悲慟之海》與「船蟲 → 潛艇」移動升級流程</strong></span>
+          <span class="scroll-hint">↔ 可左右滑動檢視</span>
+        </div>
+        <div class="svg-scroll">
+          <svg class="wide-svg" viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DLC 進入與潛艇升級流程圖">
+            <rect x="0" y="0" width="820" height="200" rx="12" fill="#091724" />
+            <!-- Step 1 -->
+            <rect x="20" y="38" width="170" height="122" rx="12" fill="#132c42" stroke="#4ea8ff" stroke-width="2" />
+            <text x="105" y="66" text-anchor="middle" fill="#7ec4ff" font-size="13.5" font-weight="700">STEP 1｜腐化水道</text>
+            <text x="105" y="88" text-anchor="middle" fill="#e6f1f8" font-size="12">蒼白湖 Pale Lake 最右端</text>
+            <text x="105" y="108" text-anchor="middle" fill="#9bb4c9" font-size="11.5">需二段跳＋鉤爪線</text>
+            <text x="105" y="128" text-anchor="middle" fill="#9bb4c9" font-size="11.5">破牆後對遺骸 Bind</text>
+            <text x="105" y="148" text-anchor="middle" fill="#ffd479" font-size="11">Act 3 可先接鐘心鎮願望</text>
+
+            <line x1="190" y1="99" x2="224" y2="99" stroke="#38d9c0" stroke-width="2.5" marker-end="url(#arr1)" />
+
+            <!-- Step 2 -->
+            <rect x="232" y="38" width="172" height="122" rx="12" fill="#132c42" stroke="#e63956" stroke-width="2" />
+            <text x="318" y="66" text-anchor="middle" fill="#ff7b92" font-size="13.5" font-weight="700">STEP 2｜紡絡灣樞紐</text>
+            <text x="318" y="88" text-anchor="middle" fill="#e6f1f8" font-size="12">遭藍血船長奪走遺骸</text>
+            <text x="318" y="108" text-anchor="middle" fill="#e6f1f8" font-size="12">獲救於 Pharloom Bay</text>
+            <text x="318" y="128" text-anchor="middle" fill="#9bb4c9" font-size="11.5">先向 Squee 買地圖集</text>
+            <text x="318" y="148" text-anchor="middle" fill="#38d9c0" font-size="11">接主線：大海的力量</text>
+
+            <line x1="404" y1="99" x2="438" y2="99" stroke="#38d9c0" stroke-width="2.5" marker-end="url(#arr1)" />
+
+            <!-- Step 3 -->
+            <rect x="446" y="38" width="166" height="122" rx="12" fill="#132c42" stroke="#f2b84b" stroke-width="2" />
+            <text x="529" y="66" text-anchor="middle" fill="#ffd479" font-size="13.5" font-weight="700">STEP 3｜船蟲擺渡</text>
+            <text x="529" y="88" text-anchor="middle" fill="#e6f1f8" font-size="12">付念珠前往初階三島</text>
+            <text x="529" y="108" text-anchor="middle" fill="#9bb4c9" font-size="11.5">用望遠鏡發現新島</text>
+            <text x="529" y="128" text-anchor="middle" fill="#9bb4c9" font-size="11.5">取閃電燈泡開航加莫加</text>
+            <text x="529" y="148" text-anchor="middle" fill="#ff7b92" font-size="11">擊敗 Boss：Plasmalax</text>
+
+            <line x1="612" y1="99" x2="646" y2="99" stroke="#38d9c0" stroke-width="2.5" marker-end="url(#arr1)" />
+
+            <!-- Step 4 -->
+            <rect x="654" y="38" width="148" height="122" rx="12" fill="#0f3638" stroke="#38d9c0" stroke-width="2.4" />
+            <text x="728" y="66" text-anchor="middle" fill="#5ef2dc" font-size="13.5" font-weight="700">STEP 4｜海泳號潛艇</text>
+            <text x="728" y="88" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Seaswimmer 解鎖！</text>
+            <text x="728" y="108" text-anchor="middle" fill="#cdeee8" font-size="11.5">• 免念珠全島自由行</text>
+            <text x="728" y="128" text-anchor="middle" fill="#cdeee8" font-size="11.5">• 潛入沉沒深淵海域</text>
+            <text x="728" y="148" text-anchor="middle" fill="#ffd479" font-size="11">• 內建行動安全長椅</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SVG 3: 釣魚系統階梯圖 -->
+      <div class="svg-box">
+        <div class="svg-caption">
+          <span><strong>圖解 1-3｜釣魚系統（Reelbugs）三階魚餌與隱藏 Boss 召喚階梯</strong></span>
+          <span class="scroll-hint">↔ 可左右滑動檢視</span>
+        </div>
+        <div class="svg-scroll">
+          <svg class="wide-svg" viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="釣魚系統解鎖階梯圖">
+            <rect x="0" y="0" width="820" height="170" rx="12" fill="#091724" />
+            <!-- Stage 0 -->
+            <rect x="18" y="34" width="142" height="102" rx="10" fill="#132c42" stroke="#9bb4c9" stroke-width="1.5" />
+            <text x="89" y="60" text-anchor="middle" fill="#e6f1f8" font-size="13" font-weight="700">鹽破莊園起步</text>
+            <text x="89" y="82" text-anchor="middle" fill="#38d9c0" font-size="12">取得 Linecaster 釣竿</text>
+            <text x="89" y="102" text-anchor="middle" fill="#9bb4c9" font-size="11.5">附贈基礎餌 Simple Lure</text>
+            <text x="89" y="122" text-anchor="middle" fill="#9bb4c9" font-size="11">找 Saltservant Scratch</text>
+
+            <line x1="160" y1="85" x2="184" y2="85" stroke="#38d9c0" stroke-width="2" marker-end="url(#arr1)" />
+
+            <!-- Stage 1 -->
+            <rect x="190" y="34" width="138" height="102" rx="10" fill="#132c42" stroke="#4ea8ff" stroke-width="1.8" />
+            <text x="259" y="60" text-anchor="middle" fill="#7ec4ff" font-size="14" font-weight="800">12 種魚</text>
+            <text x="259" y="84" text-anchor="middle" fill="#e6f1f8" font-size="12">完成 Reeler's Rite</text>
+            <text x="259" y="104" text-anchor="middle" fill="#ffd479" font-size="12" font-weight="700">獎勵：記憶盒</text>
+            <text x="259" y="122" text-anchor="middle" fill="#9bb4c9" font-size="11">Memory Locket</text>
+
+            <line x1="328" y1="85" x2="352" y2="85" stroke="#38d9c0" stroke-width="2" marker-end="url(#arr1)" />
+
+            <!-- Stage 2 -->
+            <rect x="358" y="34" width="138" height="102" rx="10" fill="#2a1c19" stroke="#f2b84b" stroke-width="1.8" />
+            <text x="427" y="60" text-anchor="middle" fill="#ffd479" font-size="14" font-weight="800">22 種魚</text>
+            <text x="427" y="84" text-anchor="middle" fill="#e6f1f8" font-size="12">解鎖熔岩魚餌</text>
+            <text x="427" y="104" text-anchor="middle" fill="#ff9666" font-size="12" font-weight="700">Lava Lure</text>
+            <text x="427" y="122" text-anchor="middle" fill="#9bb4c9" font-size="11">可釣深塢／骨髓岩漿魚</text>
+
+            <line x1="496" y1="85" x2="520" y2="85" stroke="#38d9c0" stroke-width="2" marker-end="url(#arr1)" />
+
+            <!-- Stage 3 -->
+            <rect x="526" y="34" width="142" height="102" rx="10" fill="#0d2e3a" stroke="#38d9c0" stroke-width="2.2" />
+            <text x="597" y="60" text-anchor="middle" fill="#5ef2dc" font-size="14" font-weight="800">36 種魚 ★關鍵</text>
+            <text x="597" y="84" text-anchor="middle" fill="#e6f1f8" font-size="12">臥室鑰匙 → 生命血餌</text>
+            <text x="597" y="104" text-anchor="middle" fill="#5ef2dc" font-size="12" font-weight="700">Lifeblood Lure</text>
+            <text x="597" y="122" text-anchor="middle" fill="#ff7b92" font-size="11">深淵底池釣出 Plasmidia</text>
+
+            <line x1="668" y1="85" x2="692" y2="85" stroke="#f2b84b" stroke-width="2" marker-end="url(#arr2)" />
+
+            <!-- Stage 4 -->
+            <rect x="698" y="34" width="106" height="102" rx="10" fill="#26172a" stroke="#e63956" stroke-width="1.8" />
+            <text x="751" y="60" text-anchor="middle" fill="#ff7b92" font-size="14" font-weight="800">60 種全收</text>
+            <text x="751" y="84" text-anchor="middle" fill="#e6f1f8" font-size="11.5">Master Angler</text>
+            <text x="751" y="104" text-anchor="middle" fill="#ffd479" font-size="11.5" font-weight="700">成就＋紀念品</text>
+            <text x="751" y="122" text-anchor="middle" fill="#9bb4c9" font-size="10.5">107% 必備</text>
+          </svg>
+        </div>
+      </div>
+
+      <p style="font-size:13.5px; color:var(--text-muted);">
+        官方與權威入門參考：<a href="https://www.teamcherry.com.au/blog/holiday2025" target="_blank" rel="noopener">Team Cherry 官方公告</a> ｜
+        <a href="https://www.ign.com/wikis/hollow-knight-silksong/How_to_Access_the_Sea_of_Sorrow" target="_blank" rel="noopener">IGN 進入方式指南</a> ｜
+        <a href="https://www.nintendolife.com/guides/how-to-fish-in-silksong-sea-of-sorrow-linecaster-location-all-lures-and-rewards" target="_blank" rel="noopener">Nintendo Life 釣魚全攻略</a>
+      </p>
+    </section>
+
+    <!-- SECTION 02: 官方視覺與實機截圖 -->
+    <section class="chapter" id="sec-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2>官方視覺與實機截圖畫廊</h2>
+      </div>
+      <p>點擊任一圖片可放大檢視（所有外部圖片均內建離線防破圖備援）。</p>
+      <div class="gallery-grid">
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="gallery-img-wrap">
+            <img src="https://images.squarespace-cdn.com/content/v1/606d4deb4db8c15ea53b3624/ebed6619-538d-4968-bd8d-5a3241533539/bannersea.jpg"
+                 alt="Sea of Sorrow 官方主視覺"
+                 onerror="fallbackImg(this, 'Sea of Sorrow 主視覺', '鹽蝕深海與黃蜂女')" />
+          </div>
+          <div class="gallery-cap">
+            <strong>Sea of Sorrow 官方主視覺</strong>
+            Team Cherry 2026 航海大型擴充包封面，展現深海碧藍原質浪潮與黃蜂女。
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="gallery-img-wrap">
+            <img src="https://assetsio.gnwcdn.com/hollow-knight-silksong-sea-of-sorrow-bell-puzzle.png?width=690&quality=85&format=jpg&dpr=3&auto=webp"
+                 alt="尖灘礁四鐘謎題地圖"
+                 onerror="fallbackImg(this, '尖灘礁四鐘謎題', 'Sharpshoal Reef 鐘鈴位置')" />
+          </div>
+          <div class="gallery-cap">
+            <strong>尖灘礁（Sharpshoal Reef）四鐘謎題</strong>
+            前期主線「大海的力量」關鍵解謎區域，需按詩謎順序敲擊四座海鐘。
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="gallery-img-wrap">
+            <img src="https://helios-i.mashable.com/imagery/articles/07oRdf7rpUEjxOgbvcSIFtn/hero-image.fill.size_1248x702.v1757002791.jpg"
+                 alt="絲綢之歌城鎮與 NPC 實機畫面"
+                 onerror="fallbackImg(this, '紡絡王國實機畫面', '長椅、NPC 與工具系統')" />
+          </div>
+          <div class="gallery-cap">
+            <strong>紡絡王國實機介面展示</strong>
+            左上角可見面甲血量、絲綢槽、紋章槽與三色工具快捷欄位配置。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: 新手開局攻略、紋章與新工具 -->
+    <section class="chapter" id="sec-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2>DLC 開局攻略、新紋章與全套新工具配置</h2>
+      </div>
+
+      <h3>開局前 10 分鐘必做 4 件事</h3>
+      <ol>
+        <li><strong>購買島嶼地圖集</strong>：剛進入紡絡灣（Pharloom Bay）出發航海前，務必先在紡絡深塢找 <strong>Squee（斯葵）</strong> 取得島嶼地圖集，否則出海極易迷路。</li>
+        <li><strong>備妥至少 150 枚念珠</strong>：取得潛艇前每次搭船蟲（Boatbug）都要付費（鹹殼酒館 15、雙子島 25、蛤咬灣 30、鹽破莊園 45）。鹹殼酒館內有擲骰賭博（贏 +12／輸 -6，勝率偏高）可小賺，雙子島也有超過 100 枚念珠可撿。</li>
+        <li><strong>帶上 DLC 最強逃課組合「劇毒齒輪蠅」</strong>：本傳紅工具 <strong>Cogfly（齒輪蠅）</strong> 搭配藍工具 <strong>Pollip Pouch（息肉囊／附毒）</strong>，在本 DLC 幾乎是萬用神裝！不管是只吃頭部傷害的 Plasmalax、滿場衝刺的藍血船長，還是召喚浮空小怪的 Dreadclaw，都能幫你自動鎖頭持續疊毒。</li>
+        <li><strong>準備 1 把簡單鑰匙（Simple Key）</strong>：解鎖「鹽破莊園（Saltbreak Manor）」望遠鏡前有一道上鎖鐵門需要用到簡單鑰匙，建議先備妥以早日開啟釣魚系統。</li>
+      </ol>
+
+      <h3>DLC 全新紋章與 4 件新工具一覽</h3>
+      <div class="table-wrap">
+        <table class="rwd-table">
+          <thead>
+            <tr>
+              <th>名稱</th>
+              <th>類型</th>
+              <th>取得方式</th>
+              <th>核心效果與實戰價值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="名稱"><strong>Seafarer Crest（航海者紋章）</strong></td>
+              <td data-label="類型"><span class="tag-pill tag-main">全新紋章</span></td>
+              <td data-label="取得方式">於掠奪者堡壘（Scourer's Fort）奪回；擊敗孵化岩最終戰的藍血船長並對其執行 Bind 後進化為 <strong>Evolved Seafarer Crest</strong>。</td>
+              <td data-label="核心效果與實戰價值">DLC 核心主題紋章，提供全新航海風格骨針動作組，進化後大幅強化輸出與實戰表現。</td>
+            </tr>
+            <tr>
+              <td data-label="名稱"><strong>Deep Pearl（深海珍珠）</strong></td>
+              <td data-label="類型"><span class="tag-pill tag-secret">藍工具</span></td>
+              <td data-label="取得方式">於沉沒深淵底層隱藏水池用生命血餌釣出並擊敗隱藏 Boss <strong>Plasmidia</strong> 掉落。</td>
+              <td data-label="核心效果與實戰價值"><strong>神級防禦工具</strong>：提供可吸收部分傷害的深海護盾，且只要持續攻擊敵人就能重新充能，大幅提升高難度連戰容錯率。</td>
+            </tr>
+            <tr>
+              <td data-label="名稱"><strong>Linecaster（釣魚竿）</strong></td>
+              <td data-label="類型"><span class="tag-pill tag-opt">探索工具</span></td>
+              <td data-label="取得方式">鹽破莊園（Saltbreak Manor）底層暗廊找 Saltservant Scratch 多次對話獲得。</td>
+              <td data-label="核心效果與實戰價值">可在各海域、湖泊與岩漿池垂釣 60 種 Reelbugs，用來解鎖記憶盒、熔岩餌、生命血餌與隱藏 Boss。</td>
+            </tr>
+            <tr>
+              <td data-label="名稱"><strong>Saltpillo &amp; Salt Satchel</strong></td>
+              <td data-label="類型"><span class="tag-pill tag-opt">DLC 工具</span></td>
+              <td data-label="取得方式">於《悲慟之海》各群島探索與支線獎勵中取得。</td>
+              <td data-label="核心效果與實戰價值">鹽蝕主題專屬工具，為 107% 全收集必備項目，適合搭配海戰與資源補給配置。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: 互動地圖、實機區域地圖與四鐘謎題 -->
+    <section class="chapter" id="sec-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2>詳細實機地圖、互動地圖與「尖灘礁四鐘謎題」速解</h2>
+      </div>
+
+      <h3>🗺️ 關鍵區域遊戲內實機地圖（點擊圖片可放大檢視）</h3>
+      <div class="gallery-grid" style="margin-bottom:20px;">
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="gallery-img-wrap">
+            <img src="https://i.redd.it/lp0cahdmsbyf1.jpeg"
+                 alt="紡絡灣與腐化水道、腐沼在大地圖上的相對位置"
+                 onerror="fallbackImg(this, '紡絡灣入口位置圖', '腐化水道東側蒼白湖破牆切入')" />
+          </div>
+          <div class="gallery-cap">
+            <strong>① 紡絡灣（Pharloom Bay）相對位置</strong>
+            位於腐化水道（Putrified Ducts）與腐沼（Bilewater）東側，從蒼白湖最右端破牆進入。
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="gallery-img-wrap">
+            <img src="https://assetsio.gnwcdn.com/hollow-knight-silksong-sea-of-sorrow-bell-puzzle-map.png?width=2048&height=2048&fit=bounds&quality=85&format=jpg&auto=webp"
+                 alt="尖灘礁實機地圖與1至4號海鐘位置標記"
+                 onerror="fallbackImg(this, '尖灘礁四鐘實機地圖', '1(2下) → 2(3下) → 3(1下) → 4(1下)')" />
+          </div>
+          <div class="gallery-cap">
+            <strong>② 尖灘礁（Sharpshoal Reef）四鐘位置圖</strong>
+            長條型海域，依標號 1（2 下）→ 2（3 下）→ 3（1 下）→ 4（1 下）敲響即開啟望遠鏡。
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="gallery-img-wrap">
+            <img src="https://preview.redd.it/whats-the-use-of-this-room-i-could-not-find-anything-here-v0-wyvunflw707i1.png?width=1575&format=png&auto=webp&s=2bf09e531749ab0c287cac63b5a7e5269e611672"
+                 alt="沉沒深淵完整實機地圖，標示長椅與最底層隱藏水池"
+                 onerror="fallbackImg(this, '沉沒深淵完整實機地圖', '含右側隱藏長椅與底部隱藏水池')" />
+          </div>
+          <div class="gallery-cap">
+            <strong>③ 沉沒深淵（Drowned Depths）完整地圖</strong>
+            右下角為 Dreadclaw 王房前隱藏長椅，底部黃圈處即為釣出隱藏 Boss Plasmidia 的水池。
+          </div>
+        </div>
+      </div>
+
+      <h3>📜 遊戲內「紙本地圖」取得位置速查</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>紡絡灣地圖（Pharloom Bay Map）</h4>
+          <p>於紡絡灣向商人 <strong>Squill（斯葵）</strong> 花費 <strong>80 念珠</strong>購買（出海前記得一併取得島嶼地圖集）。</p>
+        </div>
+        <div class="card">
+          <h4>沉沒深淵地圖（Drowned Depths Map）</h4>
+          <p>入口往右滑翔下瀑布至底層後，一路往左閃避巨型水母、沿燈光藉氣泡上高台，游過左側瀑布在桌上拾取。</p>
+        </div>
+        <div class="card">
+          <h4>無畏號地圖（The Dauntilus Map）</h4>
+          <p>進入船艙後先往右下坐長椅存檔，再往左滑牆跳過蒸氣平台，躍上上方平台即可拾取全船配置圖。</p>
+        </div>
+      </div>
+
+      <h3>🌐 可縮放線上互動地圖與追蹤工具</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>🗺️ MapGenie 絲綢之歌互動地圖</h4>
+          <p>收錄全王國與 Sea of Sorrow 的長椅、Boss、船蟲航點與 60 種魚點。<br>
+          <a href="https://mapgenie.io/hollow-knight-silksong/maps/pharloom" target="_blank" rel="noopener">開啟 MapGenie 互動地圖 →</a> ｜
+          <a href="https://mapgenie.io/hollow-knight-silksong/checklist" target="_blank" rel="noopener">107% 檢核表 →</a></p>
+        </div>
+        <div class="card">
+          <h4>🧭 MapSilksong &amp; thesilksongmap</h4>
+          <p>支援 Sea of Sorrow 分區切換與社群即時更新海底（Pharloom Undersea）點位。<br>
+          <a href="https://mapsilksong.com/" target="_blank" rel="noopener">MapSilksong →</a> ｜
+          <a href="https://www.thesilksongmap.com/" target="_blank" rel="noopener">thesilksongmap →</a></p>
+        </div>
+        <div class="card">
+          <h4>📖 遊民星空中文圖文路線攻略</h4>
+          <p>完整中文逐步截圖走法，從腐化水道入口到各島跳台機關一目了然。<br>
+          <a href="https://www.gamersky.com/tools/guide-map/roadbooks/56" target="_blank" rel="noopener">開啟中文圖文路線 →</a></p>
+        </div>
+        <div class="card">
+          <h4>🎣 60 種魚類點位追蹤器</h4>
+          <p>可勾選已釣魚種並查詢出沒水域、機率與所需魚餌。<br>
+          <a href="https://maxtorcoder.github.io/silksong-fish-checklist/" target="_blank" rel="noopener">線上釣魚追蹤器 →</a> ｜
+          <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3854502960" target="_blank" rel="noopener">Steam 全圖鑑 →</a></p>
+        </div>
+      </div>
+
+      <h3>🔔 必卡關解謎速查：尖灘礁（Sharpshoal Reef）四鐘謎題</h3>
+      <p>
+        推進主線「大海的力量（Strength of the Sea）」抵達尖灘礁後，先打敗桌旁敵人並閱讀謎題碑文，接著<strong>必須嚴格依照以下順序與次數</strong>敲擊四座海鐘（敲錯順序或次數就會重置）：
+      </p>
+      <div class="callout gold">
+        <div class="callout-title">四鐘精準敲擊口訣：最左 2 下 → 右二 3 下 → 左二 1 下 → 最右 1 下</div>
+        <ol style="margin-bottom:0;">
+          <li><strong>第 1 座（最左側／Landward Isle）</strong>：入口上方桅杆處，敲擊 <strong>2 次</strong>（"Two strikes above the landward isle"）。</li>
+          <li><strong>第 2 座（右數第 2 個／Highest Shell）</strong>：區域最頂端高處，利用二段跳＋衝刺＋鉤爪線抵達，敲擊 <strong>3 次</strong>（"Three peals beside the highest shell"）。</li>
+          <li><strong>第 3 座（左數第 2 個／Spikecrust Nest）</strong>：回到左側單開口荊棘巢內，利用右側漁網下劈（Pogo）進入，敲擊 <strong>1 次</strong>（"One sharp within the spikecrust nest"）。</li>
+          <li><strong>第 4 座（最右側／Salt Beats Shore）</strong>：涉水往最右邊岸邊直衝，敲擊 <strong>1 次</strong>（"Last call at edge where salt beats shore"）。</li>
+        </ol>
+        <p style="margin-top:8px; margin-bottom:0;">成功後燈光亮起並出現<strong>望遠鏡</strong>，爬上去眺望即可解鎖下一座關鍵島嶼！</p>
+      </div>
+    </section>
+
+    <!-- SECTION 05: 遊玩順序與區域拓樸 -->
+    <section class="chapter" id="sec-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2>推薦遊玩順序與區域連通拓樸圖</h2>
+      </div>
+
+      <p>
+        《悲慟之海》開局會讓你在紡絡灣面對三座初始島嶼（雙子島、蛤咬灣、鹹殼酒館），三者<strong>沒有強制先後順序</strong>，但彼此環環相扣。下方拓樸圖整理出最順暢、最少走回頭路的推薦推進路線：
+      </p>
+
+      <!-- SVG 4: 區域連通與遊玩順序拓樸圖 -->
+      <div class="svg-box">
+        <div class="svg-caption">
+          <span><strong>圖解 5-1｜《悲慟之海》完整區域推進順序與主支線分歧拓樸圖</strong></span>
+          <span class="scroll-hint">↔ 可左右滑動檢視</span>
+        </div>
+        <div class="svg-scroll">
+          <svg class="wide-svg" viewBox="0 0 840 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="悲慟之海遊玩順序拓樸圖">
+            <rect x="0" y="0" width="840" height="370" rx="12" fill="#091724" />
+            <!-- Row 1: Start -> 3 Isles -->
+            <rect x="20" y="24" width="145" height="68" rx="10" fill="#132c42" stroke="#38d9c0" stroke-width="2" />
+            <text x="92" y="50" text-anchor="middle" fill="#5ef2dc" font-size="13.5" font-weight="700">① 紡絡灣樞紐</text>
+            <text x="92" y="70" text-anchor="middle" fill="#dbe9f4" font-size="11.5">Pharloom Bay</text>
+
+            <line x1="165" y1="58" x2="205" y2="58" stroke="#38d9c0" stroke-width="2" marker-end="url(#arr1)" />
+
+            <rect x="212" y="16" width="170" height="84" rx="10" fill="#132c42" stroke="#f2b84b" stroke-width="1.8" />
+            <text x="297" y="40" text-anchor="middle" fill="#ffd479" font-size="13" font-weight="700">② 初階三島（自由順序）</text>
+            <text x="297" y="58" text-anchor="middle" fill="#e6f1f8" font-size="11.5">• 雙子島 (25) → 開尖灘礁</text>
+            <text x="297" y="74" text-anchor="middle" fill="#e6f1f8" font-size="11.5">• 蛤咬灣 (30) → 開加莫加</text>
+            <text x="297" y="90" text-anchor="middle" fill="#e6f1f8" font-size="11.5">• 鹹殼酒館 (15) → 漂流之虫</text>
+
+            <line x1="382" y1="58" x2="422" y2="58" stroke="#38d9c0" stroke-width="2" marker-end="url(#arr1)" />
+
+            <rect x="428" y="16" width="178" height="84" rx="10" fill="#132c42" stroke="#4ea8ff" stroke-width="1.8" />
+            <text x="517" y="40" text-anchor="middle" fill="#7ec4ff" font-size="13" font-weight="700">③ 尖灘礁＆捕撈者木筏</text>
+            <text x="517" y="59" text-anchor="middle" fill="#e6f1f8" font-size="11.5">• 解四鐘謎題開掠奪者堡壘</text>
+            <text x="517" y="76" text-anchor="middle" fill="#e6f1f8" font-size="11.5">• 取閃電燈泡啟動加莫加航線</text>
+            <text x="517" y="92" text-anchor="middle" fill="#9bb4c9" font-size="11">順路在堡壘取得航海者紋章</text>
+
+            <line x1="606" y1="58" x2="646" y2="58" stroke="#38d9c0" stroke-width="2" marker-end="url(#arr1)" />
+
+            <rect x="652" y="16" width="168" height="84" rx="10" fill="#2b1620" stroke="#e63956" stroke-width="2" />
+            <text x="736" y="40" text-anchor="middle" fill="#ff7b92" font-size="13" font-weight="700">④ 加莫加實驗室</text>
+            <text x="736" y="59" text-anchor="middle" fill="#ffffff" font-size="11.5">Boss：Plasmalax</text>
+            <text x="736" y="76" text-anchor="middle" fill="#5ef2dc" font-size="11.5" font-weight="700">★ 解鎖潛艇 Seaswimmer</text>
+            <text x="736" y="92" text-anchor="middle" fill="#9bb4c9" font-size="11">免念珠自由航海開始！</text>
+
+            <!-- Connector down from ④ to ⑤ -->
+            <path d="M 736 100 L 736 132 L 105 132 L 105 154" stroke="#38d9c0" stroke-width="2" fill="none" marker-end="url(#arr1)" />
+
+            <!-- Row 2: Bay Raid -> Branching -->
+            <rect x="20" y="160" width="175" height="82" rx="10" fill="#2b1620" stroke="#e63956" stroke-width="2" />
+            <text x="107" y="185" text-anchor="middle" fill="#ff7b92" font-size="13" font-weight="700">⑤ 紡絡灣防衛戰</text>
+            <text x="107" y="204" text-anchor="middle" fill="#ffffff" font-size="11.5">Boss：藍血船長（初戰）</text>
+            <text x="107" y="222" text-anchor="middle" fill="#ffd479" font-size="11">進出城鎮後願望牆開 2 任務</text>
+
+            <!-- Split to Main (⑥) & Optional (A, B) -->
+            <line x1="195" y1="200" x2="245" y2="200" stroke="#38d9c0" stroke-width="2.2" marker-end="url(#arr1)" />
+            <path d="M 107 242 L 107 298 L 245 298" stroke="#f2b84b" stroke-width="2" stroke-dasharray="5,4" fill="none" marker-end="url(#arr2)" />
+
+            <!-- Main Row 2: ⑥ -> ⑦ -> ⑧ -->
+            <rect x="252" y="160" width="175" height="82" rx="10" fill="#132c42" stroke="#38d9c0" stroke-width="2" />
+            <text x="339" y="185" text-anchor="middle" fill="#5ef2dc" font-size="13" font-weight="700">⑥ 沉沒深淵（主線）</text>
+            <text x="339" y="204" text-anchor="middle" fill="#e6f1f8" font-size="11.5">Drowned Depths</text>
+            <text x="339" y="222" text-anchor="middle" fill="#ff7b92" font-size="11.5">Boss：Dreadclaw → 磁石</text>
+
+            <line x1="427" y1="200" x2="462" y2="200" stroke="#38d9c0" stroke-width="2.2" marker-end="url(#arr1)" />
+
+            <rect x="468" y="160" width="172" height="82" rx="10" fill="#2b1620" stroke="#e63956" stroke-width="2.2" />
+            <text x="554" y="185" text-anchor="middle" fill="#ff7b92" font-size="13" font-weight="700">⑦ 無畏號＆孵化岩</text>
+            <text x="554" y="204" text-anchor="middle" fill="#ffffff" font-size="11.5">炸引擎逃生 → 最終戰</text>
+            <text x="554" y="222" text-anchor="middle" fill="#ffd479" font-size="11.5">藍血船長 → 進化紋章</text>
+
+            <line x1="640" y1="200" x2="674" y2="200" stroke="#38d9c0" stroke-width="2.2" marker-end="url(#arr1)" />
+
+            <rect x="680" y="160" width="140" height="82" rx="10" fill="#0f3638" stroke="#38d9c0" stroke-width="2" />
+            <text x="750" y="185" text-anchor="middle" fill="#5ef2dc" font-size="13" font-weight="700">⑧ 真結局收尾</text>
+            <text x="750" y="204" text-anchor="middle" fill="#e6f1f8" font-size="11.5">尖灘礁拿禁閉室鑰匙</text>
+            <text x="750" y="222" text-anchor="middle" fill="#ffd479" font-size="11">救船蟲＋拿 2 紀念品</text>
+
+            <!-- Optional Row 3 -->
+            <rect x="252" y="266" width="256" height="80" rx="10" fill="#1d2233" stroke="#f2b84b" stroke-width="1.8" stroke-dasharray="5,3" />
+            <text x="380" y="290" text-anchor="middle" fill="#ffd479" font-size="13" font-weight="700">支線 A｜Grand Hunt 巨獸狩獵</text>
+            <text x="380" y="310" text-anchor="middle" fill="#e6f1f8" font-size="11.5">鹹殼酒館上方 → 石柱群 The Pillars 頂端</text>
+            <text x="380" y="328" text-anchor="middle" fill="#9bb4c9" font-size="11">Boss：Abersham 二連戰 → 蒼白念珠項鍊</text>
+
+            <rect x="530" y="266" width="290" height="80" rx="10" fill="#0d2936" stroke="#38d9c0" stroke-width="1.8" stroke-dasharray="5,3" />
+            <text x="675" y="290" text-anchor="middle" fill="#5ef2dc" font-size="13" font-weight="700">支線 B｜鹽破莊園釣魚 → 隱藏 Boss</text>
+            <text x="675" y="310" text-anchor="middle" fill="#e6f1f8" font-size="11.5">收集 36 種魚 → 生命血餌 → 沉沒深淵最底層水池</text>
+            <text x="675" y="328" text-anchor="middle" fill="#ff7b92" font-size="11">隱藏 Boss：Plasmidia → 深海珍珠 Deep Pearl</text>
+          </svg>
+        </div>
+      </div>
+
+      <h3>初階三島（雙子島、蛤咬灣、鹹殼酒館）推薦攻略順序</h3>
+      <ul>
+        <li><strong>推薦第 1 站 — 雙子島（Twin Isles，25 念珠）</strong>：可撿超過 100 枚念珠回本、取得 Squib Jigs（擬餌），並直接解鎖主線關鍵地點<strong>尖灘礁（Sharpshoal Reef）</strong>。</li>
+        <li><strong>推薦第 2 站 — 鹹殼酒館（The Salty Shell，15 念珠）</strong>：無敵人的安全區，在酒館頂部找 <strong>Peep（皮普）</strong> 接取「漂流之虫（Bugs Adrift）」任務並解鎖<strong>捕撈者木筏（Reelers' Raft）</strong>，取得閃電燈泡（Lightning Bulb）。</li>
+        <li><strong>推薦第 3 站 — 蛤咬灣（Clambite Cove，30 念珠）</strong>：充滿空中平台跳躍與念珠，使用島上瞭望台解鎖<strong>加莫加（Gamorga）</strong>航線；搭配剛剛拿到的閃電燈泡即可請船蟲開往加莫加挑戰第一位 Boss！</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 06: 全 5 位 Boss（7 場戰鬥） -->
+    <section class="chapter" id="sec-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2>全 5 位 Boss（7 場戰鬥）位置、打法與獎勵總覽</h2>
+      </div>
+
+      <p>
+        《悲慟之海》共有 <strong>5 位全新 Boss、總計 7 場頭目戰</strong>（藍血船長與阿伯沙姆各會交手兩次）。其中 3 位為推進結局的必打主線 Boss，2 位為支線／隱藏 Boss。使用下方按鈕可快速篩選：
+      </p>
+
+      <div class="tab-bar" id="bossFilters">
+        <button class="filter-btn active" data-filter="all">全部顯示 (6 階段 / 7 戰)</button>
+        <button class="filter-btn" data-filter="main">主線必打 (4 場)</button>
+        <button class="filter-btn" data-filter="opt">支線狩獵 (2 場)</button>
+        <button class="filter-btn" data-filter="secret">隱藏釣魚王 (1 場)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rwd-table" id="bossTable">
+          <thead>
+            <tr>
+              <th>Boss 名稱</th>
+              <th>分類</th>
+              <th>地點與前置條件</th>
+              <th>擊敗獎勵</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="main">
+              <td data-label="Boss 名稱"><strong>1. Plasmalax（原質魔）</strong></td>
+              <td data-label="分類"><span class="tag-pill tag-main">主線必打</span></td>
+              <td data-label="地點與前置條件">加莫加實驗室下方淹水洞穴（用研究員鑰匙開底層並閱讀筆記後墜落）</td>
+              <td data-label="擊敗獎勵">解鎖自駕潛艇 <strong>Seaswimmer</strong> ＋ Voyager 成就</td>
+            </tr>
+            <tr data-cat="main">
+              <td data-label="Boss 名稱"><strong>2. Captain Blueblood（初戰）</strong></td>
+              <td data-label="分類"><span class="tag-pill tag-main">主線必打</span></td>
+              <td data-label="地點與前置條件">駕駛潛艇返回紡絡灣（Pharloom Bay）觸發掠奪者襲擊</td>
+              <td data-label="擊敗獎勵">願望牆解鎖「Abersham」與「Sea of Sorrow」2 項新任務</td>
+            </tr>
+            <tr data-cat="opt">
+              <td data-label="Boss 名稱"><strong>3. Abersham the Insatiable（二連戰）</strong></td>
+              <td data-label="分類"><span class="tag-pill tag-opt">支線狩獵</span></td>
+              <td data-label="地點與前置條件">接 Grand Hunt 願望 → 鹹殼酒館上方初戰（逃跑）→ 石柱群 The Pillars 頂端決戰</td>
+              <td data-label="擊敗獎勵">Groll Plume → 交給 Gurly 換取 <strong>Pale Rosary Necklace</strong></td>
+            </tr>
+            <tr data-cat="main">
+              <td data-label="Boss 名稱"><strong>4. Dreadclaw（懼爪）</strong></td>
+              <td data-label="分類"><span class="tag-pill tag-main">主線必打</span></td>
+              <td data-label="地點與前置條件">接 Sea of Sorrow 願望找 Meego → 沉沒深淵（Drowned Depths）盡頭</td>
+              <td data-label="擊敗獎勵"><strong>The Lodestone（磁石）</strong>（推進最終章）</td>
+            </tr>
+            <tr data-cat="main">
+              <td data-label="Boss 名稱"><strong>5. Captain Blueblood（最終戰）</strong></td>
+              <td data-label="分類"><span class="tag-pill tag-main">主線最終戰</span></td>
+              <td data-label="地點與前置條件">交回磁石 → 突襲無畏號 The Dauntilus 破壞引擎逃生 → 孵化岩 Hatchery Rock</td>
+              <td data-label="擊敗獎勵">Bind 獲得 <strong>Evolved Seafarer Crest</strong> ＋ Marauder 成就</td>
+            </tr>
+            <tr data-cat="secret">
+              <td data-label="Boss 名稱"><strong>6. Plasmidia（原質之女）</strong></td>
+              <td data-label="分類"><span class="tag-pill tag-secret">隱藏 Boss</span></td>
+              <td data-label="地點與前置條件">釣滿 36 種魚取得生命血餌（Lifeblood Lure）→ 沉沒深淵最底層隱藏水池垂釣召喚</td>
+              <td data-label="擊敗獎勵">藍工具 <strong>Deep Pearl（深海珍珠）</strong> ＋隱藏成就 Daughter of the Depths</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>⚔️ 逐一實戰打法與隱藏長椅提醒</h3>
+      <div class="boss-list" id="bossCards">
+        <div class="boss-card" data-cat="main">
+          <div class="boss-top">
+            <span class="boss-name">1. Plasmalax（原質魔）— 僅頭部受擊</span>
+            <span class="tag-pill tag-main">主線第 1 戰</span>
+          </div>
+          <div class="boss-meta">📍 加莫加實驗室底層淹水洞穴 ｜ 🪑 途中下層有長椅</div>
+          <p><strong>招式應對</strong>：只有<strong>頭部</strong>有受擊判定。牠會衝撞牆壁引發落石（看落塵柱閃避）、發射追蹤針、從水面長出會爆裂的 Plasmium 芽體，殘血後會在周身與衝刺路徑留下爆炸泡泡。<br>
+          <strong>推薦打法</strong>：善用下劈（Pogo）踩著牠的身體或芽體接近頭部輸出，並強烈建議攜帶<strong>齒輪蠅（Cogflies）</strong>自動鎖定頭部！擊敗後別鬆懈，還有一段崩塌隧道逃生即可登上潛艇。</p>
+        </div>
+
+        <div class="boss-card" data-cat="main">
+          <div class="boss-top">
+            <span class="boss-name">2. Captain Blueblood 藍血船長（初戰）</span>
+            <span class="tag-pill tag-main">主線第 2 戰</span>
+          </div>
+          <div class="boss-meta">📍 紡絡灣（Pharloom Bay） ｜ 🪑 潛艇內建長椅</div>
+          <p><strong>招式應對</strong>：清完入侵港口的掠奪者小兵後登場。速度極快、擅長高速突進追擊。<br>
+          <strong>推薦打法</strong>：以閃避優先，開啟<strong>劇毒齒輪蠅（Cogflies + Pollip Pouch）</strong>在拉扯間穩定磨血。打贏後離開紡絡灣再回來（或存檔重登），願望牆就會刷新兩項新任務。</p>
+        </div>
+
+        <div class="boss-card" data-cat="opt">
+          <div class="boss-top">
+            <span class="boss-name">3. Abersham the Insatiable（貪婪的阿伯沙姆）</span>
+            <span class="tag-pill tag-opt">支線 Grand Hunt 二連戰</span>
+          </div>
+          <div class="boss-meta">📍 鹹殼酒館上方 → 石柱群 The Pillars 頂端 ｜ 🪑 酒館內長椅／潛艇長椅</div>
+          <p><strong>招式應對</strong>：第一戰在酒館上方，打到一定血量會逃跑；回找吧檯的 Gurly 開啟石柱群航線後進行決戰。牠會沿競技場邊緣盤旋俯衝、噴射黏液彈，後期召喚小型 Groll。<br>
+          <strong>推薦打法</strong>：保持在牠<strong>上方制空權</strong>，趁牠從邊緣俯衝經過時下劈輸出；收尾撿取掉落的羽毛（Groll Plume）交回給 Gurly 領取蒼白念珠項鍊。</p>
+        </div>
+
+        <div class="boss-card" data-cat="main">
+          <div class="boss-top">
+            <span class="boss-name">4. Dreadclaw（懼爪）</span>
+            <span class="tag-pill tag-main">主線第 3 戰</span>
+          </div>
+          <div class="boss-meta">📍 沉沒深淵（Drowned Depths）盡頭 ｜ 🪑 <strong>門前右側暗牆內有隱藏長椅！</strong></div>
+          <p><strong>招式應對</strong>：進王房前務必先打破深淵右側暗牆找到隱藏長椅，否則跑圖極長！懼爪持長槍進行高速突刺與橫掃連擊，並從發光腹部釋放綠球化為浮空敵人。<br>
+          <strong>推薦打法</strong>：綠球一出現立刻優先清理避免場地混亂，同時用劇毒齒輪蠅持續消耗本體，穩紮穩打即可奪得磁石（Lodestone）。</p>
+        </div>
+
+        <div class="boss-card" data-cat="main">
+          <div class="boss-top">
+            <span class="boss-name">5. Captain Blueblood 藍血船長（最終戰）</span>
+            <span class="tag-pill tag-main">主線最終戰</span>
+          </div>
+          <div class="boss-meta">📍 孵化岩（Hatchery Rock） ｜ 🪑 無畏號艦內右下方有長椅</div>
+          <p><strong>招式應對</strong>：先完成刺激的「無畏號（The Dauntilus）」跳艦平台關、破壞引擎並逃離沉船，隨後在孵化岩展開決戰。他會發射重砲，並召喚 2 名掠奪者手下在砲彈雨中投擲炸彈。<br>
+          <strong>推薦打法</strong>：<strong>不需要浪費時間去清那兩名炸彈手下</strong>！全神貫注躲避砲火並集中火力輸出藍血船長本人即可。擊敗後務必與他對話並執行 <strong>Bind</strong>，吸收其力量進化航海者紋章。</p>
+        </div>
+
+        <div class="boss-card" data-cat="secret">
+          <div class="boss-top">
+            <span class="boss-name">6. Plasmidia（原質之女）— 僅 0.2% 玩家擊敗的真隱藏王</span>
+            <span class="tag-pill tag-secret">隱藏 Boss</span>
+          </div>
+          <div class="boss-meta">📍 沉沒深淵最底層隱藏水池（裝備生命血餌釣出）</div>
+          <p><strong>招式應對</strong>：全 DLC 最難戰鬥！戰場位於水面上方、僅有少數立足平台。她會發射密集追蹤針、從平台升起光柱，且<strong>會躲進藍色泡泡內快速回血</strong>。<br>
+          <strong>推薦打法</strong>：看到<strong>藍色回血泡泡必須第一時間全力打破</strong>！安全輸出與喘息空檔極短，建議攜帶加速治療的工具（如 Injector Band / Multibinder）搭配高機動閃避，勝利後即可獲得神級護盾工具 <strong>Deep Pearl</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: 人物劇情與世界觀真相（含防雷保護） -->
+    <section class="chapter" id="sec-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2>人物劇情、Zykes 家族悲劇與世界觀真相</h2>
+      </div>
+
+      <div class="spoiler-bar">
+        <div>
+          <strong>⚠️ 重大劇情與隱藏 Boss 真相防雷保護</strong>
+          <div style="font-size:13px; color:var(--text-muted);">預設已模糊隱藏，點擊右側按鈕可隨時展開或重新遮蔽。</div>
+        </div>
+        <button class="ctrl-btn" style="width:auto; padding:8px 16px;" id="spoilerToggleBtn" type="button">👁️ 顯示劇透內容</button>
+      </div>
+
+      <div class="spoiler-content blurred" id="spoilerBlock">
+        <p>
+          《悲慟之海》表面上是一場充滿海盜蟲、大砲與尋寶的熱血航海冒險，但隨著你深入加莫加實驗室日誌、鹽破莊園的畫像與絲綢記憶，以及隱藏 Boss Plasmidia 的獵人日誌，整片海域之所以名為「悲慟之海」的殘酷真相才浮出水面——這是一場圍繞貴族 <strong>Zykes 家族</strong> 與<strong>原質／生命血（Plasmium / Lifeblood）</strong>失控的悲劇。
+        </p>
+
+        <!-- SVG 5: 人物與家族悲劇脈絡圖 -->
+        <div class="svg-box">
+          <div class="svg-caption">
+            <span><strong>圖解 7-1｜Zykes 家族悲劇與原質（Lifeblood）真相脈絡圖</strong></span>
+            <span class="scroll-hint">↔ 可左右滑動檢視</span>
+          </div>
+          <div class="svg-scroll">
+            <svg class="wide-svg" viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zykes 家族悲劇關係圖">
+              <rect x="0" y="0" width="820" height="290" rx="12" fill="#091724" />
+              <!-- Top Center: Zykes Family Tragedy -->
+              <rect x="260" y="18" width="300" height="64" rx="12" fill="#1b263b" stroke="#f2b84b" stroke-width="2" />
+              <text x="410" y="44" text-anchor="middle" fill="#ffd479" font-size="14.5" font-weight="800">悲劇起點：Zykes 貴族家族小女兒病逝</text>
+              <text x="410" y="66" text-anchor="middle" fill="#dbe9f4" font-size="12">鹽破莊園畫像與絲綢記憶揭示全族哀痛</text>
+
+              <!-- 3 Branches -->
+              <path d="M 310 82 L 135 126" stroke="#38d9c0" stroke-width="2" fill="none" marker-end="url(#arr1)" />
+              <path d="M 410 82 L 410 126" stroke="#e63956" stroke-width="2" fill="none" marker-end="url(#arr1)" />
+              <path d="M 510 82 L 685 126" stroke="#4ea8ff" stroke-width="2" fill="none" marker-end="url(#arr1)" />
+
+              <!-- Left: Plasmalax -->
+              <rect x="20" y="132" width="235" height="136" rx="12" fill="#132c42" stroke="#38d9c0" stroke-width="2" />
+              <text x="137" y="158" text-anchor="middle" fill="#5ef2dc" font-size="14" font-weight="700">煉金大師 → Plasmalax</text>
+              <text x="137" y="180" text-anchor="middle" fill="#e6f1f8" font-size="11.5">藍血船長之兄（Zylotol 之師）</text>
+              <text x="137" y="200" text-anchor="middle" fill="#9bb4c9" font-size="11.5">迷戀原質再生力量，將 12 瓶</text>
+              <text x="137" y="218" text-anchor="middle" fill="#9bb4c9" font-size="11.5">未過濾 Plasmium 注入女孩體內</text>
+              <text x="137" y="238" text-anchor="middle" fill="#ff7b92" font-size="11.5">復活失敗，自己也異變成巨怪</text>
+              <text x="137" y="256" text-anchor="middle" fill="#9bb4c9" font-size="10.5">（加莫加實驗室日誌證實）</text>
+
+              <!-- Center: Captain Blueblood -->
+              <rect x="292" y="132" width="236" height="136" rx="12" fill="#2b1620" stroke="#e63956" stroke-width="2" />
+              <text x="410" y="158" text-anchor="middle" fill="#ff7b92" font-size="14" font-weight="700">藍血船長 Captain Blueblood</text>
+              <text x="410" y="180" text-anchor="middle" fill="#e6f1f8" font-size="11.5">痛斥兄長「愚蠢的悲傷科學」</text>
+              <text x="410" y="200" text-anchor="middle" fill="#9bb4c9" font-size="11.5">率領掠奪者艦隊尋找傳說秘寶，</text>
+              <text x="410" y="218" text-anchor="middle" fill="#9bb4c9" font-size="11.5">妄想藉此打破大母絲的支配</text>
+              <text x="410" y="238" text-anchor="middle" fill="#ffd479" font-size="11.5">執念成魔：背叛殺害學者 Meego</text>
+              <text x="410" y="256" text-anchor="middle" fill="#9bb4c9" font-size="10.5">最終敗於孵化岩，力量由黃蜂女繼承</text>
+
+              <!-- Right: Plasmidia -->
+              <rect x="565" y="132" width="235" height="136" rx="12" fill="#0d2936" stroke="#4ea8ff" stroke-width="2" />
+              <text x="682" y="158" text-anchor="middle" fill="#7ec4ff" font-size="14" font-weight="700">深淵之女 → Plasmidia</text>
+              <text x="682" y="180" text-anchor="middle" fill="#e6f1f8" font-size="11.5">家族最終將女孩水葬於最深海底</text>
+              <text x="682" y="200" text-anchor="middle" fill="#9bb4c9" font-size="11.5">體內過量生命血使其超越凡蟲，</text>
+              <text x="682" y="218" text-anchor="middle" fill="#9bb4c9" font-size="11.5">化作不死的「偽高階存在」</text>
+              <text x="682" y="238" text-anchor="middle" fill="#5ef2dc" font-size="11.5">黃蜂女僅能斬斷其凡俗殘殼，</text>
+              <text x="682" y="256" text-anchor="middle" fill="#ffd479" font-size="10.5">真身遁入更深海域（呼應初代深淵巨獸）</text>
+            </svg>
+          </div>
+        </div>
+
+        <h3>核心世界觀亮點與重要 NPC</h3>
+        <ul>
+          <li><strong>生命血（Lifeblood / Plasmium）的恐怖本質</strong>：黃蜂女在 Plasmidia 的獵人日誌中寫道：「<em>這一個我無法殺死，我僅能斬去牠最後殘存的凡俗外殼，真正的本體已逃往海洋最深處</em>。」這暗示初代《空洞騎士》深淵裡那隻神秘藍眼巨獸，很可能也是被生命血吞噬並昇華為偽高階存在的凡蟲，為未來 DLC 或系列作埋下巨大伏筆。</li>
+          <li><strong>Meego（蝸牛學者）</strong>：駐守在掠奪者堡壘的關鍵角色，協助黃蜂女尋找並解讀磁石（Lodestone），卻在解讀完成瞬間遭到藍血船長背叛重傷，留下遺言指引黃蜂女追擊至孵化岩。</li>
+          <li><strong>Boatbug（船蟲）與港口眾人</strong>：前期載你四處航行的夥伴，在劇情後段會失蹤並被關押在掠奪者堡壘的禁閉室中，務必在通關後救出牠才能達成真正的大團圓收尾！</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 08: 真結局收尾、全支線願望與 107% 清單 -->
+    <section class="chapter" id="sec-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2>DLC 真結局收尾（Proper Ending）、全願望與 107% 檢核清單</h2>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🌟 別停在打完藍血船長！DLC「完整真結局收尾」6 步驟</div>
+        許多玩家在孵化岩擊敗藍血船長、進化航海者紋章後就以為結束了，其實後面還有隱藏的團圓收尾與 <strong>2 個紀念品（Mementos）</strong>：
+        <ol style="margin-top:6px; margin-bottom:0;">
+          <li>擊敗孵化岩的藍血船長並對他執行 Bind（進化 Seafarer Crest）。</li>
+          <li>回頭與蝸牛 NPC 對話確認後續。</li>
+          <li>前往鹹殼酒館（The Salty Shell）與 <strong>Peep（皮普）</strong> 對話取得線索。</li>
+          <li>回到<strong>尖灘礁（Sharpshoal Reef）</strong>取得 <strong>Brig Key（禁閉室鑰匙）</strong>。</li>
+          <li>前往<strong>掠奪者堡壘（Scourer's Fort）</strong>打開鏽鐵鎖門，救出失蹤的 <strong>Boatbug（船蟲）</strong>！</li>
+          <li>返回港口與 <strong>Brack</strong>、<strong>Boatbug</strong> 對話並完成小遊戲，即可收下最終 2 個 Mementos，畫下圓滿句點。</li>
+        </ol>
+      </div>
+
+      <h3>是否有不可逆點（Point of No Return）？</h3>
+      <p>
+        <strong>沒有永久鎖死的要素！</strong> 無論你在 Act 2 或 Act 3 進入《悲慟之海》，全 5 位 Boss、所有支線願望、60 種魚與 107% 完成度都能在單一存檔內全數解鎖（唯一差異僅為 Act 3 進入時小怪有機率附帶虛空腐化狀態）。
+      </p>
+
+      <h3>DLC 主要支線願望（Wishes）速查表</h3>
+      <div class="table-wrap">
+        <table class="rwd-table">
+          <thead>
+            <tr>
+              <th>願望名稱</th>
+              <th>接取地點／NPC</th>
+              <th>任務目標摘要</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="願望名稱"><strong>Strength of the Sea（大海的力量）</strong></td>
+              <td data-label="接取地點／NPC">紡絡灣開局自動觸發</td>
+              <td data-label="任務目標摘要">探索三島、解開尖灘礁四鐘謎題、深入加莫加奪回失物並解鎖潛艇。</td>
+            </tr>
+            <tr>
+              <td data-label="願望名稱"><strong>Bugs Adrift（漂流之虫）</strong></td>
+              <td data-label="接取地點／NPC">鹹殼酒館頂部／Peep</td>
+              <td data-label="任務目標摘要">前往捕撈者木筏（Reelers' Raft）取得閃電燈泡，開啟加莫加航線。</td>
+            </tr>
+            <tr>
+              <td data-label="願望名稱"><strong>Egg Gathering（收集卵）</strong></td>
+              <td data-label="接取地點／NPC">紡絡灣願望牆</td>
+              <td data-label="任務目標摘要">在群島各處尋回全部 <strong>6 顆 Groll Eggs</strong>。</td>
+            </tr>
+            <tr>
+              <td data-label="願望名稱"><strong>Retrieve Squib Jigs</strong></td>
+              <td data-label="接取地點／NPC">紡絡灣願望牆</td>
+              <td data-label="任務目標摘要">於雙子島等群島收集失落的擬餌（Squib Jigs）。</td>
+            </tr>
+            <tr>
+              <td data-label="願望名稱"><strong>Reeler's Rite（釣客儀式）</strong></td>
+              <td data-label="接取地點／NPC">鹽破莊園／Scratch</td>
+              <td data-label="任務目標摘要">使用 Linecaster 釣獲 12 種不同魚類交回（後續 22／36／60 種有進階獎勵）。</td>
+            </tr>
+            <tr>
+              <td data-label="願望名稱"><strong>Abersham the Insatiable</strong></td>
+              <td data-label="接取地點／NPC">防禦戰後願望牆（Grand Hunt）</td>
+              <td data-label="任務目標摘要">先於鹹殼酒館上方擊退，再至石柱群頂端討伐，換取蒼白念珠項鍊。</td>
+            </tr>
+            <tr>
+              <td data-label="願望名稱"><strong>Sea of Sorrow（悲慟之海）</strong></td>
+              <td data-label="接取地點／NPC">防禦戰後願望牆（主線）</td>
+              <td data-label="任務目標摘要">找 Meego → 深入沉沒深淵擊敗 Dreadclaw 奪磁石 → 突襲無畏號與孵化岩決戰。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>✅ 互動式《悲慟之海》107% 攻略檢核清單（自動存檔）</h3>
+      <div class="check-progress-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong id="checkSummary">已完成 0 / 14 項核心里程碑（0%）</strong>
+          <button class="ctrl-btn" style="width:auto; padding:6px 12px; font-size:12.5px;" id="resetChecks" type="button">↺ 重設清單</button>
+        </div>
+        <div class="check-bar-bg"><div class="check-bar-fill" id="checkBarFill"></div></div>
+      </div>
+
+      <ul class="checklist" id="checklist">
+        <li><label><input type="checkbox" data-id="c1"><span>從腐化水道蒼白湖最右側破牆進入，抵達紡絡灣並向 Squee 購買島嶼地圖集</span></label></li>
+        <li><label><input type="checkbox" data-id="c2"><span>探索初始三島（雙子島、蛤咬灣、鹹殼酒館）並完成 Peep 的「漂流之虫」取閃電燈泡</span></label></li>
+        <li><label><input type="checkbox" data-id="c3"><span>解開尖灘礁四鐘謎題（最左 2 → 右二 3 → 左二 1 → 最右 1）並於掠奪者堡壘取得航海者紋章</span></label></li>
+        <li><label><input type="checkbox" data-id="c4"><span>於加莫加實驗室擊敗 Boss「Plasmalax」，逃生並解鎖自駕潛艇「Seaswimmer（海泳號）」</span></label></li>
+        <li><label><input type="checkbox" data-id="c5"><span>返回紡絡灣擊退掠奪者與「Captain Blueblood（初戰）」，刷新願望牆</span></label></li>
+        <li><label><input type="checkbox" data-id="c6"><span>完成支線 Grand Hunt「Abersham the Insatiable」二連戰，取得蒼白念珠項鍊</span></label></li>
+        <li><label><input type="checkbox" data-id="c7"><span>深入沉沒深淵找到右側隱藏長椅，擊敗 Boss「Dreadclaw」奪得磁石（Lodestone）</span></label></li>
+        <li><label><input type="checkbox" data-id="c8"><span>突襲無畏號（The Dauntilus）破壞引擎逃生，於孵化岩擊敗「藍血船長最終戰」並 Bind 進化紋章</span></label></li>
+        <li><label><input type="checkbox" data-id="c9"><span>完成真結局收尾：尖灘礁拿 Brig Key → 堡壘救出船蟲 Boatbug → 領取最終 2 個紀念品</span></label></li>
+        <li><label><input type="checkbox" data-id="c10"><span>使用簡單鑰匙解鎖鹽破莊園航線，找 Saltservant Scratch 取得釣竿 Linecaster</span></label></li>
+        <li><label><input type="checkbox" data-id="c11"><span>釣獲 12 種魚領記憶盒、22 種魚解鎖熔岩餌（Lava Lure）</span></label></li>
+        <li><label><input type="checkbox" data-id="c12"><span>釣獲 36 種魚取得臥室鑰匙與生命血餌（Lifeblood Lure）</span></label></li>
+        <li><label><input type="checkbox" data-id="c13"><span>於沉沒深淵底層水池釣出並擊敗隱藏 Boss「Plasmidia」，獲得藍工具 Deep Pearl</span></label></li>
+        <li><label><input type="checkbox" data-id="c14"><span>完成 6 顆 Groll Eggs、Squib Jigs 與全 60 種 Reelbugs 圖鑑，達成 Silksong 107% 全制霸！</span></label></li>
+      </ul>
+
+      <h3>📚 權威攻略與資料來源</h3>
+      <ul class="sources-list">
+        <li><a href="https://en.wikipedia.org/wiki/Hollow_Knight:_Silksong_%E2%80%93_Sea_of_Sorrow" target="_blank" rel="noopener">Wikipedia — Hollow Knight: Silksong – Sea of Sorrow</a></li>
+        <li><a href="https://www.ign.com/wikis/hollow-knight-silksong/Sea_of_Sorrow_Walkthrough" target="_blank" rel="noopener">IGN — Sea of Sorrow Walkthrough &amp; How to Access</a></li>
+        <li><a href="https://games.gg/hollow-knight-silksong/guides/silksong-sea-of-sorrow-bosses-all-5-locations-and-rewards/" target="_blank" rel="noopener">GAMES.GG — Silksong Sea of Sorrow Bosses: All 5, Locations and Rewards</a></li>
+        <li><a href="https://www.nintendolife.com/guides/hollow-knight-silksong-sea-of-sorrow-chime-puzzle-solution" target="_blank" rel="noopener">Nintendo Life — Four Chime Puzzle &amp; Fishing Guide</a></li>
+        <li><a href="https://www.rockpapershotgun.com/hollow-knight-silksong-sea-of-sorrow-strength-of-the-sea-puzzle" target="_blank" rel="noopener">Rock Paper Shotgun — Sharpshoal Reef Bell Puzzle &amp; Area Order</a></li>
+        <li><a href="https://mapgenie.io/hollow-knight-silksong/checklist" target="_blank" rel="noopener">MapGenie — Hollow Knight: Silksong 107% Interactive Map &amp; Checklist</a></li>
+        <li><a href="https://www.gamersky.com/handbook/202612/2266209.shtml" target="_blank" rel="noopener">遊民星空 — 悲慟之海三島探索順序推薦</a></li>
+        <li><a href="https://www.reddit.com/r/Silksong/comments/1yicgxj/sea_of_sorrow_100_checklist_guide/" target="_blank" rel="noopener">Reddit r/Silksong — Sea of Sorrow 107% Checklist &amp; Proper Ending</a></li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<!-- Mobile TOC Floating Button -->
+<button class="mobile-toc-btn" id="mobileTocBtn" type="button">☰ 目錄導覽</button>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" type="button" aria-label="關閉">×</button>
+  <img id="lightboxImg" src="" alt="放大檢視" />
+</div>
+
+<script>
+  // Fallback SVG generator for broken external images
+  function fallbackImg(img, title, subtitle) {
+    if (img.dataset.fbDone) return;
+    img.dataset.fbDone = "1";
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 420'>
+      <defs>
+        <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+          <stop offset='0%' stop-color='#061523'/>
+          <stop offset='55%' stop-color='#0e3045'/>
+          <stop offset='100%' stop-color='#2a1120'/>
+        </linearGradient>
+      </defs>
+      <rect width='800' height='420' fill='url(#g)'/>
+      <circle cx='400' cy='180' r='115' fill='none' stroke='#38d9c0' stroke-opacity='0.35' stroke-width='3'/>
+      <text x='400' y='195' text-anchor='middle' fill='#e6f1f8' font-family='sans-serif' font-size='28' font-weight='bold'>${title}</text>
+      <text x='400' y='235' text-anchor='middle' fill='#5ef2dc' font-family='sans-serif' font-size='17'>${subtitle}</text>
+    </svg>`;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  // Reading Progress Bar & Active TOC
+  const sections = document.querySelectorAll("section.chapter");
+  const tocLinks = document.querySelectorAll(".toc-list a");
+  window.addEventListener("scroll", () => {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+    document.getElementById("progress-bar").style.width = pct + "%";
+
+    let current = "";
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 130) current = "#" + sec.id;
+    });
+    tocLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === current));
+  });
+
+  // Theme Toggle
+  const themeBtn = document.getElementById("themeToggle");
+  const savedTheme = localStorage.getItem("silksong_sos_theme") || "dark";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  function updateThemeBtn() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeBtn.textContent = isDark ? "☀️ 切換淺色護眼模式" : "🌙 切換深海暗黑模式";
+  }
+  updateThemeBtn();
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("silksong_sos_theme", next);
+    updateThemeBtn();
+  });
+
+  // Rule Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Boss Filter
+  document.querySelectorAll("#bossFilters .filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#bossFilters .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = btn.dataset.filter;
+      document.querySelectorAll("#bossTable tbody tr").forEach(tr => {
+        tr.style.display = (f === "all" || tr.dataset.cat === f) ? "" : "none";
+      });
+      document.querySelectorAll("#bossCards .boss-card").forEach(card => {
+        card.classList.toggle("hidden", f !== "all" && card.dataset.cat !== f);
+      });
+    });
+  });
+
+  // Spoiler Shield Toggle
+  let spoilerHidden = true;
+  const spoilerBlock = document.getElementById("spoilerBlock");
+  const spoilerToggleBtn = document.getElementById("spoilerToggleBtn");
+  const spoilerGlobalBtn = document.getElementById("spoilerGlobalBtn");
+  function syncSpoiler() {
+    spoilerBlock.classList.toggle("blurred", spoilerHidden);
+    spoilerToggleBtn.textContent = spoilerHidden ? "👁️ 顯示劇透內容" : "🙈 重新遮蔽防雷";
+    spoilerGlobalBtn.textContent = spoilerHidden ? "🛡️ 目前已開啟防雷保護" : "👁️ 目前已解除防雷";
+  }
+  spoilerToggleBtn.addEventListener("click", () => { spoilerHidden = !spoilerHidden; syncSpoiler(); });
+  spoilerGlobalBtn.addEventListener("click", () => { spoilerHidden = !spoilerHidden; syncSpoiler(); });
+
+  // Checklist with localStorage
+  const CHECK_KEY = "silksong_sos_checklist_v1";
+  const boxes = document.querySelectorAll("#checklist input[type='checkbox']");
+  function loadChecks() {
+    const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+    boxes.forEach(cb => {
+      cb.checked = !!saved[cb.dataset.id];
+      cb.closest("li").classList.toggle("done", cb.checked);
+    });
+    updateCheckProgress();
+  }
+  function updateCheckProgress() {
+    const total = boxes.length;
+    let done = 0;
+    const state = {};
+    boxes.forEach(cb => {
+      state[cb.dataset.id] = cb.checked;
+      if (cb.checked) done++;
+      cb.closest("li").classList.toggle("done", cb.checked);
+    });
+    localStorage.setItem(CHECK_KEY, JSON.stringify(state));
+    const pct = Math.round((done / total) * 100);
+    document.getElementById("checkSummary").textContent = `已完成 ${done} / ${total} 項核心里程碑（${pct}%）`;
+    document.getElementById("checkBarFill").style.width = pct + "%";
+  }
+  boxes.forEach(cb => cb.addEventListener("change", updateCheckProgress));
+  document.getElementById("resetChecks").addEventListener("click", () => {
+    boxes.forEach(cb => cb.checked = false);
+    updateCheckProgress();
+  });
+  loadChecks();
+
+  // Mobile Drawer
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("drawerBackdrop");
+  const mobileBtn = document.getElementById("mobileTocBtn");
+  function toggleDrawer(force) {
+    const open = force !== undefined ? force : !sidebar.classList.contains("open");
+    sidebar.classList.toggle("open", open);
+    backdrop.classList.toggle("open", open);
+  }
+  mobileBtn.addEventListener("click", () => toggleDrawer());
+  backdrop.addEventListener("click", () => toggleDrawer(false));
+  tocLinks.forEach(a => a.addEventListener("click", () => toggleDrawer(false)));
+
+  // Lightbox
+  function openLightbox(card) {
+    const img = card.querySelector("img");
+    document.getElementById("lightboxImg").src = img.src;
+    document.getElementById("lightbox").classList.add("open");
+  }
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+  }
+</script>
+</body>
+</html>
