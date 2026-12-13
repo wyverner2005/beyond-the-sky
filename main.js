@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const DATA_URL = './data/links.json?v=20261213-kp-list';
+  const DATA_URL = './data/links.json?v=20261213-webgame-nav';
   const categoryBar = document.getElementById('categoryBar');
   const contentStage = document.getElementById('contentStage');
 
@@ -409,7 +409,7 @@
         .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
       state.items = data.items || [];
 
-      const defaultId = data.site?.defaultCategory || 'all';
+      const defaultId = data.site?.defaultCategory || 'webgame';
       const defaultCat = state.categories.find(
         (cat) => cat.id === defaultId && cat.mode === 'expandable'
       );
