@@ -389,7 +389,7 @@
   }
 </style>
 </head>
-<body><a href="../" style="position:fixed;top:12px;left:12px;z-index:9999;background:rgba(0,0,0,.65);color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px">← 天空之外</a>
+<body>
 <div id="progress-bar"></div>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -411,6 +411,7 @@
       <li><a href="#sec-08"><span class="toc-num">08</span>真結局收尾與 107% 清單</a></li>
     </ul>
     <div class="sidebar-controls">
+      <a class="ctrl-btn" href="../" style="text-decoration:none;text-align:center">← 返回天空之外</a>
       <button class="ctrl-btn" id="themeToggle" type="button">☀️ 切換淺色護眼模式</button>
       <button class="ctrl-btn" id="spoilerGlobalBtn" type="button">🛡️ 目前已開啟防雷保護</button>
     </div>
@@ -1507,5 +1508,5 @@
     document.getElementById("lightbox").classList.remove("open");
   }
 </script>
-</body>
+<button id="backTop" type="button" aria-label="返回最上層" style="position:fixed;right:16px;bottom:16px;z-index:9999;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.65);color:#fff;font-size:20px;cursor:pointer;display:none">↑</button><script>const bt=document.getElementById("backTop");addEventListener("scroll",()=>bt.style.display=scrollY>600?"block":"none");bt.onclick=()=>scrollTo({top:0,behavior:"smooth"});</script></body>
 </html>
