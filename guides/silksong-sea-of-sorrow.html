@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>空洞騎士：絲綢之歌《悲慟之海 Sea of Sorrow》DLC 官方風格完整互動攻略</title>
+<title>絲之歌：悲慟之海 DLC｜回鍋順序、全區地圖與任務收集攻略</title>
+<meta name="description" content="給已破關回鍋玩家的悲慟之海 DLC 攻略：逐站順序、六區地圖、6 顆格羅爾蛋、4 個擬餌、祈願位置與手把動作速查。" />
 <style>
   :root {
     --bg: #07111a;
@@ -426,6 +427,42 @@
       font-size: 11.5px; font-weight: 700; color: var(--accent-teal);
     }
   }
+
+  /* 2026-12-13: return-player route, maps and collection locations */
+  section.chapter, [id^="route-"], #egg-route, #jig-route { scroll-margin-top: 20px; }
+  .quick-links { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+  .quick-links a { padding:10px 15px; border:1px solid var(--border-strong); border-radius:10px; background:var(--bg-alt); font-weight:700; }
+  .route-list { list-style:none; padding:0; counter-reset:route; display:grid; gap:16px; }
+  .route-list>li { counter-increment:route; position:relative; padding:20px 20px 18px 68px; background:var(--bg-alt); border:1px solid var(--border); border-radius:12px; margin:0; }
+  .route-list>li:before { content:counter(route,decimal-leading-zero); position:absolute; left:16px; top:20px; color:var(--accent-teal); font:bold 22px ui-monospace,monospace; }
+  .route-list h3 { margin:0 0 8px; font-size:21px; }
+  .route-list p:last-child { margin-bottom:0; }
+  .route-next { color:var(--accent-gold); font-weight:600; }
+  .map-atlas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .atlas-card { margin:0; padding:14px; border:1px solid var(--border); border-radius:12px; background:var(--bg-alt); min-width:0; }
+  .atlas-card button { display:block; width:100%; border:0; padding:0; background:#07111a; cursor:zoom-in; }
+  .atlas-card img { display:block; width:100%; height:250px; object-fit:contain; }
+  .atlas-card figcaption { margin-top:10px; font-size:16px; }
+  .atlas-card strong { display:block; color:var(--accent-gold); font-size:19px; }
+  .control-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .control-grid .card p { font-size:17px; }
+  kbd { display:inline-block; padding:2px 8px; border:1px solid var(--border-strong); border-bottom-width:3px; border-radius:6px; font:700 17px system-ui,sans-serif; color:var(--text); background:var(--surface-2); }
+  .collection-list { list-style:none; padding:0; display:grid; gap:10px; }
+  .collection-list li { padding:12px 14px; margin:0; border:1px solid var(--border); border-radius:10px; background:var(--bg-alt); }
+  .collection-list label { display:flex; align-items:flex-start; gap:12px; cursor:pointer; }
+  .collection-list input { width:20px; height:20px; flex-shrink:0; margin-top:5px; accent-color:var(--accent-teal); }
+  .collection-list li.done { opacity:.65; }
+  .collection-list li.done label>span { text-decoration:line-through; }
+  .collection-summary { font-weight:700; color:var(--accent-gold); }
+  .map-note { font-size:15px; color:var(--text-muted); }
+  .lightbox img { background:#07111a; object-fit:contain; }
+  @media(max-width:720px) {
+    .map-atlas,.control-grid { grid-template-columns:1fr; }
+    .route-list>li { padding:18px 14px 18px 54px; }
+    .route-list>li:before { left:12px; top:19px; font-size:19px; }
+    .atlas-card img { height:220px; }
+  }
+
 </style>
 </head>
 <body>
@@ -439,17 +476,7 @@
       <div class="eyebrow">Hollow Knight: Silksong</div>
       <h2>悲慟之海 DLC<br>Sea of Sorrow 攻略</h2>
     </div>
-    <ul class="toc-list" id="tocList">
-      <li><a href="#sec-00"><span class="toc-num">00</span>劇情簡介（含劇透）</a></li>
-      <li><a href="#sec-01"><span class="toc-num">01</span>基本規則與系統圖解</a></li>
-      <li><a href="#sec-02"><span class="toc-num">02</span>官方視覺與實機截圖</a></li>
-      <li><a href="#sec-03"><span class="toc-num">03</span>新手開局、紋章與工具</a></li>
-      <li><a href="#sec-04"><span class="toc-num">04</span>詳細地圖與四鐘謎題</a></li>
-      <li><a href="#sec-05"><span class="toc-num">05</span>遊玩順序與區域拓樸</a></li>
-      <li><a href="#sec-06"><span class="toc-num">06</span>全 5 Boss（7 場戰鬥）</a></li>
-      <li><a href="#sec-07"><span class="toc-num">07</span>人物劇情與家族線索</a></li>
-      <li><a href="#sec-08"><span class="toc-num">08</span>真結局收尾與 107% 清單</a></li>
-    </ul>
+    <ul class="toc-list" id="tocList"><li><a href="#return-start"><span class="toc-num">START</span>回鍋起點與動作</a></li><li><a href="#sec-05"><span class="toc-num">05</span>逐站攻略順序</a></li><li><a href="#sec-04"><span class="toc-num">04</span>DLC 六區地圖與四鐘</a></li><li><a href="#sec-quests"><span class="toc-num">Q</span>蛋、擬餌與任務位置</a></li><li><a href="#sec-00"><span class="toc-num">00</span>劇情簡介（含劇透）</a></li><li><a href="#sec-01"><span class="toc-num">01</span>基本規則與系統圖解</a></li><li><a href="#sec-02"><span class="toc-num">02</span>官方視覺與實機截圖</a></li><li><a href="#sec-03"><span class="toc-num">03</span>開局、紋章與工具</a></li><li><a href="#sec-06"><span class="toc-num">06</span>全頭目與戰鬥攻略</a></li><li><a href="#sec-07"><span class="toc-num">07</span>人物劇情與家族線索</a></li><li><a href="#sec-08"><span class="toc-num">08</span>收尾與原有里程碑</a></li></ul>
     <div class="sidebar-controls">
       <a class="ctrl-btn" href="../" style="text-decoration:none;text-align:center">← 返回天空之外</a>
       <button class="ctrl-btn" id="themeToggle" type="button">☀️ 切換淺色護眼模式</button>
@@ -497,9 +524,124 @@
         </div>
       </div>
     </header>
+<section class="chapter" id="return-start"><div class="chapter-header"><span class="chapter-num">START</span><h2>已破關回鍋：起點與動作複習</h2></div>
+<p class="story-kicker">2026/12/13 更新｜回鍋玩家從這裡開始</p>
+<div class="callout gold"><div class="callout-title">你已破關、隔了一陣子沒玩：直接用原存檔開始</div>讀取存檔後，先確認飛針衝刺／鉤索（Clawline）與雪靈斗篷／二段跳（Faydown Cloak）。已在第三幕就到鐘心鎮看祈願牆，找左上平台的蒂普與皮爾接「失落之海／被遺忘之海（The Forgotten Sea）」，再往蒼白之湖東端破牆。下方主線照編號走，收集項目可在途中穿插。</div>
+<div class="quick-links"><a href="#sec-05">① 逐站攻略順序</a><a href="#sec-04">② DLC 六區地圖</a><a href="#egg-route">③ 6 顆任務蛋</a><a href="#jig-route">④ 4 個擬餌</a><a href="#quest-locations">⑤ 其他任務位置</a></div>
+<p><strong>新存檔建議安排：</strong>第一幕 → 第二幕取得 Clawline＋Faydown Cloak（並適度強化織針）→ 悲慟之海主線 → 回原版推進第二幕後續／第三幕。捕撈 60 種留待可到訪所有水域後收尾。這是建議安排；DLC 主線本身不要求先破關。</p>
+<h3>ROG Ally X／Steam Xbox 手把動作速查</h3>
+<p class="map-note">以下沿用剛才討論的 Xbox 配置；若 Steam Input 或遊戲內曾改鍵，以目前控制設定顯示為準。先在灰沼安全處練一次，再去海灣峭壁收蛋。</p>
+<div class="control-grid">
+<div class="card"><h4>跳躍與二段跳</h4><p><kbd>A</kbd> → 空中再按 <kbd>A</kbd><br>已取得雪靈斗篷才能二段跳；先判斷落點，再補第二跳。</p></div>
+<div class="card"><h4>鉤索／飛針衝刺</h4><p><kbd>LT</kbd><br>朝可勾住的位置出線；配合二段跳跨過峭壁平台。</p></div>
+<div class="card"><h4>下劈彈跳</h4><p>空中 <kbd>↓</kbd> ＋ <kbd>X</kbd><br>朝下攻擊碰到敵人或可彈跳物後借力升高；不同紋章的動作會改變。</p></div>
+<div class="card"><h4>奔跑斬擊</h4><p><kbd>RT</kbd> 奔跑 → <kbd>X</kbd> 攻擊<br>先留出加速空間，避免在狹小巢穴衝過頭。</p></div>
+</div>
+<p><strong>其他能力複習：</strong>Swift Step＝衝刺／奔跑；Cling Grip＝貼牆與蹬牆；Drifter’s Cloak＝滑翔；Bind＝縛絲治療／場景互動。Needolin、Beastling Call 與 Elegy of the Deep 的演奏、呼喚按鍵，請在控制設定核對後操作。海灣進入流程遇遺體時，依畫面提示使用 Bind。</p>
+</section><section class="chapter" id="sec-05"><div class="chapter-header"><span class="chapter-num">05</span><h2>逐站攻略順序：從回鍋到 DLC 收尾</h2></div><p>依 <a href="https://rxtw.org/guides/hollow-knight-silksong/sea-of-sorrow/" target="_blank" rel="noopener">RX 繁中流程 ↗</a>核對解鎖條件後整理。主線按 01–09 前進，10 為支線收尾；每站同時列出完成後的下一步。中英名稱並列，方便對照原頁與遊戲翻譯。</p><ol class="route-list"><li id="route-entry"><h3>蒼白之湖 → 遠航者教堂 → 紡絡灣</h3><p>第二幕已有二段跳與鉤索可直接探索；第三幕可先接「失落之海」。從腐敗溝渠最東側湖水游到右端，破牆後沿可破壞牆壁、地板前進，在教堂對遺體縛絲。</p><p><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=pharloom-bay&amp;room=5" target="_blank" rel="noopener">入口與教堂 ↗</a></p><p class="route-next">下一步｜抵達海灣後先坐長椅。</p></li><li id="route-bay"><h3>海灣整備：買兩張地圖、接收集祈願</h3><p>向 Squill 購買紡絡灣地圖（80 念珠）與島嶼地圖（120 念珠）。看祈願牆接蛋與擬餌任務；先爬城鎮左側平台，上方峭壁可一次拿齊 6 顆蛋，峭壁頂另有 1 個擬餌。</p><p><a href="#egg-route">6 顆蛋逐點路線</a> · <a href="#jig-route">擬餌清單</a></p><p class="route-next">下一步｜回祈願牆交蛋，再去碼頭找船蟲。</p></li><li id="route-isles"><h3>初始島嶼：雙子島 → 蛤咬灣 → 鹹殼酒館</h3><p>這裡採便於追蹤解鎖條件的推薦順序：雙子島高處眺望尖灘礁；蛤咬灣用望遠鏡發現加莫加；鹹殼酒館找上方的皮普接「漂流之蟲」。雙子島與蛤咬灣各收 1 個擬餌。</p><p><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=undersea" target="_blank" rel="noopener">地下海與各島 ↗</a></p><p class="route-next">下一步｜三島可自由換序；加莫加還需要避雷球才能穿越風暴。</p></li><li id="route-raft"><h3>捕撈者木筏：取得避雷球</h3><p>接到皮普的祈願後，請船蟲載往捕撈者木筏。完成連戰拿避雷球（原頁稱閃電燈泡 Lightning Bulb），交給船蟲。</p><p><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=undersea&amp;room=3&amp;pin=6" target="_blank" rel="noopener">木筏祈願位置 ↗</a></p><p class="route-next">下一步｜加莫加航線開啟後再出發。</p></li><li id="route-gamorga"><h3>加莫加：三機關 → 原質拉克斯 → 泅海號</h3><p>沿電線找齊三個啟動機關，回上層實驗室拿地圖與研究者鑰匙，開門下到頭目區。擊敗 Plasmalax 後穿過逃生通道，取得 Seaswimmer（泅海號／原頁海泳號）。</p><p><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=gamorga" target="_blank" rel="noopener">加莫加地圖 ↗</a></p><p class="route-next">下一步｜取得自駕潛艇，接著完成尖灘礁與堡壘路線。</p></li><li id="route-fort"><h3>尖灘礁四鐘 → 劫掠者堡壘 → 遠航者紋章</h3><p>按地標依序敲鐘：靠陸側高處 2 下 → 最高殼旁 3 下 → 尖刺殼內 1 下 → 海邊最外端 1 下。每座敲完才移動。眺望堡壘後上島，找米戈、完成連戰取回甲殼／取得紋章；尖灘礁別漏最後一個擬餌。</p><p><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=scourers-fort&amp;room=12&amp;pin=5" target="_blank" rel="noopener">堡壘與米戈 ↗</a> · <a href="#sec-04">四鐘圖解</a></p><p class="route-next">下一步｜堡壘與加莫加的探索可交換；回港前完成兩條線較方便。</p></li><li id="route-raid"><h3>返回紡絡灣：擊退藍血幫</h3><p>回港參與防衛戰，戰後與船長交談直到他離開，再到祈願牆追蹤救濟／重建與懸賞。回堡壘上層找米戈，接續「悲慟之海」。</p><p><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=pharloom-bay&amp;room=1" target="_blank" rel="noopener">海灣港口 ↗</a></p><p class="route-next">下一步｜若任務沒出現，先確認船長對話與米戈的後續對話都已完成。</p></li><li id="route-depths"><h3>溺亡海淵：恐怖之爪 → 磁石 → 回報米戈</h3><p>先找地圖桌與長椅，再深入沉船船長室，打倒 Dreadclaw 取磁石。帶回堡壘交給米戈，完成出航前置。</p><p><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=drowned-depths&amp;room=11&amp;pin=6" target="_blank" rel="noopener">沉船船長室 ↗</a></p><p class="route-next">下一步｜確認磁石已交付，再搭泅海號前往孵育崖。</p></li><li id="route-final"><h3>無畏號 → 孵育崖：藍血船長決戰</h3><p>穿越船隊登上無畏號，往左側機房破壞設備；船進水後沿新路撤離，打破盡頭玻璃。抵達孵育崖後擊敗船長，完成遠航者紋章強化。</p><p><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=galleon" target="_blank" rel="noopener">無畏號地圖 ↗</a></p><p class="route-next">下一步｜主線完成後，回尖灘礁找牢房鑰匙，再去堡壘救船蟲。</p></li><li id="route-cleanup"><h3>支線與捕撈收尾</h3><p>已發現鹽沫莊園即可提前開捕撈；12 種交付儀式，22 種拿熔岩餌，36 種拿臥房鑰匙後到主臥取藍血餌。用藍血餌在溺亡海淵最底層水池召喚 Plasmidia。60 種需回原版各種水域及第三幕區域補齊。</p><p><a href="#quest-locations">任務接取／交付位置</a> · <a href="#sec-08">原有里程碑清單</a></p><p class="route-next">下一步｜捕撈與阿伯沙姆屬支線，可在主線途中穿插。</p></li></ol><p class="map-note">路線整理與前置交叉核對：<a href="https://hollowsilk.gg/silksong/guides/sea-of-sorrow-walkthrough/" target="_blank" rel="noopener">The Wanderer’s Journal ↗</a> · <a href="https://www.nintendolife.com/guides/hollow-knight-silksong-sea-of-sorrow-how-to-access-dlc" target="_blank" rel="noopener">第二／三幕入口 ↗</a>。先加莫加拿潛艇，或先取堡壘紋章皆可；這裡統一用前者呈現。</p></section><section class="chapter" id="sec-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2>詳細實機地圖、互動地圖與「尖灘礁四鐘謎題」速解</h2>
+      </div>
 
-    <!-- SECTION 00: 劇情簡介（含劇透） -->
-    <section class="chapter story-intro" id="sec-00">
+      <div id="dlc-atlas"><h3>DLC 六區地圖｜點圖放大，另可開啟區域標記</h3><p>下列為遊戲內區域底圖，搭配 RX 的互動標記；房間、NPC 與任務定位請用每張圖下的連結。底圖 © Team Cherry，圖層整理來源為 RX 繁中遊戲屋。</p><div class="map-atlas"><figure class="atlas-card"><button type="button" onclick="openLightbox(this)" aria-label="放大紡絡灣地圖"><img src="https://rxtw.org/hollow-knight-silksong/maps/pharloom-bay.webp" alt="紡絡灣遊戲內區域地圖" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.hidden=true" /></button><figcaption><strong>紡絡灣</strong>港口、長椅、商店、6 顆蛋的峭壁與教堂入口。<br><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=pharloom-bay" target="_blank" rel="noopener">開啟區域互動地圖 ↗</a></figcaption></figure><figure class="atlas-card"><button type="button" onclick="openLightbox(this)" aria-label="放大地下海／島嶼總圖地圖"><img src="https://rxtw.org/hollow-knight-silksong/maps/undersea.webp" alt="地下海／島嶼總圖遊戲內區域地圖" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.hidden=true" /></button><figcaption><strong>地下海／島嶼總圖</strong>雙子島、蛤咬灣、鹹殼酒館、尖灘礁、木筏與鹽沫莊園。<br><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=undersea" target="_blank" rel="noopener">開啟區域互動地圖 ↗</a></figcaption></figure><figure class="atlas-card"><button type="button" onclick="openLightbox(this)" aria-label="放大加莫加地圖"><img src="https://rxtw.org/hollow-knight-silksong/maps/gamorga.webp" alt="加莫加遊戲內區域地圖" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.hidden=true" /></button><figcaption><strong>加莫加</strong>三機關、實驗室、研究者鑰匙與 Plasmalax。<br><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=gamorga" target="_blank" rel="noopener">開啟區域互動地圖 ↗</a></figcaption></figure><figure class="atlas-card"><button type="button" onclick="openLightbox(this)" aria-label="放大劫掠者堡壘地圖"><img src="https://rxtw.org/hollow-knight-silksong/maps/scourers-fort.webp" alt="劫掠者堡壘遊戲內區域地圖" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.hidden=true" /></button><figcaption><strong>劫掠者堡壘</strong>米戈、紋章、牢區及莊園望遠鏡。<br><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=scourers-fort" target="_blank" rel="noopener">開啟區域互動地圖 ↗</a></figcaption></figure><figure class="atlas-card"><button type="button" onclick="openLightbox(this)" aria-label="放大溺亡海淵地圖"><img src="https://rxtw.org/hollow-knight-silksong/maps/drowned-depths.webp" alt="溺亡海淵遊戲內區域地圖" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.hidden=true" /></button><figcaption><strong>溺亡海淵</strong>長椅、沉船船長室與深層水池。<br><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=drowned-depths" target="_blank" rel="noopener">開啟區域互動地圖 ↗</a></figcaption></figure><figure class="atlas-card"><button type="button" onclick="openLightbox(this)" aria-label="放大無畏號地圖"><img src="https://rxtw.org/hollow-knight-silksong/maps/galleon.webp" alt="無畏號遊戲內區域地圖" loading="lazy" decoding="async" onerror="this.hidden=true;this.parentElement.hidden=true" /></button><figcaption><strong>無畏號</strong>船內通路、機房與逃生路線。<br><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=galleon" target="_blank" rel="noopener">開啟區域互動地圖 ↗</a></figcaption></figure></div><p class="map-note">若圖片來源暫時無法載入，仍可用各區連結開啟地圖。孵育崖為最終登陸點，請接續無畏號逃生流程。</p></div>
+<h3>🗺️ 關鍵區域遊戲內實機地圖（點擊圖片可放大檢視）</h3>
+      <div class="gallery-grid" style="margin-bottom:20px;">
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="gallery-img-wrap">
+            <img src="https://i.redd.it/lp0cahdmsbyf1.jpeg"
+                 alt="紡絡灣與腐化水道、腐沼在大地圖上的相對位置"
+                 onerror="fallbackImg(this, '紡絡灣入口位置圖', '腐化水道東側蒼白湖破牆切入')" />
+          </div>
+          <div class="gallery-cap">
+            <strong>① 紡絡灣（Pharloom Bay）相對位置</strong>
+            位於腐化水道（Putrified Ducts）與腐沼（Bilewater）東側，從蒼白湖最右端破牆進入。
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="gallery-img-wrap">
+            <img src="https://assetsio.gnwcdn.com/hollow-knight-silksong-sea-of-sorrow-bell-puzzle-map.png?width=2048&height=2048&fit=bounds&quality=85&format=jpg&auto=webp"
+                 alt="尖灘礁實機地圖與1至4號海鐘位置標記"
+                 onerror="fallbackImg(this, '尖灘礁四鐘實機地圖', '1(2下) → 2(3下) → 3(1下) → 4(1下)')" />
+          </div>
+          <div class="gallery-cap">
+            <strong>② 尖灘礁（Sharpshoal Reef）四鐘位置圖</strong>
+            長條型海域，依標號 1（2 下）→ 2（3 下）→ 3（1 下）→ 4（1 下）敲響即開啟望遠鏡。
+          </div>
+        </div>
+
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="gallery-img-wrap">
+            <img src="https://preview.redd.it/whats-the-use-of-this-room-i-could-not-find-anything-here-v0-wyvunflw707i1.png?width=1575&format=png&auto=webp&s=2bf09e531749ab0c287cac63b5a7e5269e611672"
+                 alt="沉沒深淵完整實機地圖，標示長椅與最底層隱藏水池"
+                 onerror="fallbackImg(this, '沉沒深淵完整實機地圖', '含右側隱藏長椅與底部隱藏水池')" />
+          </div>
+          <div class="gallery-cap">
+            <strong>③ 沉沒深淵（Drowned Depths）完整地圖</strong>
+            右下角為 Dreadclaw 王房前隱藏長椅，底部黃圈處即為釣出隱藏 Boss Plasmidia 的水池。
+          </div>
+        </div>
+      </div>
+
+      <h3>📜 遊戲內「紙本地圖」取得位置速查</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>紡絡灣地圖（Pharloom Bay Map）</h4>
+          <p>於紡絡灣向商人 <strong>Squill</strong> 花費 <strong>80 念珠</strong>購買（出海前記得一併取得島嶼地圖集）。</p>
+        </div>
+        <div class="card">
+          <h4>沉沒深淵地圖（Drowned Depths Map）</h4>
+          <p>入口往右滑翔下瀑布至底層後，一路往左閃避巨型水母、沿燈光藉氣泡上高台，游過左側瀑布在桌上拾取。</p>
+        </div>
+        <div class="card">
+          <h4>無畏號地圖（The Dauntilus Map）</h4>
+          <p>進入船艙後先往右下坐長椅存檔，再往左滑牆跳過蒸氣平台，躍上上方平台即可拾取全船配置圖。</p>
+        </div>
+      </div>
+
+      <h3>🌐 可縮放線上互動地圖與追蹤工具</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>🗺️ MapGenie 絲綢之歌互動地圖</h4>
+          <p>收錄全王國與 Sea of Sorrow 的長椅、Boss、船蟲航點與 60 種魚點。<br>
+          <a href="https://mapgenie.io/hollow-knight-silksong/maps/pharloom" target="_blank" rel="noopener">開啟 MapGenie 互動地圖 →</a> ｜
+          <a href="https://mapgenie.io/hollow-knight-silksong/checklist" target="_blank" rel="noopener">107% 檢核表 →</a></p>
+        </div>
+        <div class="card">
+          <h4>🧭 MapSilksong &amp; thesilksongmap</h4>
+          <p>支援 Sea of Sorrow 分區切換與社群即時更新海底（Pharloom Undersea）點位。<br>
+          <a href="https://mapsilksong.com/" target="_blank" rel="noopener">MapSilksong →</a> ｜
+          <a href="https://www.thesilksongmap.com/" target="_blank" rel="noopener">thesilksongmap →</a></p>
+        </div>
+        <div class="card">
+          <h4>📖 遊民星空中文圖文路線攻略</h4>
+          <p>完整中文逐步截圖走法，從腐化水道入口到各島跳台機關一目了然。<br>
+          <a href="https://www.gamersky.com/tools/guide-map/roadbooks/56" target="_blank" rel="noopener">開啟中文圖文路線 →</a></p>
+        </div>
+        <div class="card">
+          <h4>🎣 60 種魚類點位追蹤器</h4>
+          <p>可勾選已釣魚種並查詢出沒水域、機率與所需魚餌。<br>
+          <a href="https://maxtorcoder.github.io/silksong-fish-checklist/" target="_blank" rel="noopener">線上釣魚追蹤器 →</a> ｜
+          <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3854502960" target="_blank" rel="noopener">Steam 全圖鑑 →</a></p>
+        </div>
+      </div>
+
+      <h3>🔔 必卡關解謎速查：尖灘礁（Sharpshoal Reef）四鐘謎題</h3>
+      <p>
+        推進主線「大海的力量（Strength of the Sea）」抵達尖灘礁後，先打敗桌旁敵人並閱讀謎題碑文，接著<strong>必須嚴格依照以下順序與次數</strong>敲擊四座海鐘（敲錯順序或次數就會重置）：
+      </p>
+      <div class="callout gold">
+        <div class="callout-title">四鐘精準敲擊口訣：最左 2 下 → 右二 3 下 → 左二 1 下 → 最右 1 下</div>
+        <ol style="margin-bottom:0;">
+          <li><strong>第 1 座（最左側／Landward Isle）</strong>：入口上方桅杆處，敲擊 <strong>2 次</strong>（"Two strikes above the landward isle"）。</li>
+          <li><strong>第 2 座（右數第 2 個／Highest Shell）</strong>：區域最頂端高處，利用二段跳＋衝刺＋鉤爪線抵達，敲擊 <strong>3 次</strong>（"Three peals beside the highest shell"）。</li>
+          <li><strong>第 3 座（左數第 2 個／Spikecrust Nest）</strong>：回到左側單開口荊棘巢內，利用右側漁網下劈（Pogo）進入，敲擊 <strong>1 次</strong>（"One sharp within the spikecrust nest"）。</li>
+          <li><strong>第 4 座（最右側／Salt Beats Shore）</strong>：涉水往最右邊岸邊直衝，敲擊 <strong>1 次</strong>（"Last call at edge where salt beats shore"）。</li>
+        </ol>
+        <p style="margin-top:8px; margin-bottom:0;">成功後燈光亮起並出現<strong>望遠鏡</strong>，爬上去眺望即可解鎖下一座關鍵島嶼！</p>
+      </div>
+    </section><section class="chapter" id="sec-quests"><div class="chapter-header"><span class="chapter-num">Q</span><h2>任務蛋、擬餌與其他祈願位置</h2></div><h3 id="egg-route">格羅爾蛋：6 顆、5 個巢，一趟上峭壁收完</h3><p><strong>接取與交付：</strong>紡絡灣祈願牆。從城鎮左側平台爬上去，全部都在城鎮上方峭壁，不必搭船去其他島。最後一巢有兩顆，最左上洞則容易漏看。</p><div class="svg-box"><p class="svg-caption">蛋巢相對位置示意｜非遊戲比例地圖；編號對照下方清單</p><div class="svg-scroll"><svg viewBox="0 0 760 340" role="img" aria-label="海灣上方五個蛋巢相對位置示意：最左上3、中上4、最右上5與6、中右2、入口右側1" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="340" rx="12" fill="#091724"/><g stroke="#38d9c0" stroke-width="3" fill="none"><path d="M70 300L70 240L260 240M260 230L260 185L455 185M260 175L260 70L75 70M110 70L415 70L415 110M450 70L670 70L670 35" stroke-dasharray="7 5"/></g><g fill="#e6f1f8" font-family="sans-serif" font-size="19"><text x="20" y="326">↑ 城鎮左側平台</text><text x="290" y="245">① 右側凸台 ×1</text><text x="465" y="190">② 大巢 ×1</text><text x="25" y="40">③ 左上隱洞 ×1</text><text x="305" y="143">④ 小尖刺平台 ×1</text><text x="485" y="29">⑤⑥ 斷柱洞巢 ×2</text></g><g fill="#f2b84b"><ellipse cx="270" cy="230" rx="12" ry="17"/><ellipse cx="450" cy="173" rx="12" ry="17"/><ellipse cx="75" cy="63" rx="12" ry="17"/><ellipse cx="415" cy="98" rx="12" ry="17"/><ellipse cx="660" cy="58" rx="12" ry="17"/><ellipse cx="693" cy="58" rx="12" ry="17"/></g></svg></div></div><p class="collection-summary" id="egg-summary" aria-live="polite">任務蛋：已收集 0 / 6 顆</p><ul class="collection-list" id="egg-checks"><li><label><input type="checkbox" data-collect="egg-1" data-count="1"><span><strong>蛋 1｜上到海灣上方後，右側第一座平台</strong><br>兩隻格羅爾所在的凸台，清怪後拿 1 顆。</span></label></li><li><label><input type="checkbox" data-collect="egg-2" data-count="1"><span><strong>蛋 2｜繼續往上、跨到右側的大巢</strong><br>巢前有念珠，裡面是大型格羅爾；拿 1 顆。</span></label></li><li><label><input type="checkbox" data-collect="egg-3" data-count="1"><span><strong>蛋 3｜整區最左上方的隱藏小洞</strong><br>貼左牆持續蹬牆上去，找未畫在地圖上的洞穴；拿 1 顆。</span></label></li><li><label><input type="checkbox" data-collect="egg-4" data-count="1"><span><strong>蛋 4｜從左上洞往右，落到小尖刺平台</strong><br>下方帶刺、上面一隻守衛的平台；拿 1 顆。</span></label></li><li><label><input type="checkbox" data-collect="egg-5" data-count="2"><span><strong>蛋 5、6｜最右側斷柱旁的小洞巢</strong><br>沿上層往右到斷柱，蹬牆上去找左側洞口；同巢拿 2 顆。</span></label></li></ul><p><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=pharloom-bay&amp;room=2&amp;pin=6" target="_blank" rel="noopener">RX：蛋任務所在峭壁 ↗</a> · <a href="https://www.gamerguides.com/hollow-knight-silksong/routes/egg-gathering-wish-and-groll-egg-locations" target="_blank" rel="noopener">五站編號互動路線 ↗</a> · <a href="https://www.pcgamer.com/games/action/silksong-groll-egg-locations-egg-gathering/" target="_blank" rel="noopener">逐巢實機圖解 ↗</a></p><p>拿齊後回祈願牆，獎勵為沉重念珠項鍊（Heavy Rosary Necklace）。</p><h3 id="jig-route">斯奎布擬餌：4 個位置，沿主線順手拿</h3><p>先在紡絡灣祈願牆接「取回斯奎布擬餌」，收齊回同一面祈願牆交付，獎勵鹽袋（Salt Satchel）。</p><p class="collection-summary" id="jig-summary" aria-live="polite">擬餌：已收集 0 / 4 個</p><ul class="collection-list" id="jig-checks"><li><label><input type="checkbox" data-collect="jig-1" data-count="1"><span><strong>1｜海灣峭壁頂</strong></span></label><div><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=pharloom-bay&amp;room=6&amp;pin=8" target="_blank" rel="noopener">定位這個擬餌 ↗</a></div></li><li><label><input type="checkbox" data-collect="jig-2" data-count="1"><span><strong>2｜雙子島</strong></span></label><div><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=undersea&amp;room=6&amp;pin=12" target="_blank" rel="noopener">定位這個擬餌 ↗</a></div></li><li><label><input type="checkbox" data-collect="jig-3" data-count="1"><span><strong>3｜蛤咬灣</strong></span></label><div><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=undersea&amp;room=1&amp;pin=2" target="_blank" rel="noopener">定位這個擬餌 ↗</a></div></li><li><label><input type="checkbox" data-collect="jig-4" data-count="1"><span><strong>4｜尖灘礁</strong></span></label><div><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=undersea&amp;room=5&amp;pin=9" target="_blank" rel="noopener">定位這個擬餌 ↗</a></div></li></ul><p class="map-note">勾選記錄儲存在此瀏覽器；最後一巢以 2 顆計算。這裡的收集進度與下方原有主線里程碑分別記錄。</p><h3 id="quest-locations">主支線祈願：接取、目的地與交付一次看</h3><div class="table-wrap"><table class="rwd-table"><thead><tr><th>任務</th><th>何時／哪裡接</th><th>目的地與交付</th><th>地圖</th></tr></thead><tbody><tr><td data-label="任務">大海的力量</td><td data-label="何時／哪裡接">DLC 開局失去甲殼後追蹤</td><td data-label="目的地與交付">尖灘礁四鐘 → 堡壘取回甲殼／紋章</td><td data-label="地圖"><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=undersea&amp;room=5" target="_blank" rel="noopener">尖灘礁 ↗</a></td></tr><tr><td data-label="任務">格羅爾蛋採集</td><td data-label="何時／哪裡接">紡絡灣祈願牆</td><td data-label="目的地與交付">同灣上方 5 巢共 6 顆；回牆交付</td><td data-label="地圖"><a href="#egg-route">蛋的位置</a></td></tr><tr><td data-label="任務">取回斯奎布擬餌</td><td data-label="何時／哪裡接">紡絡灣祈願牆</td><td data-label="目的地與交付">海灣峭壁頂＋雙子島＋蛤咬灣＋尖灘礁；回牆交付</td><td data-label="地圖"><a href="#jig-route">四個定位</a></td></tr><tr><td data-label="任務">漂流之蟲</td><td data-label="何時／哪裡接">鹹殼酒館上方／皮普</td><td data-label="目的地與交付">木筏連戰拿避雷球 → 交船蟲</td><td data-label="地圖"><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=undersea&amp;room=3&amp;pin=6" target="_blank" rel="noopener">鹹殼酒館 ↗</a></td></tr><tr><td data-label="任務">捕撈者儀式</td><td data-label="何時／哪裡接">發現鹽沫莊園後找捕撈者 Scratch</td><td data-label="目的地與交付">取得投線器；捕 12 種後回報，22／36／60 種繼續領里程碑</td><td data-label="地圖"><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=undersea&amp;room=9&amp;pin=14" target="_blank" rel="noopener">鹽沫莊園 ↗</a></td></tr><tr><td data-label="任務">擊敗藍血幫</td><td data-label="何時／哪裡接">取得泅海號後返回紡絡灣</td><td data-label="目的地與交付">港口防衛戰；戰後與船長交談</td><td data-label="地圖"><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=pharloom-bay&amp;room=1" target="_blank" rel="noopener">港口 ↗</a></td></tr><tr><td data-label="任務">濟困扶危</td><td data-label="何時／哪裡接">海灣遇襲後／紡絡灣祈願牆</td><td data-label="目的地與交付">捐 360 念珠</td><td data-label="地圖"><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=pharloom-bay&amp;room=1" target="_blank" rel="noopener">祈願牆 ↗</a></td></tr><tr><td data-label="任務">重建海灣</td><td data-label="何時／哪裡接">完成濟困扶危後／同一面祈願牆</td><td data-label="目的地與交付">再捐 580 念珠</td><td data-label="地圖"><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=pharloom-bay&amp;room=1" target="_blank" rel="noopener">祈願牆 ↗</a></td></tr><tr><td data-label="任務">貪食者阿伯沙姆</td><td data-label="何時／哪裡接">海灣遇襲＋完成救濟後看懸賞、找格莉</td><td data-label="目的地與交付">鹹殼酒館遭遇 → 大石柱群頂端討伐 → 將羽毛交格莉</td><td data-label="地圖"><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=undersea&amp;room=2" target="_blank" rel="noopener">鹹殼酒館／懸賞 ↗</a></td></tr><tr><td data-label="任務">悲慟之海</td><td data-label="何時／哪裡接">防衛戰後／堡壘上層米戈</td><td data-label="目的地與交付">沉船船長室取磁石 → 交米戈 → 無畏號／孵育崖</td><td data-label="地圖"><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=scourers-fort&amp;room=12&amp;pin=5" target="_blank" rel="noopener">米戈 ↗</a></td></tr><tr><td data-label="任務">失落之海（第三幕）</td><td data-label="何時／哪裡接">鐘心鎮祈願牆 → 左側平台蒂普與皮爾</td><td data-label="目的地與交付">經蒼白之湖找到海灣與出海通路 → 回鐘心鎮報信</td><td data-label="地圖"><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=bellhart" target="_blank" rel="noopener">鐘心鎮 ↗</a></td></tr><tr><td data-label="任務">紡絡灣補給（第三幕）</td><td data-label="何時／哪裡接">完成失落之海並解鎖送貨服務</td><td data-label="目的地與交付">從鐘心鎮帶 5 份貨物 → 紡絡灣布拉克</td><td data-label="地圖"><a href="https://rxtw.org/guides/hollow-knight-silksong/map/#area=pharloom-bay&amp;room=1" target="_blank" rel="noopener">布拉克所在港口 ↗</a></td></tr></tbody></table></div><p class="map-note">位置與條件核對：<a href="https://rxtw.org/guides/hollow-knight-silksong/quests/" target="_blank" rel="noopener">RX 祈願索引 ↗</a>；同一任務的中譯可能不同，依英文名與地標對照。地圖標記多為所在房間，不代表每顆蛋都有獨立圖釘。</p></section><section class="chapter story-intro" id="sec-00">
       <div class="chapter-header">
         <span class="chapter-num">00</span>
         <h2>劇情簡介：航向被遺忘的海域</h2>
@@ -532,10 +674,7 @@
         <p><a href="#sec-07">前往第 7 章完整劇情與人物線索</a></p>
       </div>
       <p class="story-source">官方公開的故事前提可參考 <a href="https://www.teamcherry.com.au/blog/sos-release" target="_blank" rel="noopener">Team Cherry 公告</a>；本頁遊玩路線與系統說明請見第 1、5 章。</p>
-    </section>
-
-    <!-- SECTION 01: 基本遊玩規則與官方系統指南 -->
-    <section class="chapter" id="sec-01">
+    </section><section class="chapter" id="sec-01">
       <div class="chapter-header">
         <span class="chapter-num">01</span>
         <h2>基本遊玩規則與官方系統指南（含專屬 SVG 圖文解說）</h2>
@@ -556,7 +695,7 @@
         <div class="card-grid">
           <div class="card">
             <h4>必要前置能力（缺一不可）</h4>
-            <p>必須已推進至本傳 <strong>Act 2 中後期或 Act 3</strong>，並取得 <strong>Faydown Cloak（二段跳）</strong> 與 <strong>Clawline（鉤爪線）</strong>，且能經由記憶館（Memorium）抵達<strong>腐化水道（Putrified Ducts）</strong>。</p>
+            <p>必須已推進至本傳 <strong>Act 2 中段或 Act 3</strong>，並取得 <strong>Faydown Cloak（二段跳）</strong> 與 <strong>Clawline（鉤爪線）</strong>，且能經由記憶館（Memorium）抵達<strong>腐化水道（Putrified Ducts）</strong>。</p>
           </div>
           <div class="card">
             <h4>Act 2 自行探索進入法</h4>
@@ -569,7 +708,7 @@
         </div>
         <div class="callout warn">
           <div class="callout-title">⚠️ 重要機制提醒：Act 2 vs Act 3 進入差異</div>
-          因主線劇情影響，<strong>在 Act 3 進入《悲慟之海》時，DLC 區域敵人有機率受到虛空腐化（Corrupted）而強化</strong>。若想體驗原汁原味難度，建議於 Act 2 尾聲進入，或利用讀檔畫面的 <strong>Rewind（存檔回溯）</strong>功能回到 Act 2（注意回溯會覆蓋該存檔）；若你已在 Act 3 且骨針、面甲、線軸都已全滿，直接硬剛也完全沒問題！
+          第三幕可以直接用目前存檔進入 DLC；部分敵人可能因虛空變化而強化。已破關回鍋者先在安全區複習操作，再從鐘心鎮的祈願開始即可。
         </div>
       </div>
 
@@ -703,7 +842,7 @@
             <text x="318" y="66" text-anchor="middle" fill="#ff7b92" font-size="13.5" font-weight="700">STEP 2｜紡絡灣樞紐</text>
             <text x="318" y="88" text-anchor="middle" fill="#e6f1f8" font-size="12">遭藍血船長奪走遺骸</text>
             <text x="318" y="108" text-anchor="middle" fill="#e6f1f8" font-size="12">獲救於 Pharloom Bay</text>
-            <text x="318" y="128" text-anchor="middle" fill="#9bb4c9" font-size="11.5">先向 Squee 買地圖集</text>
+            <text x="318" y="128" text-anchor="middle" fill="#9bb4c9" font-size="11.5">先向 Squill 買地圖集</text>
             <text x="318" y="148" text-anchor="middle" fill="#38d9c0" font-size="11">接主線：大海的力量</text>
 
             <line x1="404" y1="99" x2="438" y2="99" stroke="#38d9c0" stroke-width="2.5" marker-end="url(#arr1)" />
@@ -789,10 +928,7 @@
         <a href="https://www.ign.com/wikis/hollow-knight-silksong/How_to_Access_the_Sea_of_Sorrow" target="_blank" rel="noopener">IGN 進入方式指南</a> ｜
         <a href="https://www.nintendolife.com/guides/how-to-fish-in-silksong-sea-of-sorrow-linecaster-location-all-lures-and-rewards" target="_blank" rel="noopener">Nintendo Life 釣魚全攻略</a>
       </p>
-    </section>
-
-    <!-- SECTION 02: 官方視覺與實機截圖 -->
-    <section class="chapter" id="sec-02">
+    </section><section class="chapter" id="sec-02">
       <div class="chapter-header">
         <span class="chapter-num">02</span>
         <h2>官方視覺與實機截圖畫廊</h2>
@@ -835,10 +971,7 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- SECTION 03: 新手開局攻略、紋章與新工具 -->
-    <section class="chapter" id="sec-03">
+    </section><section class="chapter" id="sec-03">
       <div class="chapter-header">
         <span class="chapter-num">03</span>
         <h2>DLC 開局攻略、新紋章與全套新工具配置</h2>
@@ -846,7 +979,7 @@
 
       <h3>開局前 10 分鐘必做 4 件事</h3>
       <ol>
-        <li><strong>購買島嶼地圖集</strong>：剛進入紡絡灣（Pharloom Bay）出發航海前，務必先在紡絡深塢找 <strong>Squee（斯葵）</strong> 取得島嶼地圖集，否則出海極易迷路。</li>
+        <li><strong>購買島嶼地圖集</strong>：剛進入紡絡灣（Pharloom Bay）出發航海前，務必先在紡絡灣找 <strong>Squill</strong> 取得島嶼地圖集，否則出海極易迷路。</li>
         <li><strong>備妥至少 150 枚念珠</strong>：取得潛艇前每次搭船蟲（Boatbug）都要付費（鹹殼酒館 15、雙子島 25、蛤咬灣 30、鹽破莊園 45）。鹹殼酒館內有擲骰賭博（贏 +12／輸 -6，勝率偏高）可小賺，雙子島也有超過 100 枚念珠可撿。</li>
         <li><strong>帶上 DLC 最強逃課組合「劇毒齒輪蠅」</strong>：本傳紅工具 <strong>Cogfly（齒輪蠅）</strong> 搭配藍工具 <strong>Pollip Pouch（息肉囊／附毒）</strong>，在本 DLC 幾乎是萬用神裝！不管是只吃頭部傷害的 Plasmalax、滿場衝刺的藍血船長，還是召喚浮空小怪的 Dreadclaw，都能幫你自動鎖頭持續疊毒。</li>
         <li><strong>準備 1 把簡單鑰匙（Simple Key）</strong>：解鎖「鹽破莊園（Saltbreak Manor）」望遠鏡前有一道上鎖鐵門需要用到簡單鑰匙，建議先備妥以早日開啟釣魚系統。</li>
@@ -891,219 +1024,7 @@
           </tbody>
         </table>
       </div>
-    </section>
-
-    <!-- SECTION 04: 互動地圖、實機區域地圖與四鐘謎題 -->
-    <section class="chapter" id="sec-04">
-      <div class="chapter-header">
-        <span class="chapter-num">04</span>
-        <h2>詳細實機地圖、互動地圖與「尖灘礁四鐘謎題」速解</h2>
-      </div>
-
-      <h3>🗺️ 關鍵區域遊戲內實機地圖（點擊圖片可放大檢視）</h3>
-      <div class="gallery-grid" style="margin-bottom:20px;">
-        <div class="gallery-card" onclick="openLightbox(this)">
-          <div class="gallery-img-wrap">
-            <img src="https://i.redd.it/lp0cahdmsbyf1.jpeg"
-                 alt="紡絡灣與腐化水道、腐沼在大地圖上的相對位置"
-                 onerror="fallbackImg(this, '紡絡灣入口位置圖', '腐化水道東側蒼白湖破牆切入')" />
-          </div>
-          <div class="gallery-cap">
-            <strong>① 紡絡灣（Pharloom Bay）相對位置</strong>
-            位於腐化水道（Putrified Ducts）與腐沼（Bilewater）東側，從蒼白湖最右端破牆進入。
-          </div>
-        </div>
-
-        <div class="gallery-card" onclick="openLightbox(this)">
-          <div class="gallery-img-wrap">
-            <img src="https://assetsio.gnwcdn.com/hollow-knight-silksong-sea-of-sorrow-bell-puzzle-map.png?width=2048&height=2048&fit=bounds&quality=85&format=jpg&auto=webp"
-                 alt="尖灘礁實機地圖與1至4號海鐘位置標記"
-                 onerror="fallbackImg(this, '尖灘礁四鐘實機地圖', '1(2下) → 2(3下) → 3(1下) → 4(1下)')" />
-          </div>
-          <div class="gallery-cap">
-            <strong>② 尖灘礁（Sharpshoal Reef）四鐘位置圖</strong>
-            長條型海域，依標號 1（2 下）→ 2（3 下）→ 3（1 下）→ 4（1 下）敲響即開啟望遠鏡。
-          </div>
-        </div>
-
-        <div class="gallery-card" onclick="openLightbox(this)">
-          <div class="gallery-img-wrap">
-            <img src="https://preview.redd.it/whats-the-use-of-this-room-i-could-not-find-anything-here-v0-wyvunflw707i1.png?width=1575&format=png&auto=webp&s=2bf09e531749ab0c287cac63b5a7e5269e611672"
-                 alt="沉沒深淵完整實機地圖，標示長椅與最底層隱藏水池"
-                 onerror="fallbackImg(this, '沉沒深淵完整實機地圖', '含右側隱藏長椅與底部隱藏水池')" />
-          </div>
-          <div class="gallery-cap">
-            <strong>③ 沉沒深淵（Drowned Depths）完整地圖</strong>
-            右下角為 Dreadclaw 王房前隱藏長椅，底部黃圈處即為釣出隱藏 Boss Plasmidia 的水池。
-          </div>
-        </div>
-      </div>
-
-      <h3>📜 遊戲內「紙本地圖」取得位置速查</h3>
-      <div class="card-grid">
-        <div class="card">
-          <h4>紡絡灣地圖（Pharloom Bay Map）</h4>
-          <p>於紡絡灣向商人 <strong>Squill（斯葵）</strong> 花費 <strong>80 念珠</strong>購買（出海前記得一併取得島嶼地圖集）。</p>
-        </div>
-        <div class="card">
-          <h4>沉沒深淵地圖（Drowned Depths Map）</h4>
-          <p>入口往右滑翔下瀑布至底層後，一路往左閃避巨型水母、沿燈光藉氣泡上高台，游過左側瀑布在桌上拾取。</p>
-        </div>
-        <div class="card">
-          <h4>無畏號地圖（The Dauntilus Map）</h4>
-          <p>進入船艙後先往右下坐長椅存檔，再往左滑牆跳過蒸氣平台，躍上上方平台即可拾取全船配置圖。</p>
-        </div>
-      </div>
-
-      <h3>🌐 可縮放線上互動地圖與追蹤工具</h3>
-      <div class="card-grid">
-        <div class="card">
-          <h4>🗺️ MapGenie 絲綢之歌互動地圖</h4>
-          <p>收錄全王國與 Sea of Sorrow 的長椅、Boss、船蟲航點與 60 種魚點。<br>
-          <a href="https://mapgenie.io/hollow-knight-silksong/maps/pharloom" target="_blank" rel="noopener">開啟 MapGenie 互動地圖 →</a> ｜
-          <a href="https://mapgenie.io/hollow-knight-silksong/checklist" target="_blank" rel="noopener">107% 檢核表 →</a></p>
-        </div>
-        <div class="card">
-          <h4>🧭 MapSilksong &amp; thesilksongmap</h4>
-          <p>支援 Sea of Sorrow 分區切換與社群即時更新海底（Pharloom Undersea）點位。<br>
-          <a href="https://mapsilksong.com/" target="_blank" rel="noopener">MapSilksong →</a> ｜
-          <a href="https://www.thesilksongmap.com/" target="_blank" rel="noopener">thesilksongmap →</a></p>
-        </div>
-        <div class="card">
-          <h4>📖 遊民星空中文圖文路線攻略</h4>
-          <p>完整中文逐步截圖走法，從腐化水道入口到各島跳台機關一目了然。<br>
-          <a href="https://www.gamersky.com/tools/guide-map/roadbooks/56" target="_blank" rel="noopener">開啟中文圖文路線 →</a></p>
-        </div>
-        <div class="card">
-          <h4>🎣 60 種魚類點位追蹤器</h4>
-          <p>可勾選已釣魚種並查詢出沒水域、機率與所需魚餌。<br>
-          <a href="https://maxtorcoder.github.io/silksong-fish-checklist/" target="_blank" rel="noopener">線上釣魚追蹤器 →</a> ｜
-          <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3854502960" target="_blank" rel="noopener">Steam 全圖鑑 →</a></p>
-        </div>
-      </div>
-
-      <h3>🔔 必卡關解謎速查：尖灘礁（Sharpshoal Reef）四鐘謎題</h3>
-      <p>
-        推進主線「大海的力量（Strength of the Sea）」抵達尖灘礁後，先打敗桌旁敵人並閱讀謎題碑文，接著<strong>必須嚴格依照以下順序與次數</strong>敲擊四座海鐘（敲錯順序或次數就會重置）：
-      </p>
-      <div class="callout gold">
-        <div class="callout-title">四鐘精準敲擊口訣：最左 2 下 → 右二 3 下 → 左二 1 下 → 最右 1 下</div>
-        <ol style="margin-bottom:0;">
-          <li><strong>第 1 座（最左側／Landward Isle）</strong>：入口上方桅杆處，敲擊 <strong>2 次</strong>（"Two strikes above the landward isle"）。</li>
-          <li><strong>第 2 座（右數第 2 個／Highest Shell）</strong>：區域最頂端高處，利用二段跳＋衝刺＋鉤爪線抵達，敲擊 <strong>3 次</strong>（"Three peals beside the highest shell"）。</li>
-          <li><strong>第 3 座（左數第 2 個／Spikecrust Nest）</strong>：回到左側單開口荊棘巢內，利用右側漁網下劈（Pogo）進入，敲擊 <strong>1 次</strong>（"One sharp within the spikecrust nest"）。</li>
-          <li><strong>第 4 座（最右側／Salt Beats Shore）</strong>：涉水往最右邊岸邊直衝，敲擊 <strong>1 次</strong>（"Last call at edge where salt beats shore"）。</li>
-        </ol>
-        <p style="margin-top:8px; margin-bottom:0;">成功後燈光亮起並出現<strong>望遠鏡</strong>，爬上去眺望即可解鎖下一座關鍵島嶼！</p>
-      </div>
-    </section>
-
-    <!-- SECTION 05: 遊玩順序與區域拓樸 -->
-    <section class="chapter" id="sec-05">
-      <div class="chapter-header">
-        <span class="chapter-num">05</span>
-        <h2>推薦遊玩順序與區域連通拓樸圖</h2>
-      </div>
-
-      <p>
-        《悲慟之海》開局會讓你在紡絡灣面對三座初始島嶼（雙子島、蛤咬灣、鹹殼酒館），三者<strong>沒有強制先後順序</strong>，但彼此環環相扣。下方拓樸圖整理出最順暢、最少走回頭路的推薦推進路線：
-      </p>
-
-      <!-- SVG 4: 區域連通與遊玩順序拓樸圖 -->
-      <div class="svg-box">
-        <div class="svg-caption">
-          <span><strong>圖解 5-1｜《悲慟之海》完整區域推進順序與主支線分歧拓樸圖</strong></span>
-          <span class="scroll-hint">↔ 可左右滑動檢視</span>
-        </div>
-        <div class="svg-scroll">
-          <svg class="wide-svg" viewBox="0 0 840 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="悲慟之海遊玩順序拓樸圖">
-            <rect x="0" y="0" width="840" height="370" rx="12" fill="#091724" />
-            <!-- Row 1: Start -> 3 Isles -->
-            <rect x="20" y="24" width="145" height="68" rx="10" fill="#132c42" stroke="#38d9c0" stroke-width="2" />
-            <text x="92" y="50" text-anchor="middle" fill="#5ef2dc" font-size="13.5" font-weight="700">① 紡絡灣樞紐</text>
-            <text x="92" y="70" text-anchor="middle" fill="#dbe9f4" font-size="11.5">Pharloom Bay</text>
-
-            <line x1="165" y1="58" x2="205" y2="58" stroke="#38d9c0" stroke-width="2" marker-end="url(#arr1)" />
-
-            <rect x="212" y="16" width="170" height="84" rx="10" fill="#132c42" stroke="#f2b84b" stroke-width="1.8" />
-            <text x="297" y="40" text-anchor="middle" fill="#ffd479" font-size="13" font-weight="700">② 初階三島（自由順序）</text>
-            <text x="297" y="58" text-anchor="middle" fill="#e6f1f8" font-size="11.5">• 雙子島 (25) → 開尖灘礁</text>
-            <text x="297" y="74" text-anchor="middle" fill="#e6f1f8" font-size="11.5">• 蛤咬灣 (30) → 開加莫加</text>
-            <text x="297" y="90" text-anchor="middle" fill="#e6f1f8" font-size="11.5">• 鹹殼酒館 (15) → 漂流之虫</text>
-
-            <line x1="382" y1="58" x2="422" y2="58" stroke="#38d9c0" stroke-width="2" marker-end="url(#arr1)" />
-
-            <rect x="428" y="16" width="178" height="84" rx="10" fill="#132c42" stroke="#4ea8ff" stroke-width="1.8" />
-            <text x="517" y="40" text-anchor="middle" fill="#7ec4ff" font-size="13" font-weight="700">③ 尖灘礁＆捕撈者木筏</text>
-            <text x="517" y="59" text-anchor="middle" fill="#e6f1f8" font-size="11.5">• 解四鐘謎題開掠奪者堡壘</text>
-            <text x="517" y="76" text-anchor="middle" fill="#e6f1f8" font-size="11.5">• 取閃電燈泡啟動加莫加航線</text>
-            <text x="517" y="92" text-anchor="middle" fill="#9bb4c9" font-size="11">順路在堡壘取得航海者紋章</text>
-
-            <line x1="606" y1="58" x2="646" y2="58" stroke="#38d9c0" stroke-width="2" marker-end="url(#arr1)" />
-
-            <rect x="652" y="16" width="168" height="84" rx="10" fill="#2b1620" stroke="#e63956" stroke-width="2" />
-            <text x="736" y="40" text-anchor="middle" fill="#ff7b92" font-size="13" font-weight="700">④ 加莫加實驗室</text>
-            <text x="736" y="59" text-anchor="middle" fill="#ffffff" font-size="11.5">Boss：Plasmalax</text>
-            <text x="736" y="76" text-anchor="middle" fill="#5ef2dc" font-size="11.5" font-weight="700">★ 解鎖潛艇 Seaswimmer</text>
-            <text x="736" y="92" text-anchor="middle" fill="#9bb4c9" font-size="11">免念珠自由航海開始！</text>
-
-            <!-- Connector down from ④ to ⑤ -->
-            <path d="M 736 100 L 736 132 L 105 132 L 105 154" stroke="#38d9c0" stroke-width="2" fill="none" marker-end="url(#arr1)" />
-
-            <!-- Row 2: Bay Raid -> Branching -->
-            <rect x="20" y="160" width="175" height="82" rx="10" fill="#2b1620" stroke="#e63956" stroke-width="2" />
-            <text x="107" y="185" text-anchor="middle" fill="#ff7b92" font-size="13" font-weight="700">⑤ 紡絡灣防衛戰</text>
-            <text x="107" y="204" text-anchor="middle" fill="#ffffff" font-size="11.5">Boss：藍血船長（初戰）</text>
-            <text x="107" y="222" text-anchor="middle" fill="#ffd479" font-size="11">進出城鎮後願望牆開 2 任務</text>
-
-            <!-- Split to Main (⑥) & Optional (A, B) -->
-            <line x1="195" y1="200" x2="245" y2="200" stroke="#38d9c0" stroke-width="2.2" marker-end="url(#arr1)" />
-            <path d="M 107 242 L 107 298 L 245 298" stroke="#f2b84b" stroke-width="2" stroke-dasharray="5,4" fill="none" marker-end="url(#arr2)" />
-
-            <!-- Main Row 2: ⑥ -> ⑦ -> ⑧ -->
-            <rect x="252" y="160" width="175" height="82" rx="10" fill="#132c42" stroke="#38d9c0" stroke-width="2" />
-            <text x="339" y="185" text-anchor="middle" fill="#5ef2dc" font-size="13" font-weight="700">⑥ 沉沒深淵（主線）</text>
-            <text x="339" y="204" text-anchor="middle" fill="#e6f1f8" font-size="11.5">Drowned Depths</text>
-            <text x="339" y="222" text-anchor="middle" fill="#ff7b92" font-size="11.5">Boss：Dreadclaw → 磁石</text>
-
-            <line x1="427" y1="200" x2="462" y2="200" stroke="#38d9c0" stroke-width="2.2" marker-end="url(#arr1)" />
-
-            <rect x="468" y="160" width="172" height="82" rx="10" fill="#2b1620" stroke="#e63956" stroke-width="2.2" />
-            <text x="554" y="185" text-anchor="middle" fill="#ff7b92" font-size="13" font-weight="700">⑦ 無畏號＆孵化岩</text>
-            <text x="554" y="204" text-anchor="middle" fill="#ffffff" font-size="11.5">炸引擎逃生 → 最終戰</text>
-            <text x="554" y="222" text-anchor="middle" fill="#ffd479" font-size="11.5">藍血船長 → 進化紋章</text>
-
-            <line x1="640" y1="200" x2="674" y2="200" stroke="#38d9c0" stroke-width="2.2" marker-end="url(#arr1)" />
-
-            <rect x="680" y="160" width="140" height="82" rx="10" fill="#0f3638" stroke="#38d9c0" stroke-width="2" />
-            <text x="750" y="185" text-anchor="middle" fill="#5ef2dc" font-size="13" font-weight="700">⑧ 真結局收尾</text>
-            <text x="750" y="204" text-anchor="middle" fill="#e6f1f8" font-size="11.5">尖灘礁拿禁閉室鑰匙</text>
-            <text x="750" y="222" text-anchor="middle" fill="#ffd479" font-size="11">救船蟲＋拿 2 紀念品</text>
-
-            <!-- Optional Row 3 -->
-            <rect x="252" y="266" width="256" height="80" rx="10" fill="#1d2233" stroke="#f2b84b" stroke-width="1.8" stroke-dasharray="5,3" />
-            <text x="380" y="290" text-anchor="middle" fill="#ffd479" font-size="13" font-weight="700">支線 A｜Grand Hunt 巨獸狩獵</text>
-            <text x="380" y="310" text-anchor="middle" fill="#e6f1f8" font-size="11.5">鹹殼酒館上方 → 石柱群 The Pillars 頂端</text>
-            <text x="380" y="328" text-anchor="middle" fill="#9bb4c9" font-size="11">Boss：Abersham 二連戰 → 蒼白念珠項鍊</text>
-
-            <rect x="530" y="266" width="290" height="80" rx="10" fill="#0d2936" stroke="#38d9c0" stroke-width="1.8" stroke-dasharray="5,3" />
-            <text x="675" y="290" text-anchor="middle" fill="#5ef2dc" font-size="13" font-weight="700">支線 B｜鹽破莊園釣魚 → 隱藏 Boss</text>
-            <text x="675" y="310" text-anchor="middle" fill="#e6f1f8" font-size="11.5">收集 36 種魚 → 生命血餌 → 沉沒深淵最底層水池</text>
-            <text x="675" y="328" text-anchor="middle" fill="#ff7b92" font-size="11">隱藏 Boss：Plasmidia → 深海珍珠 Deep Pearl</text>
-          </svg>
-        </div>
-      </div>
-
-      <h3>初階三島（雙子島、蛤咬灣、鹹殼酒館）推薦攻略順序</h3>
-      <ul>
-        <li><strong>推薦第 1 站 — 雙子島（Twin Isles，25 念珠）</strong>：可撿超過 100 枚念珠回本、取得 Squib Jigs（擬餌），並直接解鎖主線關鍵地點<strong>尖灘礁（Sharpshoal Reef）</strong>。</li>
-        <li><strong>推薦第 2 站 — 鹹殼酒館（The Salty Shell，15 念珠）</strong>：無敵人的安全區，在酒館頂部找 <strong>Peep（皮普）</strong> 接取「漂流之虫（Bugs Adrift）」任務並解鎖<strong>捕撈者木筏（Reelers' Raft）</strong>，取得閃電燈泡（Lightning Bulb）。</li>
-        <li><strong>推薦第 3 站 — 蛤咬灣（Clambite Cove，30 念珠）</strong>：充滿空中平台跳躍與念珠，使用島上瞭望台解鎖<strong>加莫加（Gamorga）</strong>航線；搭配剛剛拿到的閃電燈泡即可請船蟲開往加莫加挑戰第一位 Boss！</li>
-      </ul>
-    </section>
-
-    <!-- SECTION 06: 全 5 位 Boss（7 場戰鬥） -->
-    <section class="chapter" id="sec-06">
+    </section><section class="chapter" id="sec-06">
       <div class="chapter-header">
         <span class="chapter-num">06</span>
         <h2>全 5 位 Boss（7 場戰鬥）位置、打法與獎勵總覽</h2>
@@ -1233,10 +1154,7 @@
           <strong>推薦打法</strong>：看到<strong>藍色回血泡泡必須第一時間全力打破</strong>！安全輸出與喘息空檔極短，建議攜帶加速治療的工具（如 Injector Band / Multibinder）搭配高機動閃避，勝利後即可獲得神級護盾工具 <strong>Deep Pearl</strong>。</p>
         </div>
       </div>
-    </section>
-
-    <!-- SECTION 07: 人物劇情與世界觀線索（含劇透，直接顯示） -->
-    <section class="chapter" id="sec-07">
+    </section><section class="chapter" id="sec-07">
       <div class="chapter-header">
         <span class="chapter-num">07</span>
         <h2>人物劇情、Zykes 家族悲劇與世界觀線索</h2>
@@ -1305,10 +1223,7 @@
           <li><strong>Meego（蝸牛學者）</strong>：駐守在掠奪者堡壘的關鍵角色，協助黃蜂女尋找並解讀磁石（Lodestone），卻在解讀完成瞬間遭到藍血船長背叛重傷，留下遺言指引黃蜂女追擊至孵化岩。</li>
           <li><strong>Boatbug（船蟲）與港口眾人</strong>：前期載你四處航行的夥伴，在劇情後段會失蹤並被關押在掠奪者堡壘的禁閉室中，務必在通關後救出牠才能達成真正的大團圓收尾！</li>
         </ul>
-    </section>
-
-    <!-- SECTION 08: 真結局收尾、全支線願望與 107% 清單 -->
-    <section class="chapter" id="sec-08">
+    </section><section class="chapter" id="sec-08">
       <div class="chapter-header">
         <span class="chapter-num">08</span>
         <h2>DLC 真結局收尾（Proper Ending）、全願望與 107% 檢核清單</h2>
@@ -1329,60 +1244,11 @@
 
       <h3>是否有不可逆點（Point of No Return）？</h3>
       <p>
-        <strong>沒有永久鎖死的要素！</strong> 無論你在 Act 2 或 Act 3 進入《悲慟之海》，全 5 位 Boss、所有支線願望、60 種魚與 107% 完成度都能在單一存檔內全數解鎖（唯一差異僅為 Act 3 進入時小怪有機率附帶虛空腐化狀態）。
+        DLC 可以在第二幕或第三幕進入。<strong>已在第三幕的回鍋玩家可直接續玩</strong>；捕撈全圖鑑還需到訪原版水域及第三幕區域。原版第二幕結局與祈願另有分歧條件，請勿把 DLC 可補收集解讀為本體所有內容都沒有截止點。
       </p>
 
-      <h3>DLC 主要支線願望（Wishes）速查表</h3>
-      <div class="table-wrap">
-        <table class="rwd-table">
-          <thead>
-            <tr>
-              <th>願望名稱</th>
-              <th>接取地點／NPC</th>
-              <th>任務目標摘要</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="願望名稱"><strong>Strength of the Sea（大海的力量）</strong></td>
-              <td data-label="接取地點／NPC">紡絡灣開局自動觸發</td>
-              <td data-label="任務目標摘要">探索三島、解開尖灘礁四鐘謎題、深入加莫加奪回失物並解鎖潛艇。</td>
-            </tr>
-            <tr>
-              <td data-label="願望名稱"><strong>Bugs Adrift（漂流之虫）</strong></td>
-              <td data-label="接取地點／NPC">鹹殼酒館頂部／Peep</td>
-              <td data-label="任務目標摘要">前往捕撈者木筏（Reelers' Raft）取得閃電燈泡，開啟加莫加航線。</td>
-            </tr>
-            <tr>
-              <td data-label="願望名稱"><strong>Egg Gathering（收集卵）</strong></td>
-              <td data-label="接取地點／NPC">紡絡灣願望牆</td>
-              <td data-label="任務目標摘要">在群島各處尋回全部 <strong>6 顆 Groll Eggs</strong>。</td>
-            </tr>
-            <tr>
-              <td data-label="願望名稱"><strong>Retrieve Squib Jigs</strong></td>
-              <td data-label="接取地點／NPC">紡絡灣願望牆</td>
-              <td data-label="任務目標摘要">於雙子島等群島收集失落的擬餌（Squib Jigs）。</td>
-            </tr>
-            <tr>
-              <td data-label="願望名稱"><strong>Reeler's Rite（釣客儀式）</strong></td>
-              <td data-label="接取地點／NPC">鹽破莊園／Scratch</td>
-              <td data-label="任務目標摘要">使用 Linecaster 釣獲 12 種不同魚類交回（後續 22／36／60 種有進階獎勵）。</td>
-            </tr>
-            <tr>
-              <td data-label="願望名稱"><strong>Abersham the Insatiable</strong></td>
-              <td data-label="接取地點／NPC">防禦戰後願望牆（Grand Hunt）</td>
-              <td data-label="任務目標摘要">先於鹹殼酒館上方擊退，再至石柱群頂端討伐，換取蒼白念珠項鍊。</td>
-            </tr>
-            <tr>
-              <td data-label="願望名稱"><strong>Sea of Sorrow（悲慟之海）</strong></td>
-              <td data-label="接取地點／NPC">防禦戰後願望牆（主線）</td>
-              <td data-label="任務目標摘要">找 Meego → 深入沉沒深淵擊敗 Dreadclaw 奪磁石 → 突襲無畏號與孵化岩決戰。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>✅ 互動式《悲慟之海》107% 攻略檢核清單（自動存檔）</h3>
+      <h3>DLC 主要支線願望（Wishes）速查表</h3><p>完整接取條件、任務地點與回報位置已整合到前方的 <a href="#quest-locations">主支線祈願位置表</a>；蛋與擬餌另附可勾選逐點清單。</p>
+<h3>✅ 互動式《悲慟之海》107% 攻略檢核清單（自動存檔）</h3>
       <div class="check-progress-wrap">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <strong id="checkSummary">已完成 0 / 14 項核心里程碑（0%）</strong>
@@ -1392,10 +1258,10 @@
       </div>
 
       <ul class="checklist" id="checklist">
-        <li><label><input type="checkbox" data-id="c1"><span>從腐化水道蒼白湖最右側破牆進入，抵達紡絡灣並向 Squee 購買島嶼地圖集</span></label></li>
+        <li><label><input type="checkbox" data-id="c1"><span>從腐化水道蒼白湖最右側破牆進入，抵達紡絡灣並向 Squill 購買島嶼地圖集</span></label></li>
         <li><label><input type="checkbox" data-id="c2"><span>探索初始三島（雙子島、蛤咬灣、鹹殼酒館）並完成 Peep 的「漂流之虫」取閃電燈泡</span></label></li>
-        <li><label><input type="checkbox" data-id="c3"><span>解開尖灘礁四鐘謎題（最左 2 → 右二 3 → 左二 1 → 最右 1）並於掠奪者堡壘取得航海者紋章</span></label></li>
         <li><label><input type="checkbox" data-id="c4"><span>於加莫加實驗室擊敗 Boss「Plasmalax」，逃生並解鎖自駕潛艇「Seaswimmer（海泳號）」</span></label></li>
+        <li><label><input type="checkbox" data-id="c3"><span>解開尖灘礁四鐘謎題（最左 2 → 右二 3 → 左二 1 → 最右 1）並於掠奪者堡壘取得航海者紋章</span></label></li>
         <li><label><input type="checkbox" data-id="c5"><span>返回紡絡灣擊退掠奪者與「Captain Blueblood（初戰）」，刷新願望牆</span></label></li>
         <li><label><input type="checkbox" data-id="c6"><span>完成支線 Grand Hunt「Abersham the Insatiable」二連戰，取得蒼白念珠項鍊</span></label></li>
         <li><label><input type="checkbox" data-id="c7"><span>深入沉沒深淵找到右側隱藏長椅，擊敗 Boss「Dreadclaw」奪得磁石（Lodestone）</span></label></li>
@@ -1409,7 +1275,7 @@
       </ul>
 
       <h3>📚 權威攻略與資料來源</h3>
-      <ul class="sources-list">
+      <ul class="sources-list"><li><a href="https://rxtw.org/guides/hollow-knight-silksong/sea-of-sorrow/" target="_blank" rel="noopener">RX 繁中遊戲屋 — DLC 流程 ↗</a>、<a href="https://rxtw.org/guides/hollow-knight-silksong/quests/" target="_blank" rel="noopener">祈願位置 ↗</a>、<a href="https://rxtw.org/guides/hollow-knight-silksong/map/" target="_blank" rel="noopener">六區地圖 ↗</a>（2026/12/13 核對）</li><li><a href="https://www.pcgamer.com/games/action/silksong-groll-egg-locations-egg-gathering/" target="_blank" rel="noopener">PC Gamer — 六顆蛋的五站位置 ↗</a></li><li><a href="https://hollowsilk.gg/silksong/guides/sea-of-sorrow-walkthrough/" target="_blank" rel="noopener">The Wanderer’s Journal — 主支線與前置條件 ↗</a></li>
         <li><a href="https://en.wikipedia.org/wiki/Hollow_Knight:_Silksong_%E2%80%93_Sea_of_Sorrow" target="_blank" rel="noopener">Wikipedia — Hollow Knight: Silksong – Sea of Sorrow</a></li>
         <li><a href="https://www.ign.com/wikis/hollow-knight-silksong/Sea_of_Sorrow_Walkthrough" target="_blank" rel="noopener">IGN — Sea of Sorrow Walkthrough &amp; How to Access</a></li>
         <li><a href="https://games.gg/hollow-knight-silksong/guides/silksong-sea-of-sorrow-bosses-all-5-locations-and-rewards/" target="_blank" rel="noopener">GAMES.GG — Silksong Sea of Sorrow Bosses: All 5, Locations and Rewards</a></li>
@@ -1420,6 +1286,33 @@
         <li><a href="https://www.reddit.com/r/Silksong/comments/1yicgxj/sea_of_sorrow_100_checklist_guide/" target="_blank" rel="noopener">Reddit r/Silksong — Sea of Sorrow 107% Checklist &amp; Proper Ending</a></li>
       </ul>
     </section>
+
+    <!-- SECTION 00: 劇情簡介（含劇透） -->
+    
+
+    <!-- SECTION 01: 基本遊玩規則與官方系統指南 -->
+    
+
+    <!-- SECTION 02: 官方視覺與實機截圖 -->
+    
+
+    <!-- SECTION 03: 新手開局攻略、紋章與新工具 -->
+    
+
+    <!-- SECTION 04: 互動地圖、實機區域地圖與四鐘謎題 -->
+    
+
+    <!-- SECTION 05: 遊玩順序與區域拓樸 -->
+    
+
+    <!-- SECTION 06: 全 5 位 Boss（7 場戰鬥） -->
+    
+
+    <!-- SECTION 07: 人物劇情與世界觀線索（含劇透，直接顯示） -->
+    
+
+    <!-- SECTION 08: 真結局收尾、全支線願望與 107% 清單 -->
+    
   </main>
 </div>
 
@@ -1513,7 +1406,8 @@
   const CHECK_KEY = "silksong_sos_checklist_v1";
   const boxes = document.querySelectorAll("#checklist input[type='checkbox']");
   function loadChecks() {
-    const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}"); } catch (_) {}
     boxes.forEach(cb => {
       cb.checked = !!saved[cb.dataset.id];
       cb.closest("li").classList.toggle("done", cb.checked);
@@ -1541,6 +1435,29 @@
   });
   loadChecks();
 
+
+  const collectKey = "silksong_sos_collections_v1";
+  const collectBoxes = [...document.querySelectorAll("[data-collect]")];
+  let collected = {};
+  try { collected = JSON.parse(localStorage.getItem(collectKey) || "{}"); } catch (_) {}
+  function updateCollections(save) {
+    collectBoxes.forEach(cb => {
+      cb.closest("li").classList.toggle("done", cb.checked);
+      collected[cb.dataset.collect] = cb.checked;
+    });
+    if (save) { try { localStorage.setItem(collectKey, JSON.stringify(collected)); } catch (_) {} }
+    for (const [group, title, unit, total] of [["egg","任務蛋","顆",6],["jig","擬餌","個",4]]) {
+      const count = collectBoxes.filter(cb => cb.dataset.collect.startsWith(group) && cb.checked).reduce((n,cb) => n + Number(cb.dataset.count), 0);
+      document.getElementById(group+"-summary").textContent = `${title}：已收集 ${count} / ${total} ${unit}`;
+    }
+  }
+  collectBoxes.forEach(cb => {
+    cb.checked = !!collected[cb.dataset.collect];
+    cb.addEventListener("change", () => updateCollections(true));
+  });
+  updateCollections(false);
+  document.addEventListener("keydown", e => { if(e.key === "Escape") { closeLightbox(); toggleDrawer(false); } });
+
   // Mobile Drawer
   const sidebar = document.getElementById("sidebar");
   const backdrop = document.getElementById("drawerBackdrop");
@@ -1558,6 +1475,7 @@
   function openLightbox(card) {
     const img = card.querySelector("img");
     document.getElementById("lightboxImg").src = img.src;
+    document.getElementById("lightboxImg").alt = img.alt;
     document.getElementById("lightbox").classList.add("open");
   }
   function closeLightbox() {
