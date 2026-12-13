@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const DATA_URL = './data/links.json';
+  const DATA_URL = './data/links.json?v=20261213-kp-list';
   const categoryBar = document.getElementById('categoryBar');
   const contentStage = document.getElementById('contentStage');
 
@@ -9,6 +9,7 @@
     categories: [],
     items: [],
     activeCategoryId: null,
+    viewMode: 'list',
   };
 
   function createIndicatorSvg(type) {
@@ -40,9 +41,22 @@
   }
 
   function getGroupedItems(categoryId) {
+    const isAll = categoryId === 'all';
+    const expandableIds = new Set(
+      state.categories.filter((cat) => cat.mode === 'expandable').map((cat) => cat.id)
+    );
+    const categoryOrder = new Map(state.categories.map((cat) => [cat.id, cat.order ?? 999]));
     const filtered = state.items
-      .filter((item) => item.enabled !== false && item.category === categoryId)
+      .filter((item) => {
+        if (item.enabled === false) return false;
+        return isAll ? expandableIds.has(item.category) : item.category === categoryId;
+      })
       .sort((a, b) => {
+        if (isAll) {
+          const ca = categoryOrder.get(a.category) ?? 999;
+          const cb = categoryOrder.get(b.category) ?? 999;
+          if (ca !== cb) return ca - cb;
+        }
         const ga = a.groupOrder ?? 999;
         const gb = b.groupOrder ?? 999;
         if (ga !== gb) return ga - gb;
@@ -51,10 +65,8 @@
 
     const groups = new Map();
     for (const item of filtered) {
-      const groupName = item.group || '精選項目';
-      if (!groups.has(groupName)) {
-        groups.set(groupName, []);
-      }
+      const groupName = isAll ? '全部項目' : (item.group || '精選項目');
+      if (!groups.has(groupName)) groups.set(groupName, []);
       groups.get(groupName).push(item);
     }
     return groups;
@@ -62,6 +74,31 @@
 
   function renderCategories() {
     categoryBar.replaceChildren();
+
+    const filterableCategories = state.categories.filter((cat) => cat.mode === 'expandable');
+    const totalCount = state.items.filter(
+      (item) => item.enabled !== false && filterableCategories.some((cat) => cat.id === item.category)
+    ).length;
+
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'cat-pill cat-pill--all';
+    allBtn.id = 'cat-btn-all';
+    allBtn.dataset.categoryId = 'all';
+    allBtn.dataset.tone = 'sky';
+    const allActive = state.activeCategoryId === 'all';
+    if (allActive) allBtn.classList.add('is-active');
+    allBtn.setAttribute('aria-pressed', String(allActive));
+    allBtn.setAttribute('aria-controls', 'contentStage');
+    allBtn.setAttribute('aria-label', '全部項目 ' + totalCount + ' 個');
+    const allLabel = document.createElement('span');
+    allLabel.textContent = '全部';
+    const allCount = document.createElement('span');
+    allCount.className = 'cat-count';
+    allCount.textContent = String(totalCount);
+    allBtn.append(allLabel, allCount);
+    allBtn.addEventListener('click', () => toggleCategory('all'));
+    categoryBar.append(allBtn);
 
     state.categories.forEach((cat) => {
       if (cat.mode === 'link') {
@@ -73,7 +110,7 @@
         if (cat.isExternal !== false) {
           anchor.target = '_blank';
           anchor.rel = 'noopener noreferrer';
-          anchor.setAttribute('aria-label', `${cat.name}（另開新分頁前往）`);
+          anchor.setAttribute('aria-label', cat.name + '（另開新分頁前往）');
         }
 
         if (cat.icon) anchor.append(createCategoryIcon(cat.icon));
@@ -84,21 +121,27 @@
         return;
       }
 
+      const countValue = state.items.filter(
+        (item) => item.enabled !== false && item.category === cat.id
+      ).length;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'cat-pill';
-      btn.id = `cat-btn-${cat.id}`;
+      btn.id = 'cat-btn-' + cat.id;
       btn.dataset.categoryId = cat.id;
       btn.dataset.tone = cat.tone || 'sky';
       const isActive = state.activeCategoryId === cat.id;
       if (isActive) btn.classList.add('is-active');
-      btn.setAttribute('aria-expanded', String(isActive));
+      btn.setAttribute('aria-pressed', String(isActive));
       btn.setAttribute('aria-controls', 'contentStage');
+      btn.setAttribute('aria-label', cat.name + ' ' + countValue + ' 個項目');
 
-      if (cat.icon) btn.append(createCategoryIcon(cat.icon));
       const label = document.createElement('span');
       label.textContent = cat.name;
-      btn.append(label, createIndicatorSvg('chevron'));
+      const count = document.createElement('span');
+      count.className = 'cat-count';
+      count.textContent = String(countValue);
+      btn.append(label, count);
 
       btn.addEventListener('click', () => toggleCategory(cat.id));
       categoryBar.append(btn);
@@ -110,7 +153,7 @@
     buttons.forEach((btn) => {
       const isActive = btn.dataset.categoryId === state.activeCategoryId;
       btn.classList.toggle('is-active', isActive);
-      btn.setAttribute('aria-expanded', String(isActive));
+      btn.setAttribute('aria-pressed', String(isActive));
     });
   }
 
@@ -157,12 +200,18 @@
     top.append(titleRow);
     card.append(top);
 
-    if (Array.isArray(item.tags) && item.tags.length > 0) {
+    const categoryName = state.categories.find((cat) => cat.id === item.category)?.name;
+    const cardTags = [...new Set([
+      categoryName,
+      item.group,
+      ...(Array.isArray(item.tags) ? item.tags : []),
+    ].filter(Boolean))];
+    if (cardTags.length > 0) {
       const tagsWrap = document.createElement('div');
       tagsWrap.className = 'card-tags';
-      item.tags.forEach((tagText) => {
+      cardTags.forEach((tagText, index) => {
         const tag = document.createElement('span');
-        tag.className = 'card-tag';
+        tag.className = index === 0 ? 'card-tag card-tag--category' : 'card-tag';
         tag.textContent = tagText;
         tagsWrap.append(tag);
       });
@@ -218,7 +267,10 @@
       return;
     }
 
-    const activeCat = state.categories.find((c) => c.id === state.activeCategoryId);
+    const isAll = state.activeCategoryId === 'all';
+    const activeCat = isAll
+      ? { id: 'all', name: '全部項目', tone: 'sky' }
+      : state.categories.find((cat) => cat.id === state.activeCategoryId);
     if (!activeCat) {
       contentStage.hidden = true;
       contentStage.replaceChildren();
@@ -226,25 +278,54 @@
     }
 
     const groups = getGroupedItems(activeCat.id);
-    const tone = activeCat.tone || 'sky';
+    const items = [...groups.values()].flat();
+    const toolbar = document.createElement('div');
+    toolbar.className = 'stage-toolbar';
+
+    const count = document.createElement('p');
+    count.className = 'stage-count';
+    count.textContent = '共 ' + items.length + ' 個項目';
+    toolbar.append(count);
+
+    const viewSwitch = document.createElement('div');
+    viewSwitch.className = 'view-switch';
+    viewSwitch.setAttribute('role', 'group');
+    viewSwitch.setAttribute('aria-label', '項目呈現方式');
+
+    [
+      { id: 'list', label: '☷ 列表' },
+      { id: 'grid', label: '▦ 圖卡' },
+    ].forEach((view) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'view-btn' + (state.viewMode === view.id ? ' is-active' : '');
+      button.dataset.viewMode = view.id;
+      button.setAttribute('aria-pressed', String(state.viewMode === view.id));
+      button.textContent = view.label;
+      button.addEventListener('click', () => {
+        state.viewMode = view.id;
+        renderStage();
+      });
+      viewSwitch.append(button);
+    });
+    toolbar.append(viewSwitch);
 
     if (groups.size === 0) {
       const empty = document.createElement('p');
       empty.className = 'stage-message';
       empty.textContent = '目前尚未收錄項目。';
       contentStage.hidden = false;
-      contentStage.replaceChildren(empty);
+      contentStage.replaceChildren(toolbar, empty);
       return;
     }
 
     const stack = document.createElement('div');
     stack.className = 'group-stack';
     stack.setAttribute('role', 'region');
-    stack.setAttribute('aria-labelledby', `cat-btn-${activeCat.id}`);
+    stack.setAttribute('aria-labelledby', 'cat-btn-' + activeCat.id);
 
-    const showGroupHeading = groups.size > 1;
-
-    for (const [groupName, items] of groups.entries()) {
+    const showGroupHeading = !isAll && groups.size > 1;
+    for (const [groupName, groupItems] of groups.entries()) {
       const section = document.createElement('div');
       section.className = 'card-group';
 
@@ -257,14 +338,16 @@
 
       const grid = document.createElement('div');
       grid.className = 'card-grid';
-      if (items.length === 1) {
+      grid.dataset.view = state.viewMode;
+      if (groupItems.length === 1) {
         grid.dataset.cols = '1';
-      } else if (items.length === 2) {
+      } else if (groupItems.length === 2) {
         grid.dataset.cols = '2';
       }
 
-      items.forEach((item) => {
-        grid.append(buildCard(item, tone));
+      groupItems.forEach((item) => {
+        const itemCategory = state.categories.find((cat) => cat.id === item.category);
+        grid.append(buildCard(item, isAll ? (itemCategory?.tone || 'sky') : (activeCat.tone || 'sky')));
       });
 
       section.append(grid);
@@ -272,11 +355,11 @@
     }
 
     contentStage.hidden = false;
-    contentStage.replaceChildren(stack);
+    contentStage.replaceChildren(toolbar, stack);
   }
 
   function toggleCategory(categoryId) {
-    state.activeCategoryId = state.activeCategoryId === categoryId ? null : categoryId;
+    state.activeCategoryId = categoryId;
     updateCategoryStates();
     renderStage();
   }
@@ -304,8 +387,8 @@
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && state.activeCategoryId) {
-        const activeBtn = document.getElementById(`cat-btn-${state.activeCategoryId}`);
-        state.activeCategoryId = null;
+        const activeBtn = document.getElementById('cat-btn-all');
+        state.activeCategoryId = 'all';
         updateCategoryStates();
         renderStage();
         if (activeBtn) activeBtn.focus();
@@ -326,11 +409,11 @@
         .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
       state.items = data.items || [];
 
-      const defaultId = data.site?.defaultCategory || 'webgame';
+      const defaultId = data.site?.defaultCategory || 'all';
       const defaultCat = state.categories.find(
         (cat) => cat.id === defaultId && cat.mode === 'expandable'
       );
-      state.activeCategoryId = defaultCat ? defaultCat.id : null;
+      state.activeCategoryId = defaultId === 'all' ? 'all' : (defaultCat ? defaultCat.id : 'all');
 
       renderCategories();
       renderStage();
