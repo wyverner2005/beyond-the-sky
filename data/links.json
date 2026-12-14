@@ -400,6 +400,11 @@
           "url": "https://brass-birmingham-companion.wyverner.chatgpt.site",
           "isExternal": true,
           "primary": true
+        },
+        {
+          "label": "開始遊戲",
+          "url": "https://wyverner2005.github.io/web-game/brass-birmingham/",
+          "isExternal": true
         }
       ],
       "order": 4,
@@ -696,6 +701,32 @@
         }
       ],
       "order": 6,
+      "enabled": true
+    },
+    {
+      "id": "cre-webgame-brass",
+      "category": "webgame",
+      "group": "Web Game",
+      "groupOrder": 1,
+      "title": "工業革命：伯明翰",
+      "summary": "Daiyu AI 單人版。在運河與鐵路時代經營產業、鋪設交通網路。",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["Web Game", "單人／AI"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/brass-birmingham/",
+      "links": [
+        {
+          "label": "開始遊戲",
+          "url": "https://wyverner2005.github.io/web-game/brass-birmingham/",
+          "isExternal": true,
+          "primary": true
+        },
+        {
+          "label": "繁中規則",
+          "url": "https://wyverner2005.github.io/web-game/brass-birmingham/rules.html",
+          "isExternal": true
+        }
+      ],
+      "order": 7,
       "enabled": true
     }
   ]
