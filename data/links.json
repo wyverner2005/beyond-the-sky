@@ -728,6 +728,28 @@
       ],
       "order": 7,
       "enabled": true
+    },
+    {
+      "id": "gwent-tactics",
+      "category": "webgame",
+      "group": "原創策略卡牌",
+      "groupOrder": 2,
+      "title": "GWENT：雙排戰術",
+      "summary": "原創雙排單人策略卡牌遊戲",
+      "icon": "assets/icons/boardgames.svg",
+      "tags": ["Web Game", "原創策略卡牌"],
+      "primaryUrl": "https://wyverner2005.github.io/web-game/gwent-tactics/",
+      "links": [
+        {
+          "label": "開始遊戲",
+          "url": "https://wyverner2005.github.io/web-game/gwent-tactics/",
+          "isExternal": true,
+          "primary": true
+        }
+      ],
+      "badge": "NEW",
+      "order": 8,
+      "enabled": true
     }
   ]
 }
